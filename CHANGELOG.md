@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
+### Added
+- Redesign web UI with Crisp UI, mobile layout, and English copy
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
@@ -25,3 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - Legacy single-file `tournament-report/` HTML bundle and redundant `parts/js/*.js` base64 wrappers.
+
+[Unreleased]: https://github.com/satyasyahputra/gurubp-posting/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/satyasyahputra/gurubp-posting/compare/v1.0.0...v1.1.0
