@@ -1,1 +1,2792 @@
-[{"id":"blade-DrSw","k":"blade","n":"DranSword","c":"","t":"Attack","s":"BX-01","f":"blade-DrSw.webp"},{"id":"blade-HlSc","k":"blade","n":"HellsScythe","c":"","t":"Balance","s":"BX-02","f":"blade-HlSc.webp"},{"id":"blade-WzAr","k":"blade","n":"WizardArrow","c":"","t":"Stamina","s":"BX-03","f":"blade-WzAr.webp"},{"id":"blade-KnSh","k":"blade","n":"KnightShield","c":"","t":"Defense","s":"BX-04","f":"blade-KnSh.webp"},{"id":"blade-KnLn","k":"blade","n":"KnightLance","c":"","t":"Defense","s":"BX-13","f":"blade-KnLn.webp"},{"id":"blade-ShEd","k":"blade","n":"SharkEdge","c":"","t":"Attack","s":"BX-14","f":"blade-ShEd.webp"},{"id":"blade-LnCl","k":"blade","n":"LeonClaw","c":"","t":"Balance","s":"BX-15","f":"blade-LnCl.webp"},{"id":"blade-VpTl","k":"blade","n":"ViperTail","c":"","t":"Stamina","s":"BX-16","f":"blade-VpTl.webp"},{"id":"blade-RhHr","k":"blade","n":"RhinoHorn","c":"","t":"Defense","s":"BX-19","f":"blade-RhHr.webp"},{"id":"blade-HlSc2","k":"blade","n":"HellsScythe 2.0","c":"","t":"Balance","s":"CX-20","f":"blade-HlSc2.webp"},{"id":"blade-DrDg","k":"blade","n":"DranDagger","c":"","t":"Attack","s":"BX-20","f":"blade-DrDg.webp"},{"id":"blade-HlCh","k":"blade","n":"HellsChain","c":"","t":"Balance","s":"BX-21","f":"blade-HlCh.webp"},{"id":"blade-PhWn","k":"blade","n":"PhoenixWing","c":"","t":"Attack","s":"BX-23","f":"blade-PhWn.webp"},{"id":"blade-WyGl","k":"blade","n":"WyvernGale","c":"","t":"Stamina","s":"BX-24","f":"blade-WyGl.webp"},{"id":"blade-UnSt","k":"blade","n":"UnicornSting","c":"","t":"Balance","s":"BX-26","f":"blade-UnSt.webp"},{"id":"blade-SpCw","k":"blade","n":"SphinxCowl","c":"","t":"Defense","s":"BX-27","f":"blade-SpCw.webp"},{"id":"blade-TyBt","k":"blade","n":"TyrannoBeat","c":"","t":"Attack","s":"BX-31","f":"blade-TyBt.webp"},{"id":"blade-WsTg","k":"blade","n":"Weiss Tiger","c":"","t":"Balance","s":"BX-33","f":"blade-WsTg.webp"},{"id":"blade-CbDg","k":"blade","n":"Cobalt Dragoon","c":"","t":"Attack","s":"BX-34","f":"blade-CbDg.webp"},{"id":"blade-BlSh","k":"blade","n":"Black Shell","c":"","t":"Defense","s":"BX-35","f":"blade-BlSh.webp"},{"id":"blade-WhWv","k":"blade","n":"WhaleWave","c":"","t":"Balance","s":"BX-36","f":"blade-WhWv.webp"},{"id":"blade-BrSc","k":"blade","n":"BearScratch","c":"","t":"Defense","s":"BX-37","f":"blade-BrSc.webp"},{"id":"blade-CrGr","k":"blade","n":"Crimson Garuda","c":"","t":"Balance","s":"BX-38","f":"blade-CrGr.webp"},{"id":"blade-ShDr","k":"blade","n":"Shelter Drake","c":"","t":"Balance","s":"BX-39","f":"blade-ShDr.webp"},{"id":"blade-TrPr","k":"blade","n":"TriceraPress","c":"","t":"Defense","s":"BX-44","f":"blade-TrPr.webp"},{"id":"blade-SmCl","k":"blade","n":"SamuraiCalibur","c":"","t":"Balance","s":"BX-45","f":"blade-SmCl.webp"},{"id":"blade-CbDr","k":"blade","n":"Cobalt Drake","c":"","t":"Attack","s":"BX-46","f":"blade-CbDr.webp"},{"id":"blade-GtTc","k":"blade","n":"GoatTackle","c":"","t":"Balance","s":"BX-46","f":"blade-GtTc.webp"},{"id":"blade-DrSt","k":"blade","n":"DranStrike","c":"","t":"Attack","s":"BX-49","f":"blade-DrSt.webp"},{"id":"blade-HvRg","k":"blade","n":"Heaven's Ring","c":"","t":"Defense","s":"BX-50","f":"blade-HvRg.webp"},{"id":"blade-LuDr","k":"blade","n":"Luster Dragoon","c":"","t":"Attack","s":"BX-52","f":"blade-LuDr.webp"},{"id":"blade-KnSh2","k":"blade","n":"KnightShield 2.0","c":"","t":"Defense","s":"BX-53","f":"blade-KnSh2.webp"},{"id":"blade-WzAr2","k":"blade","n":"WizardArrow 2.0","c":"","t":"Stamina","s":"BX-53","f":"blade-WzAr2.webp"},{"id":"blade-SgSp","k":"blade","n":"Siegsuperion","c":"","t":"Balance","s":"BX-54","f":"blade-SgSp.webp"},{"id":"blade-HrSh","k":"blade","n":"Horus Shatter","c":"","t":"Stamina","s":"BX-55","f":"blade-HrSh.webp"},{"id":"blade-CyEy","k":"blade","n":"CyclopsEye","c":"","t":"Stamina","s":"BX-00","f":"blade-CyEy.webp"},{"id":"blade-DrSw2","k":"blade","n":"DranSword 2.0","c":"","t":"Attack","s":"BX-00","f":"blade-DrSw2.webp"},{"id":"blade-PhFt","k":"blade","n":"PhoenixFeather","c":"","t":"Attack","s":"BX","f":"blade-PhFt.webp"},{"id":"blade-ShKn","k":"blade","n":"ShinobiKnife","c":"","t":"Defense","s":"BX","f":"blade-ShKn.webp"},{"id":"blade-SmSt","k":"blade","n":"SamuraiSteel","c":"","t":"Balance","s":"BX","f":"blade-SmSt.webp"},{"id":"blade-PtSw","k":"blade","n":"PteraSwing","c":"","t":"Stamina","s":"BX","f":"blade-PtSw.webp"},{"id":"blade-MmTs","k":"blade","n":"MammothTusk","c":"","t":"Balance","s":"BX","f":"blade-MmTs.webp"},{"id":"blade-CrCr","k":"blade","n":"CrocoCrunch","c":"","t":"Attack","s":"BX","f":"blade-CrCr.webp"},{"id":"blade-TyRr","k":"blade","n":"TyrannoRoar","c":"","t":"Attack","s":"BX","f":"blade-TyRr.webp"},{"id":"blade-TrSp","k":"blade","n":"TriceraSpiky","c":"","t":"Defense","s":"BX","f":"blade-TrSp.webp"},{"id":"blade-ShGl","k":"blade","n":"SharkGill","c":"","t":"Stamina","s":"BX","f":"blade-ShGl.webp"},{"id":"blade-DrBs","k":"blade","n":"DranBuster","c":"","t":"Attack","s":"UX-01","f":"blade-DrBs.webp"},{"id":"blade-HlHm","k":"blade","n":"HellsHammer","c":"","t":"Balance","s":"UX-02","f":"blade-HlHm.webp"},{"id":"blade-WzRd","k":"blade","n":"WizardRod","c":"","t":"Stamina","s":"UX-03","f":"blade-WzRd.webp"},{"id":"blade-ShSh","k":"blade","n":"ShinobiShadow","c":"","t":"Defense","s":"UX-05","f":"blade-ShSh.webp"},{"id":"blade-LnCr","k":"blade","n":"LeonCrest","c":"","t":"Defense","s":"UX-06","f":"blade-LnCr.webp"},{"id":"blade-PhRd","k":"blade","n":"PhoenixRudder","c":"","t":"Stamina","s":"UX-07","f":"blade-PhRd.webp"},{"id":"blade-SlWl","k":"blade","n":"Silver Wolf","c":"","t":"Stamina","s":"UX-08","f":"blade-SlWl.webp"},{"id":"blade-SmSb","k":"blade","n":"SamuraiSaber","c":"","t":"Attack","s":"UX-09","f":"blade-SmSb.webp"},{"id":"blade-KnMl","k":"blade","n":"KnightMail","c":"","t":"Defense","s":"UX-10","f":"blade-KnMl.webp"},{"id":"blade-ImDr","k":"blade","n":"Impact Drake","c":"","t":"Attack","s":"UX-11","f":"blade-ImDr.webp"},{"id":"blade-GhCr","k":"blade","n":"GhostCircle","c":"","t":"Stamina","s":"UX-12","f":"blade-GhCr.webp"},{"id":"blade-GlRc","k":"blade","n":"GolemRock","c":"","t":"Defense","s":"UX-13","f":"blade-GlRc.webp"},{"id":"blade-ScSp","k":"blade","n":"ScorpioSpear","c":"","t":"Balance","s":"UX-14","f":"blade-ScSp.webp"},{"id":"blade-ShSc","k":"blade","n":"SharkScale","c":"","t":"Attack","s":"UX-15","f":"blade-ShSc.webp"},{"id":"blade-ClMr","k":"blade","n":"ClockMirage","c":"","t":"Stamina","s":"UX-16","f":"blade-ClMr.webp"},{"id":"blade-MtDg","k":"blade","n":"Meteor Dragoon","c":"","t":"Attack","s":"UX-17","f":"blade-MtDg.webp"},{"id":"blade-MmCr","k":"blade","n":"MummyCurse","c":"","t":"Defense","s":"UX-18","f":"blade-MmCr.webp"},{"id":"blade-BlGr","k":"blade","n":"Bullet Griffon","c":"","t":"Balance","s":"UX-19","f":"blade-BlGr.webp"},{"id":"blade-GlVl","k":"blade","n":"Glory Valkyrie","c":"","t":"Attack","s":"UX-20","f":"blade-GlVl.webp"},{"id":"blade-HlNt","k":"blade","n":"HellsNether","c":"","t":"Balance","s":"UX-21","f":"blade-HlNt.webp"},{"id":"blade-VnLc","k":"blade","n":"Vanish Lucifer","c":"","t":"Defense","s":"UX-22","f":"blade-VnLc.webp"},{"id":"blade-BsBr","k":"blade","n":"Bison Burrow","c":"","t":"Stamina","s":"UX-00","f":"blade-BsBr.webp"},{"id":"blade-OrCl","k":"blade","n":"OrochiCluster","c":"","t":"Attack","s":"UX","f":"blade-OrCl.webp"},{"id":"blade-ArPg","k":"blade","n":"Aero Pegasus","c":"","t":"Attack","s":"UX","f":"blade-ArPg.webp"},{"id":"blade-WyHv","k":"blade","n":"WyvernHover","c":"","t":"Defense","s":"UX","f":"blade-WyHv.webp"},{"id":"blade-cx-chip-Dr","k":"lock_chip","n":"Dran","c":"","t":"Attack","s":"CX-01","f":"blade-cx-chip-Dr.webp"},{"id":"blade-cx-main-Br","k":"main_blade","n":"Brave","c":"","t":"Attack","s":"CX-01","f":"blade-cx-main-Br.webp"},{"id":"blade-cx-assist-S","k":"assist_blade","n":"Slash","c":"","t":"Attack","s":"CX","f":"blade-cx-assist-S.webp"},{"id":"blade-cx-chip-Wz","k":"lock_chip","n":"Wizard","c":"","t":"Attack","s":"CX-02","f":"blade-cx-chip-Wz.webp"},{"id":"blade-cx-main-Ar","k":"main_blade","n":"Arc","c":"","t":"Stamina","s":"CX-02","f":"blade-cx-main-Ar.webp"},{"id":"blade-cx-assist-R","k":"assist_blade","n":"Round","c":"","t":"Stamina","s":"CX","f":"blade-cx-assist-R.webp"},{"id":"blade-cx-chip-Pr","k":"lock_chip","n":"Perseus","c":"","t":"Attack","s":"CX-03","f":"blade-cx-chip-Pr.webp"},{"id":"blade-cx-main-Dr","k":"main_blade","n":"Dark","c":"","t":"Defense","s":"CX-03","f":"blade-cx-main-Dr.webp"},{"id":"blade-cx-assist-B","k":"assist_blade","n":"Bumper","c":"","t":"Defense","s":"CX","f":"blade-cx-assist-B.webp"},{"id":"blade-cx-chip-Hl","k":"lock_chip","n":"Hells","c":"","t":"Attack","s":"CX-05","f":"blade-cx-chip-Hl.webp"},{"id":"blade-cx-chip-Rh","k":"lock_chip","n":"Rhino","c":"","t":"Attack","s":"CX-05","f":"blade-cx-chip-Rh.webp"},{"id":"blade-cx-main-Rp","k":"main_blade","n":"Reaper","c":"","t":"Balance","s":"CX-05","f":"blade-cx-main-Rp.webp"},{"id":"blade-cx-assist-T","k":"assist_blade","n":"Turn","c":"","t":"Balance","s":"CX","f":"blade-cx-assist-T.webp"},{"id":"blade-cx-assist-C","k":"assist_blade","n":"Charge","c":"","t":"Attack","s":"CX","f":"blade-cx-assist-C.webp"},{"id":"blade-cx-chip-Fx","k":"lock_chip","n":"Fox","c":"","t":"Attack","s":"CX-06","f":"blade-cx-chip-Fx.webp"},{"id":"blade-cx-main-Bs","k":"main_blade","n":"Brush","c":"","t":"Attack","s":"CX-06","f":"blade-cx-main-Bs.webp"},{"id":"blade-cx-assist-J","k":"assist_blade","n":"Jaggy","c":"","t":"Attack","s":"CX","f":"blade-cx-assist-J.webp"},{"id":"blade-cx-chip-Pg","k":"lock_chip","n":"Pegasus","c":"","t":"Attack","s":"CX-07","f":"blade-cx-chip-Pg.webp"},{"id":"blade-cx-main-Bl","k":"main_blade","n":"Blast","c":"","t":"Attack","s":"CX-07","f":"blade-cx-main-Bl.webp"},{"id":"blade-cx-assist-A","k":"assist_blade","n":"Assault","c":"","t":"Attack","s":"CX","f":"blade-cx-assist-A.webp"},{"id":"blade-cx-chip-Cr","k":"lock_chip","n":"Cerberus","c":"","t":"Attack","s":"CX-08","f":"blade-cx-chip-Cr.webp"},{"id":"blade-cx-chip-Wh","k":"lock_chip","n":"Whale","c":"","t":"Attack","s":"CX-08","f":"blade-cx-chip-Wh.webp"},{"id":"blade-cx-main-Fl","k":"main_blade","n":"Flame","c":"","t":"Stamina","s":"CX-08","f":"blade-cx-main-Fl.webp"},{"id":"blade-cx-assist-M","k":"assist_blade","n":"Massive","c":"","t":"Defense","s":"CX","f":"blade-cx-assist-M.webp"},{"id":"blade-cx-assist-W","k":"assist_blade","n":"Wheel","c":"","t":"Stamina","s":"CX","f":"blade-cx-assist-W.webp"},{"id":"blade-cx-chip-Sl","k":"lock_chip","n":"Sol","c":"","t":"Attack","s":"CX-09","f":"blade-cx-chip-Sl.webp"},{"id":"blade-cx-main-Ec","k":"main_blade","n":"Eclipse","c":"","t":"Balance","s":"CX-09","f":"blade-cx-main-Ec.webp"},{"id":"blade-cx-assist-D","k":"assist_blade","n":"Dual","c":"","t":"Balance","s":"CX","f":"blade-cx-assist-D.webp"},{"id":"blade-cx-chip-Wl","k":"lock_chip","n":"Wolf","c":"","t":"Attack","s":"CX-10","f":"blade-cx-chip-Wl.webp"},{"id":"blade-cx-main-Hn","k":"main_blade","n":"Hunt","c":"","t":"Stamina","s":"CX-10","f":"blade-cx-main-Hn.webp"},{"id":"blade-cx-assist-F","k":"assist_blade","n":"Free","c":"","t":"Stamina","s":"CX","f":"blade-cx-assist-F.webp"},{"id":"blade-cx-chip-Em","k":"lock_chip","n":"Emperor","c":"","t":"Attack","s":"CX-11","f":"blade-cx-chip-Em.webp"},{"id":"blade-cx-main-Mg","k":"main_blade","n":"Might","c":"","t":"Balance","s":"CX-11","f":"blade-cx-main-Mg.webp"},{"id":"blade-cx-assist-H","k":"assist_blade","n":"Heavy","c":"","t":"Defense","s":"CX","f":"blade-cx-assist-H.webp"},{"id":"blade-cx-chip-Ph","k":"lock_chip","n":"Phoenix","c":"","t":"Attack","s":"CX-12","f":"blade-cx-chip-Ph.webp"},{"id":"blade-cx-main-Fr","k":"main_blade","n":"Flare","c":"","t":"Defense","s":"CX-12","f":"blade-cx-main-Fr.webp"},{"id":"blade-cx-assist-Z","k":"assist_blade","n":"Zillion","c":"","t":"Balance","s":"CX","f":"blade-cx-assist-Z.webp"},{"id":"blade-cx-chip-Bh","k":"lock_chip","n":"Bahamut","c":"","t":"Attack","s":"CX-13","f":"blade-cx-chip-Bh.webp"},{"id":"blade-cx-over-B","k":"over_blade","n":"Break","c":"","t":"Attack","s":"CX-13","f":"blade-cx-over-B.webp"},{"id":"blade-cx-assist-K","k":"assist_blade","n":"Knuckle","c":"","t":"Attack","s":"CX","f":"blade-cx-assist-K.webp"},{"id":"blade-cx-metal-Bl","k":"metal_blade","n":"Blitz","c":"","t":"Attack","s":"CX-13","f":"blade-cx-metal-Bl.webp"},{"id":"blade-cx-chip-Kn","k":"lock_chip","n":"Knight","c":"","t":"Attack","s":"CX-14","f":"blade-cx-chip-Kn.webp"},{"id":"blade-cx-chip-Vl","k":"lock_chip","n":"Valkyrie","c":"","t":"Attack","s":"BXH-14","f":"blade-cx-chip-Vl.webp"},{"id":"blade-cx-main-Vl","k":"main_blade","n":"Volt","c":"","t":"Attack","s":"BXH-14","f":"blade-cx-main-Vl.webp"},{"id":"blade-cx-over-G","k":"over_blade","n":"Guard","c":"","t":"Defense","s":"CX-14","f":"blade-cx-over-G.webp"},{"id":"blade-cx-assist-V","k":"assist_blade","n":"Vertical","c":"","t":"Balance","s":"CX","f":"blade-cx-assist-V.webp"},{"id":"blade-cx-metal-Fr","k":"metal_blade","n":"Fortress","c":"","t":"Defense","s":"CX-14","f":"blade-cx-metal-Fr.webp"},{"id":"blade-cx-chip-Rg","k":"lock_chip","n":"Ragna","c":"","t":"Attack","s":"CX-15","f":"blade-cx-chip-Rg.webp"},{"id":"blade-cx-over-F","k":"over_blade","n":"Flow","c":"","t":"Stamina","s":"CX-15","f":"blade-cx-over-F.webp"},{"id":"blade-cx-assist-E","k":"assist_blade","n":"Erase","c":"","t":"Balance","s":"CX","f":"blade-cx-assist-E.webp"},{"id":"blade-cx-metal-Rg","k":"metal_blade","n":"Rage","c":"","t":"Attack","s":"CX-15","f":"blade-cx-metal-Rg.webp"},{"id":"blade-cx-chip-Un","k":"lock_chip","n":"Unicorn","c":"","t":"Attack","s":"CX-17","f":"blade-cx-chip-Un.webp"},{"id":"blade-cx-over-P","k":"over_blade","n":"Peak","c":"","t":"Balance","s":"CX-17","f":"blade-cx-over-P.webp"},{"id":"blade-cx-assist-O","k":"assist_blade","n":"Odd","c":"","t":"Balance","s":"CX","f":"blade-cx-assist-O.webp"},{"id":"blade-cx-metal-Dl","k":"metal_blade","n":"Delta","c":"","t":"Attack","s":"CX-17","f":"blade-cx-metal-Dl.webp"},{"id":"blade-cx-chip-Br","k":"lock_chip","n":"Brachio","c":"","t":"Stamina","s":"CX-18","f":"blade-cx-chip-Br.webp"},{"id":"blade-cx-over-O","k":"over_blade","n":"O","c":"","t":"Stamina","s":"CX-18","f":"blade-cx-over-O.webp"},{"id":"blade-cx-metal-Wh","k":"metal_blade","n":"Whip","c":"","t":"Stamina","s":"CX-18","f":"blade-cx-metal-Wh.webp"},{"id":"blade-cx-chip-Co","k":"lock_chip","n":"Croco","c":"","t":"Defense","s":"CX-19","f":"blade-cx-chip-Co.webp"},{"id":"blade-cx-over-T","k":"over_blade","n":"Tough","c":"","t":"Defense","s":"CX-19","f":"blade-cx-over-T.webp"},{"id":"blade-cx-assist-Q","k":"assist_blade","n":"Quell","c":"","t":"Defense","s":"CX","f":"blade-cx-assist-Q.webp"},{"id":"blade-cx-metal-Tr","k":"metal_blade","n":"Tread","c":"","t":"Defense","s":"CX-19","f":"blade-cx-metal-Tr.webp"},{"id":"blade-cx-chip-Ph-cx20","k":"lock_chip","n":"Phoenix","c":"","t":"Balance","s":"CX-20","f":"blade-cx-chip-Ph-cx20.webp"},{"id":"blade-cx-over-W","k":"over_blade","n":"Weight","c":"","t":"Balance","s":"CX-20","f":"blade-cx-over-W.webp"},{"id":"blade-cx-metal-Fc","k":"metal_blade","n":"Force","c":"","t":"Balance","s":"CX-20","f":"blade-cx-metal-Fc.webp"},{"id":"blade-cx-chip-Eva01","k":"lock_chip","n":"EVA Unit-01","c":"","t":"Attack","s":"CX-00","f":"blade-cx-chip-Eva01.webp"},{"id":"blade-cx-chip-Eva00","k":"lock_chip","n":"EVA Unit-00","c":"","t":"Stamina","s":"CX-00","f":"blade-cx-chip-Eva00.webp"},{"id":"blade-cx-chip-Eva02","k":"lock_chip","n":"EVA Unit-02","c":"","t":"Balance","s":"CX-00","f":"blade-cx-chip-Eva02.webp"},{"id":"blade-cx-chip-Tg","k":"lock_chip","n":"Tiga","c":"","t":"Balance","s":"CX-00","f":"blade-cx-chip-Tg.webp"},{"id":"blade-cx-chip-Kd","k":"lock_chip","n":"Kid","c":"","t":"Balance","s":"CX-00","f":"blade-cx-chip-Kd.webp"},{"id":"blade-cx-chip-Ln","k":"lock_chip","n":"Leon","c":"","t":"Attack","s":"CX-00","f":"blade-cx-chip-Ln.webp"},{"id":"blade-cx-chip-Dr-black","k":"lock_chip","n":"Dran","c":"","t":"Attack","s":"CX-00","f":"blade-cx-chip-Dr-black.webp"},{"id":"blade-cx-chip-Ho","k":"lock_chip","n":"Hornet","c":"","t":"Balance","s":"CX-00","f":"blade-cx-chip-Ho.webp"},{"id":"blade-cx-chip-Kr","k":"lock_chip","n":"Kraken","c":"","t":"Stamina","s":"CX-00","f":"blade-cx-chip-Kr.webp"},{"id":"blade-cx-chip-Bk","k":"lock_chip","n":"Bucks","c":"","t":"Defense","s":"CX-00","f":"blade-cx-chip-Bk.webp"},{"id":"blade-cx-chip-Dk","k":"lock_chip","n":"Drake","c":"","t":"Attack","s":"CX-00","f":"blade-cx-chip-Dk.webp"},{"id":"blade-cx-main-Fn","k":"main_blade","n":"Fang","c":"","t":"Attack","s":"CX-00","f":"blade-cx-main-Fn.webp"},{"id":"blade-cx-main-Ft","k":"main_blade","n":"Fort","c":"","t":"Balance","s":"CX-00","f":"blade-cx-main-Ft.webp"},{"id":"blade-cx-main-Wg","k":"main_blade","n":"Wriggle","c":"","t":"Stamina","s":"CX-00","f":"blade-cx-main-Wg.webp"},{"id":"blade-cx-main-An","k":"main_blade","n":"Antlers","c":"","t":"Defense","s":"CX-00","f":"blade-cx-main-An.webp"},{"id":"blade-cx-assist-G","k":"assist_blade","n":"G","c":"","t":"Attack","s":"CX","f":"blade-cx-assist-G.webp"},{"id":"blade-DrSp","k":"blade","n":"Dranzer Spiral","c":"","t":"Balance","s":"BXG-01","f":"blade-DrSp.webp"},{"id":"blade-DrSl","k":"blade","n":"Driger Slash","c":"","t":"Balance","s":"BXG-04","f":"blade-DrSl.webp"},{"id":"blade-LtLdU","k":"blade","n":"Lightning L-Drago (Upper)","c":"","t":"Attack","s":"BXG-07","f":"blade-LtLdU.webp"},{"id":"blade-LtLdR","k":"blade","n":"Lightning L-Drago (Rapid)","c":"","t":"Attack","s":"BXG-07","f":"blade-LtLdR.webp"},{"id":"blade-DrSh","k":"blade","n":"Draciel Shield","c":"","t":"Defense","s":"BXG-11","f":"blade-DrSh.webp"},{"id":"blade-XnXc","k":"blade","n":"Xeno Xcalibur","c":"","t":"Attack","s":"BXG-13","f":"blade-XnXc.webp"},{"id":"blade-RkLn","k":"blade","n":"Rock Leone","c":"","t":"Defense","s":"BXG-20","f":"blade-RkLn.webp"},{"id":"blade-S2","k":"blade","n":"Storm Spriggan","c":"","t":"Balance","s":"BXG-21","f":"blade-S2.webp"},{"id":"blade-DgSt","k":"blade","n":"Dragoon Storm","c":"","t":"Attack","s":"BXG-22","f":"blade-DgSt.webp"},{"id":"blade-StPg","k":"blade","n":"Storm Pegasis","c":"","t":"Attack","s":"BX-00","f":"blade-StPg.webp"},{"id":"blade-V2","k":"blade","n":"Victory Valkyrie","c":"","t":"Attack","s":"BXG-00","f":"blade-V2.webp"},{"id":"blade-Capt","k":"blade","n":"Captain America","c":"","t":"Attack","s":"BXA-03","f":"blade-Capt.webp"},{"id":"blade-Redh","k":"blade","n":"Red Hulk","c":"","t":"Attack","s":"BXA-03","f":"blade-Redh.webp"},{"id":"blade-Mile","k":"blade","n":"Miles Morales","c":"","t":"Stamina","s":"BXA-04","f":"blade-Mile.webp"},{"id":"blade-Gree","k":"blade","n":"Green Goblin","c":"","t":"Stamina","s":"BXA-04","f":"blade-Gree.webp"},{"id":"blade-Obiw","k":"blade","n":"Obi-Wan Kenobi","c":"","t":"Defense","s":"BXA-05","f":"blade-Obiw.webp"},{"id":"blade-Gene","k":"blade","n":"General Grievous","c":"","t":"Defense","s":"BXA-05","f":"blade-Gene.webp"},{"id":"blade-Chew","k":"blade","n":"Chewbacca","c":"","t":"Stamina","s":"BXA-06","f":"blade-Chew.webp"},{"id":"blade-Stor","k":"blade","n":"Stormtrooper","c":"","t":"Defense","s":"BXA-06","f":"blade-Stor.webp"},{"id":"blade-Iron","k":"blade","n":"Ironman","c":"","t":"Defense","s":"BXG-29","f":"blade-Iron.webp"},{"id":"blade-Than","k":"blade","n":"Thanos","c":"","t":"Defense","s":"BXG-29","f":"blade-Than.webp"},{"id":"blade-Spid","k":"blade","n":"Spiderman","c":"","t":"Stamina","s":"BXG-30","f":"blade-Spid.webp"},{"id":"blade-Veno","k":"blade","n":"Venom","c":"","t":"Attack","s":"BXG-30","f":"blade-Veno.webp"},{"id":"blade-Luke","k":"blade","n":"Luke Skywalker","c":"","t":"Defense","s":"BXG-33","f":"blade-Luke.webp"},{"id":"blade-Dart","k":"blade","n":"Darth Vader","c":"","t":"Defense","s":"BXG-33","f":"blade-Dart.webp"},{"id":"blade-Mand","k":"blade","n":"The Mandalorian","c":"","t":"Balance","s":"BXG-34","f":"blade-Mand.webp"},{"id":"blade-Moff","k":"blade","n":"Moff Gideon","c":"","t":"Balance","s":"BXG-34","f":"blade-Moff.webp"},{"id":"blade-Opme","k":"blade","n":"Optimus Prime","c":"","t":"Defense","s":"BXG-36","f":"blade-Opme.webp"},{"id":"blade-Mega","k":"blade","n":"Megatron","c":"","t":"Balance","s":"BXG-36","f":"blade-Mega.webp"},{"id":"blade-Opal","k":"blade","n":"Optimus Primal","c":"","t":"Attack","s":"BXG-37","f":"blade-Opal.webp"},{"id":"blade-Star","k":"blade","n":"Starscream","c":"","t":"Stamina","s":"BXG-37","f":"blade-Star.webp"},{"id":"blade-Trex","k":"blade","n":"T-Rex","c":"","t":"Attack","s":"BXG-40","f":"blade-Trex.webp"},{"id":"blade-Mosa","k":"blade","n":"Mosasaurus","c":"","t":"Defense","s":"BXG-40","f":"blade-Mosa.webp"},{"id":"blade-Spno","k":"blade","n":"Spinosaurus","c":"","t":"Attack","s":"BXG-41","f":"blade-Spno.webp"},{"id":"blade-Qtzl","k":"blade","n":"Quetzalcoatlus","c":"","t":"Balance","s":"BXG-41","f":"blade-Qtzl.webp"},{"id":"blade-Grog","k":"blade","n":"Grogu","c":"","t":"Defense","s":"","f":"blade-Grog.webp"},{"id":"blade-Bumb","k":"blade","n":"Bumblebee","c":"","t":"Defense","s":"","f":"blade-Bumb.webp"},{"id":"blade-Shoc","k":"blade","n":"Shockwave","c":"","t":"Stamina","s":"","f":"blade-Shoc.webp"},{"id":"ratchet-0-60","k":"ratchet","n":"0-60","c":"","t":"Defense","s":"","f":"ratchet-0-60.webp"},{"id":"ratchet-0-70","k":"ratchet","n":"0-70","c":"","t":"Defense","s":"","f":"ratchet-0-70.webp"},{"id":"ratchet-0-80","k":"ratchet","n":"0-80","c":"","t":"Defense","s":"","f":"ratchet-0-80.webp"},{"id":"ratchet-1-50","k":"ratchet","n":"1-50","c":"","t":"Attack","s":"","f":"ratchet-1-50.webp"},{"id":"ratchet-1-60","k":"ratchet","n":"1-60","c":"","t":"Attack","s":"","f":"ratchet-1-60.webp"},{"id":"ratchet-1-70","k":"ratchet","n":"1-70","c":"","t":"Attack","s":"","f":"ratchet-1-70.webp"},{"id":"ratchet-1-80","k":"ratchet","n":"1-80","c":"","t":"Attack","s":"","f":"ratchet-1-80.webp"},{"id":"ratchet-2-60","k":"ratchet","n":"2-60","c":"","t":"Balance","s":"","f":"ratchet-2-60.webp"},{"id":"ratchet-2-70","k":"ratchet","n":"2-70","c":"","t":"Balance","s":"","f":"ratchet-2-70.webp"},{"id":"ratchet-2-80","k":"ratchet","n":"2-80","c":"","t":"Balance","s":"","f":"ratchet-2-80.webp"},{"id":"ratchet-3-60","k":"ratchet","n":"3-60","c":"","t":"Attack","s":"","f":"ratchet-3-60.webp"},{"id":"ratchet-3-70","k":"ratchet","n":"3-70","c":"","t":"Attack","s":"","f":"ratchet-3-70.webp"},{"id":"ratchet-3-80","k":"ratchet","n":"3-80","c":"","t":"Attack","s":"","f":"ratchet-3-80.webp"},{"id":"ratchet-3-85","k":"ratchet","n":"3-85","c":"","t":"Attack","s":"","f":"ratchet-3-85.webp"},{"id":"ratchet-4-50","k":"ratchet","n":"4-50","c":"","t":"Defense","s":"","f":"ratchet-4-50.webp"},{"id":"ratchet-4-55","k":"ratchet","n":"4-55","c":"","t":"Defense","s":"","f":"ratchet-4-55.webp"},{"id":"ratchet-4-60","k":"ratchet","n":"4-60","c":"","t":"Defense","s":"","f":"ratchet-4-60.webp"},{"id":"ratchet-4-70","k":"ratchet","n":"4-70","c":"","t":"Defense","s":"","f":"ratchet-4-70.webp"},{"id":"ratchet-4-80","k":"ratchet","n":"4-80","c":"","t":"Defense","s":"","f":"ratchet-4-80.webp"},{"id":"ratchet-5-50","k":"ratchet","n":"5-50","c":"","t":"Defense","s":"","f":"ratchet-5-50.webp"},{"id":"ratchet-5-60","k":"ratchet","n":"5-60","c":"","t":"Defense","s":"","f":"ratchet-5-60.webp"},{"id":"ratchet-5-70","k":"ratchet","n":"5-70","c":"","t":"Defense","s":"","f":"ratchet-5-70.webp"},{"id":"ratchet-5-80","k":"ratchet","n":"5-80","c":"","t":"Defense","s":"","f":"ratchet-5-80.webp"},{"id":"ratchet-6-60","k":"ratchet","n":"6-60","c":"","t":"Attack","s":"","f":"ratchet-6-60.webp"},{"id":"ratchet-6-70","k":"ratchet","n":"6-70","c":"","t":"Attack","s":"","f":"ratchet-6-70.webp"},{"id":"ratchet-6-80","k":"ratchet","n":"6-80","c":"","t":"Attack","s":"","f":"ratchet-6-80.webp"},{"id":"ratchet-7-55","k":"ratchet","n":"7-55","c":"","t":"Defense","s":"","f":"ratchet-7-55.webp"},{"id":"ratchet-7-60","k":"ratchet","n":"7-60","c":"","t":"Defense","s":"","f":"ratchet-7-60.webp"},{"id":"ratchet-7-70","k":"ratchet","n":"7-70","c":"","t":"Defense","s":"","f":"ratchet-7-70.webp"},{"id":"ratchet-7-80","k":"ratchet","n":"7-80","c":"","t":"Defense","s":"","f":"ratchet-7-80.webp"},{"id":"ratchet-8-70","k":"ratchet","n":"8-70","c":"","t":"Balance","s":"","f":"ratchet-8-70.webp"},{"id":"ratchet-8-80","k":"ratchet","n":"8-80","c":"","t":"Balance","s":"","f":"ratchet-8-80.webp"},{"id":"ratchet-9-60","k":"ratchet","n":"9-60","c":"","t":"Attack","s":"","f":"ratchet-9-60.webp"},{"id":"ratchet-9-65","k":"ratchet","n":"9-65","c":"","t":"Attack","s":"","f":"ratchet-9-65.webp"},{"id":"ratchet-9-70","k":"ratchet","n":"9-70","c":"","t":"Attack","s":"","f":"ratchet-9-70.webp"},{"id":"ratchet-9-80","k":"ratchet","n":"9-80","c":"","t":"Attack","s":"","f":"ratchet-9-80.webp"},{"id":"ratchet-M-65","k":"ratchet","n":"M-65","c":"","t":"Stamina","s":"","f":"ratchet-M-65.webp"},{"id":"ratchet-M-85","k":"ratchet","n":"M-85","c":"","t":"Stamina","s":"","f":"ratchet-M-85.webp"},{"id":"bit-A","k":"bit","n":"Accel","c":"A","t":"Attack","s":"","f":"bit-A.webp"},{"id":"bit-B","k":"bit","n":"Ball","c":"B","t":"Stamina","s":"","f":"bit-B.webp"},{"id":"bit-BS","k":"bit","n":"Bound Spike","c":"BS","t":"Defense","s":"","f":"bit-BS.webp"},{"id":"bit-C","k":"bit","n":"Cyclone","c":"C","t":"Attack","s":"","f":"bit-C.webp"},{"id":"bit-D","k":"bit","n":"Dot","c":"D","t":"Defense","s":"","f":"bit-D.webp"},{"id":"bit-DB","k":"bit","n":"Disk Ball","c":"DB","t":"Stamina","s":"","f":"bit-DB.webp"},{"id":"bit-DS","k":"bit","n":"Disk Spike","c":"DS","t":"Defense","s":"","f":"bit-DS.webp"},{"id":"bit-E","k":"bit","n":"Elevate","c":"E","t":"Balance","s":"","f":"bit-E.webp"},{"id":"bit-F","k":"bit","n":"Flat","c":"F","t":"Attack","s":"","f":"bit-F.webp"},{"id":"bit-FB","k":"bit","n":"Free Ball","c":"FB","t":"Stamina","s":"","f":"bit-FB.webp"},{"id":"bit-FF","k":"bit","n":"Free Flat","c":"FF","t":"Attack","s":"","f":"bit-FF.webp"},{"id":"bit-G","k":"bit","n":"Glide","c":"G","t":"Stamina","s":"","f":"bit-G.webp"},{"id":"bit-GB","k":"bit","n":"Glide Ball","c":"GB","t":"Stamina","s":"","f":"bit-GB.webp"},{"id":"bit-GF","k":"bit","n":"Glide Flat","c":"GF","t":"Attack","s":"","f":"bit-GF.webp"},{"id":"bit-GN","k":"bit","n":"Gear Needle","c":"GN","t":"Defense","s":"","f":"bit-GN.webp"},{"id":"bit-GP","k":"bit","n":"Glide Point","c":"GP","t":"Balance","s":"","f":"bit-GP.webp"},{"id":"bit-GR","k":"bit","n":"Glide Rush","c":"GR","t":"Attack","s":"","f":"bit-GR.webp"},{"id":"bit-GU","k":"bit","n":"Glide Unite","c":"GU","t":"Balance","s":"","f":"bit-GU.webp"},{"id":"bit-H","k":"bit","n":"Hexa","c":"H","t":"Balance","s":"","f":"bit-H.webp"},{"id":"bit-HN","k":"bit","n":"High Needle","c":"HN","t":"Defense","s":"","f":"bit-HN.webp"},{"id":"bit-HT","k":"bit","n":"High Taper","c":"HT","t":"Balance","s":"","f":"bit-HT.webp"},{"id":"bit-I","k":"bit","n":"Ignition","c":"I","t":"Attack","s":"","f":"bit-I.webp"},{"id":"bit-J","k":"bit","n":"Jolt","c":"J","t":"Attack","s":"","f":"bit-J.webp"},{"id":"bit-K","k":"bit","n":"Kick","c":"K","t":"Balance","s":"","f":"bit-K.webp"},{"id":"bit-L","k":"bit","n":"Level","c":"L","t":"Attack","s":"","f":"bit-L.webp"},{"id":"bit-LC","k":"bit","n":"Low Cyclone","c":"LC","t":"Attack","s":"","f":"bit-LC.webp"},{"id":"bit-LF","k":"bit","n":"Low Flat","c":"LF","t":"Attack","s":"","f":"bit-LF.webp"},{"id":"bit-LO","k":"bit","n":"Low Orb","c":"LO","t":"Stamina","s":"","f":"bit-LO.webp"},{"id":"bit-LP","k":"bit","n":"Low Point","c":"LP","t":"Balance","s":"","f":"bit-LP.webp"},{"id":"bit-LR","k":"bit","n":"Low Rush","c":"LR","t":"Attack","s":"","f":"bit-LR.webp"},{"id":"bit-M","k":"bit","n":"Merge","c":"M","t":"Balance","s":"","f":"bit-M.webp"},{"id":"bit-MN","k":"bit","n":"Metal Needle","c":"MN","t":"Defense","s":"","f":"bit-MN.webp"},{"id":"bit-MO","k":"bit","n":"Metal Orb","c":"MO","t":"Stamina","s":"","f":"bit-MO.webp"},{"id":"bit-MT","k":"bit","n":"Metal Taper","c":"MT","t":"Balance","s":"","f":"bit-MT.webp"},{"id":"bit-N","k":"bit","n":"Needle","c":"N","t":"Defense","s":"","f":"bit-N.webp"},{"id":"bit-Nr","k":"bit","n":"Narrow","c":"Nr","t":"Stamina","s":"","f":"bit-Nr.webp"},{"id":"bit-O","k":"bit","n":"Orb","c":"O","t":"Stamina","s":"","f":"bit-O.webp"},{"id":"bit-Op","k":"bit","n":"Operate","c":"Op","t":"Balance","s":"","f":"bit-Op.webp"},{"id":"bit-P","k":"bit","n":"Point","c":"P","t":"Balance","s":"","f":"bit-P.webp"},{"id":"bit-Q","k":"bit","n":"Quake","c":"Q","t":"Attack","s":"","f":"bit-Q.webp"},{"id":"bit-R","k":"bit","n":"Rush","c":"R","t":"Attack","s":"","f":"bit-R.webp"},{"id":"bit-RA","k":"bit","n":"Rubber Accel","c":"RA","t":"Attack","s":"","f":"bit-RA.webp"},{"id":"bit-S","k":"bit","n":"Spike","c":"S","t":"Defense","s":"","f":"bit-S.webp"},{"id":"bit-T","k":"bit","n":"Taper","c":"T","t":"Balance","s":"","f":"bit-T.webp"},{"id":"bit-TK","k":"bit","n":"Taper Kick","c":"TK","t":"Balance","s":"","f":"bit-TK.webp"},{"id":"bit-TP","k":"bit","n":"Taper Point","c":"TP","t":"Balance","s":"","f":"bit-TP.webp"},{"id":"bit-Tr","k":"bit","n":"Turbo","c":"Tr","t":"Attack","s":"","f":"bit-Tr.webp"},{"id":"bit-U","k":"bit","n":"Unite","c":"U","t":"Balance","s":"","f":"bit-U.webp"},{"id":"bit-UF","k":"bit","n":"Under Flat","c":"UF","t":"Attack","s":"","f":"bit-UF.webp"},{"id":"bit-UN","k":"bit","n":"Under Needle","c":"UN","t":"Defense","s":"","f":"bit-UN.webp"},{"id":"bit-V","k":"bit","n":"Vortex","c":"V","t":"Attack","s":"","f":"bit-V.webp"},{"id":"bit-W","k":"bit","n":"Wedge","c":"W","t":"Defense","s":"","f":"bit-W.webp"},{"id":"bit-WB","k":"bit","n":"Wall Ball","c":"WB","t":"Stamina","s":"","f":"bit-WB.webp"},{"id":"bit-WW","k":"bit","n":"Wall Wedge","c":"WW","t":"Defense","s":"","f":"bit-WW.webp"},{"id":"bit-Y","k":"bit","n":"Yielding","c":"Y","t":"Stamina","s":"","f":"bit-Y.webp"},{"id":"bit-Z","k":"bit","n":"Zap","c":"Z","t":"Balance","s":"","f":"bit-Z.webp"}]
+[
+    {
+        "id": "blade-DrSw",
+        "k": "blade",
+        "n": "DranSword",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-01",
+        "f": "blade-DrSw.webp"
+    },
+    {
+        "id": "blade-HlSc",
+        "k": "blade",
+        "n": "HellsScythe",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-02",
+        "f": "blade-HlSc.webp"
+    },
+    {
+        "id": "blade-WzAr",
+        "k": "blade",
+        "n": "WizardArrow",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX-03",
+        "f": "blade-WzAr.webp"
+    },
+    {
+        "id": "blade-KnSh",
+        "k": "blade",
+        "n": "KnightShield",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-04",
+        "f": "blade-KnSh.webp"
+    },
+    {
+        "id": "blade-KnLn",
+        "k": "blade",
+        "n": "KnightLance",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-13",
+        "f": "blade-KnLn.webp"
+    },
+    {
+        "id": "blade-ShEd",
+        "k": "blade",
+        "n": "SharkEdge",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-14",
+        "f": "blade-ShEd.webp"
+    },
+    {
+        "id": "blade-LnCl",
+        "k": "blade",
+        "n": "LeonClaw",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-15",
+        "f": "blade-LnCl.webp"
+    },
+    {
+        "id": "blade-VpTl",
+        "k": "blade",
+        "n": "ViperTail",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX-16",
+        "f": "blade-VpTl.webp"
+    },
+    {
+        "id": "blade-RhHr",
+        "k": "blade",
+        "n": "RhinoHorn",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-19",
+        "f": "blade-RhHr.webp"
+    },
+    {
+        "id": "blade-HlSc2",
+        "k": "blade",
+        "n": "HellsScythe 2.0",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-20",
+        "f": "blade-HlSc2.webp"
+    },
+    {
+        "id": "blade-DrDg",
+        "k": "blade",
+        "n": "DranDagger",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-20",
+        "f": "blade-DrDg.webp"
+    },
+    {
+        "id": "blade-HlCh",
+        "k": "blade",
+        "n": "HellsChain",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-21",
+        "f": "blade-HlCh.webp"
+    },
+    {
+        "id": "blade-PhWn",
+        "k": "blade",
+        "n": "PhoenixWing",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-23",
+        "f": "blade-PhWn.webp"
+    },
+    {
+        "id": "blade-WyGl",
+        "k": "blade",
+        "n": "WyvernGale",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX-24",
+        "f": "blade-WyGl.webp"
+    },
+    {
+        "id": "blade-UnSt",
+        "k": "blade",
+        "n": "UnicornSting",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-26",
+        "f": "blade-UnSt.webp"
+    },
+    {
+        "id": "blade-SpCw",
+        "k": "blade",
+        "n": "SphinxCowl",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-27",
+        "f": "blade-SpCw.webp"
+    },
+    {
+        "id": "blade-TyBt",
+        "k": "blade",
+        "n": "TyrannoBeat",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-31",
+        "f": "blade-TyBt.webp"
+    },
+    {
+        "id": "blade-WsTg",
+        "k": "blade",
+        "n": "Weiss Tiger",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-33",
+        "f": "blade-WsTg.webp"
+    },
+    {
+        "id": "blade-CbDg",
+        "k": "blade",
+        "n": "Cobalt Dragoon",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-34",
+        "f": "blade-CbDg.webp"
+    },
+    {
+        "id": "blade-BlSh",
+        "k": "blade",
+        "n": "Black Shell",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-35",
+        "f": "blade-BlSh.webp"
+    },
+    {
+        "id": "blade-WhWv",
+        "k": "blade",
+        "n": "WhaleWave",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-36",
+        "f": "blade-WhWv.webp"
+    },
+    {
+        "id": "blade-BrSc",
+        "k": "blade",
+        "n": "BearScratch",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-37",
+        "f": "blade-BrSc.webp"
+    },
+    {
+        "id": "blade-CrGr",
+        "k": "blade",
+        "n": "Crimson Garuda",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-38",
+        "f": "blade-CrGr.webp"
+    },
+    {
+        "id": "blade-ShDr",
+        "k": "blade",
+        "n": "Shelter Drake",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-39",
+        "f": "blade-ShDr.webp"
+    },
+    {
+        "id": "blade-TrPr",
+        "k": "blade",
+        "n": "TriceraPress",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-44",
+        "f": "blade-TrPr.webp"
+    },
+    {
+        "id": "blade-SmCl",
+        "k": "blade",
+        "n": "SamuraiCalibur",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-45",
+        "f": "blade-SmCl.webp"
+    },
+    {
+        "id": "blade-CbDr",
+        "k": "blade",
+        "n": "Cobalt Drake",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-46",
+        "f": "blade-CbDr.webp"
+    },
+    {
+        "id": "blade-GtTc",
+        "k": "blade",
+        "n": "GoatTackle",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-46",
+        "f": "blade-GtTc.webp"
+    },
+    {
+        "id": "blade-DrSt",
+        "k": "blade",
+        "n": "DranStrike",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-49",
+        "f": "blade-DrSt.webp"
+    },
+    {
+        "id": "blade-HvRg",
+        "k": "blade",
+        "n": "Heaven's Ring",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-50",
+        "f": "blade-HvRg.webp"
+    },
+    {
+        "id": "blade-LuDr",
+        "k": "blade",
+        "n": "Luster Dragoon",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-52",
+        "f": "blade-LuDr.webp"
+    },
+    {
+        "id": "blade-KnSh2",
+        "k": "blade",
+        "n": "KnightShield 2.0",
+        "c": "",
+        "t": "Defense",
+        "s": "BX-53",
+        "f": "blade-KnSh2.webp"
+    },
+    {
+        "id": "blade-WzAr2",
+        "k": "blade",
+        "n": "WizardArrow 2.0",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX-53",
+        "f": "blade-WzAr2.webp"
+    },
+    {
+        "id": "blade-SgSp",
+        "k": "blade",
+        "n": "Siegsuperion",
+        "c": "",
+        "t": "Balance",
+        "s": "BX-54",
+        "f": "blade-SgSp.webp"
+    },
+    {
+        "id": "blade-HrSh",
+        "k": "blade",
+        "n": "Horus Shatter",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX-55",
+        "f": "blade-HrSh.webp"
+    },
+    {
+        "id": "blade-CyEy",
+        "k": "blade",
+        "n": "CyclopsEye",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX-00",
+        "f": "blade-CyEy.webp"
+    },
+    {
+        "id": "blade-DrSw2",
+        "k": "blade",
+        "n": "DranSword 2.0",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-00",
+        "f": "blade-DrSw2.webp"
+    },
+    {
+        "id": "blade-PhFt",
+        "k": "blade",
+        "n": "PhoenixFeather",
+        "c": "",
+        "t": "Attack",
+        "s": "BX",
+        "f": "blade-PhFt.webp"
+    },
+    {
+        "id": "blade-ShKn",
+        "k": "blade",
+        "n": "ShinobiKnife",
+        "c": "",
+        "t": "Defense",
+        "s": "BX",
+        "f": "blade-ShKn.webp"
+    },
+    {
+        "id": "blade-SmSt",
+        "k": "blade",
+        "n": "SamuraiSteel",
+        "c": "",
+        "t": "Balance",
+        "s": "BX",
+        "f": "blade-SmSt.webp"
+    },
+    {
+        "id": "blade-PtSw",
+        "k": "blade",
+        "n": "PteraSwing",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX",
+        "f": "blade-PtSw.webp"
+    },
+    {
+        "id": "blade-MmTs",
+        "k": "blade",
+        "n": "MammothTusk",
+        "c": "",
+        "t": "Balance",
+        "s": "BX",
+        "f": "blade-MmTs.webp"
+    },
+    {
+        "id": "blade-CrCr",
+        "k": "blade",
+        "n": "CrocoCrunch",
+        "c": "",
+        "t": "Attack",
+        "s": "BX",
+        "f": "blade-CrCr.webp"
+    },
+    {
+        "id": "blade-TyRr",
+        "k": "blade",
+        "n": "TyrannoRoar",
+        "c": "",
+        "t": "Attack",
+        "s": "BX",
+        "f": "blade-TyRr.webp"
+    },
+    {
+        "id": "blade-TrSp",
+        "k": "blade",
+        "n": "TriceraSpiky",
+        "c": "",
+        "t": "Defense",
+        "s": "BX",
+        "f": "blade-TrSp.webp"
+    },
+    {
+        "id": "blade-ShGl",
+        "k": "blade",
+        "n": "SharkGill",
+        "c": "",
+        "t": "Stamina",
+        "s": "BX",
+        "f": "blade-ShGl.webp"
+    },
+    {
+        "id": "blade-DrBs",
+        "k": "blade",
+        "n": "DranBuster",
+        "c": "",
+        "t": "Attack",
+        "s": "UX-01",
+        "f": "blade-DrBs.webp"
+    },
+    {
+        "id": "blade-HlHm",
+        "k": "blade",
+        "n": "HellsHammer",
+        "c": "",
+        "t": "Balance",
+        "s": "UX-02",
+        "f": "blade-HlHm.webp"
+    },
+    {
+        "id": "blade-WzRd",
+        "k": "blade",
+        "n": "WizardRod",
+        "c": "",
+        "t": "Stamina",
+        "s": "UX-03",
+        "f": "blade-WzRd.webp"
+    },
+    {
+        "id": "blade-ShSh",
+        "k": "blade",
+        "n": "ShinobiShadow",
+        "c": "",
+        "t": "Defense",
+        "s": "UX-05",
+        "f": "blade-ShSh.webp"
+    },
+    {
+        "id": "blade-LnCr",
+        "k": "blade",
+        "n": "LeonCrest",
+        "c": "",
+        "t": "Defense",
+        "s": "UX-06",
+        "f": "blade-LnCr.webp"
+    },
+    {
+        "id": "blade-PhRd",
+        "k": "blade",
+        "n": "PhoenixRudder",
+        "c": "",
+        "t": "Stamina",
+        "s": "UX-07",
+        "f": "blade-PhRd.webp"
+    },
+    {
+        "id": "blade-SlWl",
+        "k": "blade",
+        "n": "Silver Wolf",
+        "c": "",
+        "t": "Stamina",
+        "s": "UX-08",
+        "f": "blade-SlWl.webp"
+    },
+    {
+        "id": "blade-SmSb",
+        "k": "blade",
+        "n": "SamuraiSaber",
+        "c": "",
+        "t": "Attack",
+        "s": "UX-09",
+        "f": "blade-SmSb.webp"
+    },
+    {
+        "id": "blade-KnMl",
+        "k": "blade",
+        "n": "KnightMail",
+        "c": "",
+        "t": "Defense",
+        "s": "UX-10",
+        "f": "blade-KnMl.webp"
+    },
+    {
+        "id": "blade-ImDr",
+        "k": "blade",
+        "n": "Impact Drake",
+        "c": "",
+        "t": "Attack",
+        "s": "UX-11",
+        "f": "blade-ImDr.webp"
+    },
+    {
+        "id": "blade-GhCr",
+        "k": "blade",
+        "n": "GhostCircle",
+        "c": "",
+        "t": "Stamina",
+        "s": "UX-12",
+        "f": "blade-GhCr.webp"
+    },
+    {
+        "id": "blade-GlRc",
+        "k": "blade",
+        "n": "GolemRock",
+        "c": "",
+        "t": "Defense",
+        "s": "UX-13",
+        "f": "blade-GlRc.webp"
+    },
+    {
+        "id": "blade-ScSp",
+        "k": "blade",
+        "n": "ScorpioSpear",
+        "c": "",
+        "t": "Balance",
+        "s": "UX-14",
+        "f": "blade-ScSp.webp"
+    },
+    {
+        "id": "blade-ShSc",
+        "k": "blade",
+        "n": "SharkScale",
+        "c": "",
+        "t": "Attack",
+        "s": "UX-15",
+        "f": "blade-ShSc.webp"
+    },
+    {
+        "id": "blade-ClMr",
+        "k": "blade",
+        "n": "ClockMirage",
+        "c": "",
+        "t": "Stamina",
+        "s": "UX-16",
+        "f": "blade-ClMr.webp"
+    },
+    {
+        "id": "blade-MtDg",
+        "k": "blade",
+        "n": "Meteor Dragoon",
+        "c": "",
+        "t": "Attack",
+        "s": "UX-17",
+        "f": "blade-MtDg.webp"
+    },
+    {
+        "id": "blade-MmCr",
+        "k": "blade",
+        "n": "MummyCurse",
+        "c": "",
+        "t": "Defense",
+        "s": "UX-18",
+        "f": "blade-MmCr.webp"
+    },
+    {
+        "id": "blade-BlGr",
+        "k": "blade",
+        "n": "Bullet Griffon",
+        "c": "",
+        "t": "Balance",
+        "s": "UX-19",
+        "f": "blade-BlGr.webp"
+    },
+    {
+        "id": "blade-GlVl",
+        "k": "blade",
+        "n": "Glory Valkyrie",
+        "c": "",
+        "t": "Attack",
+        "s": "UX-20",
+        "f": "blade-GlVl.webp"
+    },
+    {
+        "id": "blade-HlNt",
+        "k": "blade",
+        "n": "HellsNether",
+        "c": "",
+        "t": "Balance",
+        "s": "UX-21",
+        "f": "blade-HlNt.webp"
+    },
+    {
+        "id": "blade-VnLc",
+        "k": "blade",
+        "n": "Vanish Lucifer",
+        "c": "",
+        "t": "Defense",
+        "s": "UX-22",
+        "f": "blade-VnLc.webp"
+    },
+    {
+        "id": "blade-BsBr",
+        "k": "blade",
+        "n": "Bison Burrow",
+        "c": "",
+        "t": "Stamina",
+        "s": "UX-00",
+        "f": "blade-BsBr.webp"
+    },
+    {
+        "id": "blade-OrCl",
+        "k": "blade",
+        "n": "OrochiCluster",
+        "c": "",
+        "t": "Attack",
+        "s": "UX",
+        "f": "blade-OrCl.webp"
+    },
+    {
+        "id": "blade-ArPg",
+        "k": "blade",
+        "n": "Aero Pegasus",
+        "c": "",
+        "t": "Attack",
+        "s": "UX",
+        "f": "blade-ArPg.webp"
+    },
+    {
+        "id": "blade-WyHv",
+        "k": "blade",
+        "n": "WyvernHover",
+        "c": "",
+        "t": "Defense",
+        "s": "UX",
+        "f": "blade-WyHv.webp"
+    },
+    {
+        "id": "blade-cx-chip-Dr",
+        "k": "lock_chip",
+        "n": "Dran",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-01",
+        "f": "blade-cx-chip-Dr.webp"
+    },
+    {
+        "id": "blade-cx-main-Br",
+        "k": "main_blade",
+        "n": "Brave",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-01",
+        "f": "blade-cx-main-Br.webp"
+    },
+    {
+        "id": "blade-cx-assist-S",
+        "k": "assist_blade",
+        "n": "Slash",
+        "c": "",
+        "t": "Attack",
+        "s": "CX",
+        "f": "blade-cx-assist-S.webp"
+    },
+    {
+        "id": "blade-cx-chip-Wz",
+        "k": "lock_chip",
+        "n": "Wizard",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-02",
+        "f": "blade-cx-chip-Wz.webp"
+    },
+    {
+        "id": "blade-cx-main-Ar",
+        "k": "main_blade",
+        "n": "Arc",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-02",
+        "f": "blade-cx-main-Ar.webp"
+    },
+    {
+        "id": "blade-cx-assist-R",
+        "k": "assist_blade",
+        "n": "Round",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX",
+        "f": "blade-cx-assist-R.webp"
+    },
+    {
+        "id": "blade-cx-chip-Pr",
+        "k": "lock_chip",
+        "n": "Perseus",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-03",
+        "f": "blade-cx-chip-Pr.webp"
+    },
+    {
+        "id": "blade-cx-main-Dr",
+        "k": "main_blade",
+        "n": "Dark",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-03",
+        "f": "blade-cx-main-Dr.webp"
+    },
+    {
+        "id": "blade-cx-assist-B",
+        "k": "assist_blade",
+        "n": "Bumper",
+        "c": "",
+        "t": "Defense",
+        "s": "CX",
+        "f": "blade-cx-assist-B.webp"
+    },
+    {
+        "id": "blade-cx-chip-Hl",
+        "k": "lock_chip",
+        "n": "Hells",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-05",
+        "f": "blade-cx-chip-Hl.webp"
+    },
+    {
+        "id": "blade-cx-chip-Rh",
+        "k": "lock_chip",
+        "n": "Rhino",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-05",
+        "f": "blade-cx-chip-Rh.webp"
+    },
+    {
+        "id": "blade-cx-main-Rp",
+        "k": "main_blade",
+        "n": "Reaper",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-05",
+        "f": "blade-cx-main-Rp.webp"
+    },
+    {
+        "id": "blade-cx-assist-T",
+        "k": "assist_blade",
+        "n": "Turn",
+        "c": "",
+        "t": "Balance",
+        "s": "CX",
+        "f": "blade-cx-assist-T.webp"
+    },
+    {
+        "id": "blade-cx-assist-C",
+        "k": "assist_blade",
+        "n": "Charge",
+        "c": "",
+        "t": "Attack",
+        "s": "CX",
+        "f": "blade-cx-assist-C.webp"
+    },
+    {
+        "id": "blade-cx-chip-Fx",
+        "k": "lock_chip",
+        "n": "Fox",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-06",
+        "f": "blade-cx-chip-Fx.webp"
+    },
+    {
+        "id": "blade-cx-main-Bs",
+        "k": "main_blade",
+        "n": "Brush",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-06",
+        "f": "blade-cx-main-Bs.webp"
+    },
+    {
+        "id": "blade-cx-assist-J",
+        "k": "assist_blade",
+        "n": "Jaggy",
+        "c": "",
+        "t": "Attack",
+        "s": "CX",
+        "f": "blade-cx-assist-J.webp"
+    },
+    {
+        "id": "blade-cx-chip-Pg",
+        "k": "lock_chip",
+        "n": "Pegasus",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-07",
+        "f": "blade-cx-chip-Pg.webp"
+    },
+    {
+        "id": "blade-cx-main-Bl",
+        "k": "main_blade",
+        "n": "Blast",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-07",
+        "f": "blade-cx-main-Bl.webp"
+    },
+    {
+        "id": "blade-cx-assist-A",
+        "k": "assist_blade",
+        "n": "Assault",
+        "c": "",
+        "t": "Attack",
+        "s": "CX",
+        "f": "blade-cx-assist-A.webp"
+    },
+    {
+        "id": "blade-cx-chip-Cr",
+        "k": "lock_chip",
+        "n": "Cerberus",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-08",
+        "f": "blade-cx-chip-Cr.webp"
+    },
+    {
+        "id": "blade-cx-chip-Wh",
+        "k": "lock_chip",
+        "n": "Whale",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-08",
+        "f": "blade-cx-chip-Wh.webp"
+    },
+    {
+        "id": "blade-cx-main-Fl",
+        "k": "main_blade",
+        "n": "Flame",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-08",
+        "f": "blade-cx-main-Fl.webp"
+    },
+    {
+        "id": "blade-cx-assist-M",
+        "k": "assist_blade",
+        "n": "Massive",
+        "c": "",
+        "t": "Defense",
+        "s": "CX",
+        "f": "blade-cx-assist-M.webp"
+    },
+    {
+        "id": "blade-cx-assist-W",
+        "k": "assist_blade",
+        "n": "Wheel",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX",
+        "f": "blade-cx-assist-W.webp"
+    },
+    {
+        "id": "blade-cx-chip-Sl",
+        "k": "lock_chip",
+        "n": "Sol",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-09",
+        "f": "blade-cx-chip-Sl.webp"
+    },
+    {
+        "id": "blade-cx-main-Ec",
+        "k": "main_blade",
+        "n": "Eclipse",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-09",
+        "f": "blade-cx-main-Ec.webp"
+    },
+    {
+        "id": "blade-cx-assist-D",
+        "k": "assist_blade",
+        "n": "Dual",
+        "c": "",
+        "t": "Balance",
+        "s": "CX",
+        "f": "blade-cx-assist-D.webp"
+    },
+    {
+        "id": "blade-cx-chip-Wl",
+        "k": "lock_chip",
+        "n": "Wolf",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-10",
+        "f": "blade-cx-chip-Wl.webp"
+    },
+    {
+        "id": "blade-cx-main-Hn",
+        "k": "main_blade",
+        "n": "Hunt",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-10",
+        "f": "blade-cx-main-Hn.webp"
+    },
+    {
+        "id": "blade-cx-assist-F",
+        "k": "assist_blade",
+        "n": "Free",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX",
+        "f": "blade-cx-assist-F.webp"
+    },
+    {
+        "id": "blade-cx-chip-Em",
+        "k": "lock_chip",
+        "n": "Emperor",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-11",
+        "f": "blade-cx-chip-Em.webp"
+    },
+    {
+        "id": "blade-cx-main-Mg",
+        "k": "main_blade",
+        "n": "Might",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-11",
+        "f": "blade-cx-main-Mg.webp"
+    },
+    {
+        "id": "blade-cx-assist-H",
+        "k": "assist_blade",
+        "n": "Heavy",
+        "c": "",
+        "t": "Defense",
+        "s": "CX",
+        "f": "blade-cx-assist-H.webp"
+    },
+    {
+        "id": "blade-cx-chip-Ph",
+        "k": "lock_chip",
+        "n": "Phoenix",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-12",
+        "f": "blade-cx-chip-Ph.webp"
+    },
+    {
+        "id": "blade-cx-main-Fr",
+        "k": "main_blade",
+        "n": "Flare",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-12",
+        "f": "blade-cx-main-Fr.webp"
+    },
+    {
+        "id": "blade-cx-assist-Z",
+        "k": "assist_blade",
+        "n": "Zillion",
+        "c": "",
+        "t": "Balance",
+        "s": "CX",
+        "f": "blade-cx-assist-Z.webp"
+    },
+    {
+        "id": "blade-cx-chip-Bh",
+        "k": "lock_chip",
+        "n": "Bahamut",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-13",
+        "f": "blade-cx-chip-Bh.webp"
+    },
+    {
+        "id": "blade-cx-over-B",
+        "k": "over_blade",
+        "n": "Break",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-13",
+        "f": "blade-cx-over-B.webp"
+    },
+    {
+        "id": "blade-cx-assist-K",
+        "k": "assist_blade",
+        "n": "Knuckle",
+        "c": "",
+        "t": "Attack",
+        "s": "CX",
+        "f": "blade-cx-assist-K.webp"
+    },
+    {
+        "id": "blade-cx-metal-Bl",
+        "k": "metal_blade",
+        "n": "Blitz",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-13",
+        "f": "blade-cx-metal-Bl.webp"
+    },
+    {
+        "id": "blade-cx-chip-Kn",
+        "k": "lock_chip",
+        "n": "Knight",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-14",
+        "f": "blade-cx-chip-Kn.webp"
+    },
+    {
+        "id": "blade-cx-chip-Vl",
+        "k": "lock_chip",
+        "n": "Valkyrie",
+        "c": "",
+        "t": "Attack",
+        "s": "BXH-14",
+        "f": "blade-cx-chip-Vl.webp"
+    },
+    {
+        "id": "blade-cx-main-Vl",
+        "k": "main_blade",
+        "n": "Volt",
+        "c": "",
+        "t": "Attack",
+        "s": "BXH-14",
+        "f": "blade-cx-main-Vl.webp"
+    },
+    {
+        "id": "blade-cx-over-G",
+        "k": "over_blade",
+        "n": "Guard",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-14",
+        "f": "blade-cx-over-G.webp"
+    },
+    {
+        "id": "blade-cx-assist-V",
+        "k": "assist_blade",
+        "n": "Vertical",
+        "c": "",
+        "t": "Balance",
+        "s": "CX",
+        "f": "blade-cx-assist-V.webp"
+    },
+    {
+        "id": "blade-cx-metal-Fr",
+        "k": "metal_blade",
+        "n": "Fortress",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-14",
+        "f": "blade-cx-metal-Fr.webp"
+    },
+    {
+        "id": "blade-cx-chip-Rg",
+        "k": "lock_chip",
+        "n": "Ragna",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-15",
+        "f": "blade-cx-chip-Rg.webp"
+    },
+    {
+        "id": "blade-cx-over-F",
+        "k": "over_blade",
+        "n": "Flow",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-15",
+        "f": "blade-cx-over-F.webp"
+    },
+    {
+        "id": "blade-cx-assist-E",
+        "k": "assist_blade",
+        "n": "Erase",
+        "c": "",
+        "t": "Balance",
+        "s": "CX",
+        "f": "blade-cx-assist-E.webp"
+    },
+    {
+        "id": "blade-cx-metal-Rg",
+        "k": "metal_blade",
+        "n": "Rage",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-15",
+        "f": "blade-cx-metal-Rg.webp"
+    },
+    {
+        "id": "blade-cx-chip-Un",
+        "k": "lock_chip",
+        "n": "Unicorn",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-17",
+        "f": "blade-cx-chip-Un.webp"
+    },
+    {
+        "id": "blade-cx-over-P",
+        "k": "over_blade",
+        "n": "Peak",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-17",
+        "f": "blade-cx-over-P.webp"
+    },
+    {
+        "id": "blade-cx-assist-O",
+        "k": "assist_blade",
+        "n": "Odd",
+        "c": "",
+        "t": "Balance",
+        "s": "CX",
+        "f": "blade-cx-assist-O.webp"
+    },
+    {
+        "id": "blade-cx-metal-Dl",
+        "k": "metal_blade",
+        "n": "Delta",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-17",
+        "f": "blade-cx-metal-Dl.webp"
+    },
+    {
+        "id": "blade-cx-chip-Br",
+        "k": "lock_chip",
+        "n": "Brachio",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-18",
+        "f": "blade-cx-chip-Br.webp"
+    },
+    {
+        "id": "blade-cx-over-O",
+        "k": "over_blade",
+        "n": "O",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-18",
+        "f": "blade-cx-over-O.webp"
+    },
+    {
+        "id": "blade-cx-metal-Wh",
+        "k": "metal_blade",
+        "n": "Whip",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-18",
+        "f": "blade-cx-metal-Wh.webp"
+    },
+    {
+        "id": "blade-cx-chip-Co",
+        "k": "lock_chip",
+        "n": "Croco",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-19",
+        "f": "blade-cx-chip-Co.webp"
+    },
+    {
+        "id": "blade-cx-over-T",
+        "k": "over_blade",
+        "n": "Tough",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-19",
+        "f": "blade-cx-over-T.webp"
+    },
+    {
+        "id": "blade-cx-assist-Q",
+        "k": "assist_blade",
+        "n": "Quell",
+        "c": "",
+        "t": "Defense",
+        "s": "CX",
+        "f": "blade-cx-assist-Q.webp"
+    },
+    {
+        "id": "blade-cx-metal-Tr",
+        "k": "metal_blade",
+        "n": "Tread",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-19",
+        "f": "blade-cx-metal-Tr.webp"
+    },
+    {
+        "id": "blade-cx-chip-Ph-cx20",
+        "k": "lock_chip",
+        "n": "Phoenix",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-20",
+        "f": "blade-cx-chip-Ph-cx20.webp"
+    },
+    {
+        "id": "blade-cx-over-W",
+        "k": "over_blade",
+        "n": "Weight",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-20",
+        "f": "blade-cx-over-W.webp"
+    },
+    {
+        "id": "blade-cx-metal-Fc",
+        "k": "metal_blade",
+        "n": "Force",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-20",
+        "f": "blade-cx-metal-Fc.webp"
+    },
+    {
+        "id": "blade-cx-chip-Eva01",
+        "k": "lock_chip",
+        "n": "EVA Unit-01",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Eva01.webp"
+    },
+    {
+        "id": "blade-cx-chip-Eva00",
+        "k": "lock_chip",
+        "n": "EVA Unit-00",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Eva00.webp"
+    },
+    {
+        "id": "blade-cx-chip-Eva02",
+        "k": "lock_chip",
+        "n": "EVA Unit-02",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Eva02.webp"
+    },
+    {
+        "id": "blade-cx-chip-Tg",
+        "k": "lock_chip",
+        "n": "Tiga",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Tg.webp"
+    },
+    {
+        "id": "blade-cx-chip-Kd",
+        "k": "lock_chip",
+        "n": "Kid",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Kd.webp"
+    },
+    {
+        "id": "blade-cx-chip-Ln",
+        "k": "lock_chip",
+        "n": "Leon",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Ln.webp"
+    },
+    {
+        "id": "blade-cx-chip-Dr-black",
+        "k": "lock_chip",
+        "n": "Dran",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Dr-black.webp"
+    },
+    {
+        "id": "blade-cx-chip-Ho",
+        "k": "lock_chip",
+        "n": "Hornet",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Ho.webp"
+    },
+    {
+        "id": "blade-cx-chip-Kr",
+        "k": "lock_chip",
+        "n": "Kraken",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Kr.webp"
+    },
+    {
+        "id": "blade-cx-chip-Bk",
+        "k": "lock_chip",
+        "n": "Bucks",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Bk.webp"
+    },
+    {
+        "id": "blade-cx-chip-Dk",
+        "k": "lock_chip",
+        "n": "Drake",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-00",
+        "f": "blade-cx-chip-Dk.webp"
+    },
+    {
+        "id": "blade-cx-main-Fn",
+        "k": "main_blade",
+        "n": "Fang",
+        "c": "",
+        "t": "Attack",
+        "s": "CX-00",
+        "f": "blade-cx-main-Fn.webp"
+    },
+    {
+        "id": "blade-cx-main-Ft",
+        "k": "main_blade",
+        "n": "Fort",
+        "c": "",
+        "t": "Balance",
+        "s": "CX-00",
+        "f": "blade-cx-main-Ft.webp"
+    },
+    {
+        "id": "blade-cx-main-Wg",
+        "k": "main_blade",
+        "n": "Wriggle",
+        "c": "",
+        "t": "Stamina",
+        "s": "CX-00",
+        "f": "blade-cx-main-Wg.webp"
+    },
+    {
+        "id": "blade-cx-main-An",
+        "k": "main_blade",
+        "n": "Antlers",
+        "c": "",
+        "t": "Defense",
+        "s": "CX-00",
+        "f": "blade-cx-main-An.webp"
+    },
+    {
+        "id": "blade-cx-assist-G",
+        "k": "assist_blade",
+        "n": "G",
+        "c": "",
+        "t": "Attack",
+        "s": "CX",
+        "f": "blade-cx-assist-G.webp"
+    },
+    {
+        "id": "blade-DrSp",
+        "k": "blade",
+        "n": "Dranzer Spiral",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-01",
+        "f": "blade-DrSp.webp"
+    },
+    {
+        "id": "blade-DrSl",
+        "k": "blade",
+        "n": "Driger Slash",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-04",
+        "f": "blade-DrSl.webp"
+    },
+    {
+        "id": "blade-LtLdU",
+        "k": "blade",
+        "n": "Lightning L-Drago (Upper)",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-07",
+        "f": "blade-LtLdU.webp"
+    },
+    {
+        "id": "blade-LtLdR",
+        "k": "blade",
+        "n": "Lightning L-Drago (Rapid)",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-07",
+        "f": "blade-LtLdR.webp"
+    },
+    {
+        "id": "blade-DrSh",
+        "k": "blade",
+        "n": "Draciel Shield",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-11",
+        "f": "blade-DrSh.webp"
+    },
+    {
+        "id": "blade-XnXc",
+        "k": "blade",
+        "n": "Xeno Xcalibur",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-13",
+        "f": "blade-XnXc.webp"
+    },
+    {
+        "id": "blade-RkLn",
+        "k": "blade",
+        "n": "Rock Leone",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-20",
+        "f": "blade-RkLn.webp"
+    },
+    {
+        "id": "blade-S2",
+        "k": "blade",
+        "n": "Storm Spriggan",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-21",
+        "f": "blade-S2.webp"
+    },
+    {
+        "id": "blade-DgSt",
+        "k": "blade",
+        "n": "Dragoon Storm",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-22",
+        "f": "blade-DgSt.webp"
+    },
+    {
+        "id": "blade-StPg",
+        "k": "blade",
+        "n": "Storm Pegasis",
+        "c": "",
+        "t": "Attack",
+        "s": "BX-00",
+        "f": "blade-StPg.webp"
+    },
+    {
+        "id": "blade-V2",
+        "k": "blade",
+        "n": "Victory Valkyrie",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-00",
+        "f": "blade-V2.webp"
+    },
+    {
+        "id": "blade-Capt",
+        "k": "blade",
+        "n": "Captain America",
+        "c": "",
+        "t": "Attack",
+        "s": "BXA-03",
+        "f": "blade-Capt.webp"
+    },
+    {
+        "id": "blade-Redh",
+        "k": "blade",
+        "n": "Red Hulk",
+        "c": "",
+        "t": "Attack",
+        "s": "BXA-03",
+        "f": "blade-Redh.webp"
+    },
+    {
+        "id": "blade-Mile",
+        "k": "blade",
+        "n": "Miles Morales",
+        "c": "",
+        "t": "Stamina",
+        "s": "BXA-04",
+        "f": "blade-Mile.webp"
+    },
+    {
+        "id": "blade-Gree",
+        "k": "blade",
+        "n": "Green Goblin",
+        "c": "",
+        "t": "Stamina",
+        "s": "BXA-04",
+        "f": "blade-Gree.webp"
+    },
+    {
+        "id": "blade-Obiw",
+        "k": "blade",
+        "n": "Obi-Wan Kenobi",
+        "c": "",
+        "t": "Defense",
+        "s": "BXA-05",
+        "f": "blade-Obiw.webp"
+    },
+    {
+        "id": "blade-Gene",
+        "k": "blade",
+        "n": "General Grievous",
+        "c": "",
+        "t": "Defense",
+        "s": "BXA-05",
+        "f": "blade-Gene.webp"
+    },
+    {
+        "id": "blade-Chew",
+        "k": "blade",
+        "n": "Chewbacca",
+        "c": "",
+        "t": "Stamina",
+        "s": "BXA-06",
+        "f": "blade-Chew.webp"
+    },
+    {
+        "id": "blade-Stor",
+        "k": "blade",
+        "n": "Stormtrooper",
+        "c": "",
+        "t": "Defense",
+        "s": "BXA-06",
+        "f": "blade-Stor.webp"
+    },
+    {
+        "id": "blade-Iron",
+        "k": "blade",
+        "n": "Ironman",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-29",
+        "f": "blade-Iron.webp"
+    },
+    {
+        "id": "blade-Than",
+        "k": "blade",
+        "n": "Thanos",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-29",
+        "f": "blade-Than.webp"
+    },
+    {
+        "id": "blade-Spid",
+        "k": "blade",
+        "n": "Spiderman",
+        "c": "",
+        "t": "Stamina",
+        "s": "BXG-30",
+        "f": "blade-Spid.webp"
+    },
+    {
+        "id": "blade-Veno",
+        "k": "blade",
+        "n": "Venom",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-30",
+        "f": "blade-Veno.webp"
+    },
+    {
+        "id": "blade-Luke",
+        "k": "blade",
+        "n": "Luke Skywalker",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-33",
+        "f": "blade-Luke.webp"
+    },
+    {
+        "id": "blade-Dart",
+        "k": "blade",
+        "n": "Darth Vader",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-33",
+        "f": "blade-Dart.webp"
+    },
+    {
+        "id": "blade-Mand",
+        "k": "blade",
+        "n": "The Mandalorian",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-34",
+        "f": "blade-Mand.webp"
+    },
+    {
+        "id": "blade-Moff",
+        "k": "blade",
+        "n": "Moff Gideon",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-34",
+        "f": "blade-Moff.webp"
+    },
+    {
+        "id": "blade-Opme",
+        "k": "blade",
+        "n": "Optimus Prime",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-36",
+        "f": "blade-Opme.webp"
+    },
+    {
+        "id": "blade-Mega",
+        "k": "blade",
+        "n": "Megatron",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-36",
+        "f": "blade-Mega.webp"
+    },
+    {
+        "id": "blade-Opal",
+        "k": "blade",
+        "n": "Optimus Primal",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-37",
+        "f": "blade-Opal.webp"
+    },
+    {
+        "id": "blade-Star",
+        "k": "blade",
+        "n": "Starscream",
+        "c": "",
+        "t": "Stamina",
+        "s": "BXG-37",
+        "f": "blade-Star.webp"
+    },
+    {
+        "id": "blade-Trex",
+        "k": "blade",
+        "n": "T-Rex",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-40",
+        "f": "blade-Trex.webp"
+    },
+    {
+        "id": "blade-Mosa",
+        "k": "blade",
+        "n": "Mosasaurus",
+        "c": "",
+        "t": "Defense",
+        "s": "BXG-40",
+        "f": "blade-Mosa.webp"
+    },
+    {
+        "id": "blade-Spno",
+        "k": "blade",
+        "n": "Spinosaurus",
+        "c": "",
+        "t": "Attack",
+        "s": "BXG-41",
+        "f": "blade-Spno.webp"
+    },
+    {
+        "id": "blade-Qtzl",
+        "k": "blade",
+        "n": "Quetzalcoatlus",
+        "c": "",
+        "t": "Balance",
+        "s": "BXG-41",
+        "f": "blade-Qtzl.webp"
+    },
+    {
+        "id": "blade-Grog",
+        "k": "blade",
+        "n": "Grogu",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "blade-Grog.webp"
+    },
+    {
+        "id": "blade-Bumb",
+        "k": "blade",
+        "n": "Bumblebee",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "blade-Bumb.webp"
+    },
+    {
+        "id": "blade-Shoc",
+        "k": "blade",
+        "n": "Shockwave",
+        "c": "",
+        "t": "Stamina",
+        "s": "",
+        "f": "blade-Shoc.webp"
+    },
+    {
+        "id": "ratchet-0-60",
+        "k": "ratchet",
+        "n": "0-60",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-0-60.webp"
+    },
+    {
+        "id": "ratchet-0-70",
+        "k": "ratchet",
+        "n": "0-70",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-0-70.webp"
+    },
+    {
+        "id": "ratchet-0-80",
+        "k": "ratchet",
+        "n": "0-80",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-0-80.webp"
+    },
+    {
+        "id": "ratchet-1-50",
+        "k": "ratchet",
+        "n": "1-50",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-1-50.webp"
+    },
+    {
+        "id": "ratchet-1-60",
+        "k": "ratchet",
+        "n": "1-60",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-1-60.webp"
+    },
+    {
+        "id": "ratchet-1-70",
+        "k": "ratchet",
+        "n": "1-70",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-1-70.webp"
+    },
+    {
+        "id": "ratchet-1-80",
+        "k": "ratchet",
+        "n": "1-80",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-1-80.webp"
+    },
+    {
+        "id": "ratchet-2-60",
+        "k": "ratchet",
+        "n": "2-60",
+        "c": "",
+        "t": "Balance",
+        "s": "",
+        "f": "ratchet-2-60.webp"
+    },
+    {
+        "id": "ratchet-2-70",
+        "k": "ratchet",
+        "n": "2-70",
+        "c": "",
+        "t": "Balance",
+        "s": "",
+        "f": "ratchet-2-70.webp"
+    },
+    {
+        "id": "ratchet-2-80",
+        "k": "ratchet",
+        "n": "2-80",
+        "c": "",
+        "t": "Balance",
+        "s": "",
+        "f": "ratchet-2-80.webp"
+    },
+    {
+        "id": "ratchet-3-60",
+        "k": "ratchet",
+        "n": "3-60",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-3-60.webp"
+    },
+    {
+        "id": "ratchet-3-70",
+        "k": "ratchet",
+        "n": "3-70",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-3-70.webp"
+    },
+    {
+        "id": "ratchet-3-80",
+        "k": "ratchet",
+        "n": "3-80",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-3-80.webp"
+    },
+    {
+        "id": "ratchet-3-85",
+        "k": "ratchet",
+        "n": "3-85",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-3-85.webp"
+    },
+    {
+        "id": "ratchet-4-50",
+        "k": "ratchet",
+        "n": "4-50",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-4-50.webp"
+    },
+    {
+        "id": "ratchet-4-55",
+        "k": "ratchet",
+        "n": "4-55",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-4-55.webp"
+    },
+    {
+        "id": "ratchet-4-60",
+        "k": "ratchet",
+        "n": "4-60",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-4-60.webp"
+    },
+    {
+        "id": "ratchet-4-70",
+        "k": "ratchet",
+        "n": "4-70",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-4-70.webp"
+    },
+    {
+        "id": "ratchet-4-80",
+        "k": "ratchet",
+        "n": "4-80",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-4-80.webp"
+    },
+    {
+        "id": "ratchet-5-50",
+        "k": "ratchet",
+        "n": "5-50",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-5-50.webp"
+    },
+    {
+        "id": "ratchet-5-60",
+        "k": "ratchet",
+        "n": "5-60",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-5-60.webp"
+    },
+    {
+        "id": "ratchet-5-70",
+        "k": "ratchet",
+        "n": "5-70",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-5-70.webp"
+    },
+    {
+        "id": "ratchet-5-80",
+        "k": "ratchet",
+        "n": "5-80",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-5-80.webp"
+    },
+    {
+        "id": "ratchet-6-60",
+        "k": "ratchet",
+        "n": "6-60",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-6-60.webp"
+    },
+    {
+        "id": "ratchet-6-70",
+        "k": "ratchet",
+        "n": "6-70",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-6-70.webp"
+    },
+    {
+        "id": "ratchet-6-80",
+        "k": "ratchet",
+        "n": "6-80",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-6-80.webp"
+    },
+    {
+        "id": "ratchet-7-55",
+        "k": "ratchet",
+        "n": "7-55",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-7-55.webp"
+    },
+    {
+        "id": "ratchet-7-60",
+        "k": "ratchet",
+        "n": "7-60",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-7-60.webp"
+    },
+    {
+        "id": "ratchet-7-70",
+        "k": "ratchet",
+        "n": "7-70",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-7-70.webp"
+    },
+    {
+        "id": "ratchet-7-80",
+        "k": "ratchet",
+        "n": "7-80",
+        "c": "",
+        "t": "Defense",
+        "s": "",
+        "f": "ratchet-7-80.webp"
+    },
+    {
+        "id": "ratchet-8-70",
+        "k": "ratchet",
+        "n": "8-70",
+        "c": "",
+        "t": "Balance",
+        "s": "",
+        "f": "ratchet-8-70.webp"
+    },
+    {
+        "id": "ratchet-8-80",
+        "k": "ratchet",
+        "n": "8-80",
+        "c": "",
+        "t": "Balance",
+        "s": "",
+        "f": "ratchet-8-80.webp"
+    },
+    {
+        "id": "ratchet-9-60",
+        "k": "ratchet",
+        "n": "9-60",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-9-60.webp"
+    },
+    {
+        "id": "ratchet-9-65",
+        "k": "ratchet",
+        "n": "9-65",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-9-65.webp"
+    },
+    {
+        "id": "ratchet-9-70",
+        "k": "ratchet",
+        "n": "9-70",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-9-70.webp"
+    },
+    {
+        "id": "ratchet-9-80",
+        "k": "ratchet",
+        "n": "9-80",
+        "c": "",
+        "t": "Attack",
+        "s": "",
+        "f": "ratchet-9-80.webp"
+    },
+    {
+        "id": "ratchet-M-65",
+        "k": "ratchet",
+        "n": "M-65",
+        "c": "",
+        "t": "Stamina",
+        "s": "",
+        "f": "ratchet-M-65.webp"
+    },
+    {
+        "id": "ratchet-M-85",
+        "k": "ratchet",
+        "n": "M-85",
+        "c": "",
+        "t": "Stamina",
+        "s": "",
+        "f": "ratchet-M-85.webp"
+    },
+    {
+        "id": "bit-A",
+        "k": "bit",
+        "n": "Accel",
+        "c": "A",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-A.webp"
+    },
+    {
+        "id": "bit-B",
+        "k": "bit",
+        "n": "Ball",
+        "c": "B",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-B.webp"
+    },
+    {
+        "id": "bit-BS",
+        "k": "bit",
+        "n": "Bound Spike",
+        "c": "BS",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-BS.webp"
+    },
+    {
+        "id": "bit-C",
+        "k": "bit",
+        "n": "Cyclone",
+        "c": "C",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-C.webp"
+    },
+    {
+        "id": "bit-D",
+        "k": "bit",
+        "n": "Dot",
+        "c": "D",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-D.webp"
+    },
+    {
+        "id": "bit-DB",
+        "k": "bit",
+        "n": "Disk Ball",
+        "c": "DB",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-DB.webp"
+    },
+    {
+        "id": "bit-DS",
+        "k": "bit",
+        "n": "Disk Spike",
+        "c": "DS",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-DS.webp"
+    },
+    {
+        "id": "bit-E",
+        "k": "bit",
+        "n": "Elevate",
+        "c": "E",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-E.webp"
+    },
+    {
+        "id": "bit-F",
+        "k": "bit",
+        "n": "Flat",
+        "c": "F",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-F.webp"
+    },
+    {
+        "id": "bit-FB",
+        "k": "bit",
+        "n": "Free Ball",
+        "c": "FB",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-FB.webp"
+    },
+    {
+        "id": "bit-FF",
+        "k": "bit",
+        "n": "Free Flat",
+        "c": "FF",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-FF.webp"
+    },
+    {
+        "id": "bit-G",
+        "k": "bit",
+        "n": "Glide",
+        "c": "G",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-G.webp"
+    },
+    {
+        "id": "bit-GB",
+        "k": "bit",
+        "n": "Glide Ball",
+        "c": "GB",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-GB.webp"
+    },
+    {
+        "id": "bit-GF",
+        "k": "bit",
+        "n": "Glide Flat",
+        "c": "GF",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-GF.webp"
+    },
+    {
+        "id": "bit-GN",
+        "k": "bit",
+        "n": "Gear Needle",
+        "c": "GN",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-GN.webp"
+    },
+    {
+        "id": "bit-GP",
+        "k": "bit",
+        "n": "Glide Point",
+        "c": "GP",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-GP.webp"
+    },
+    {
+        "id": "bit-GR",
+        "k": "bit",
+        "n": "Glide Rush",
+        "c": "GR",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-GR.webp"
+    },
+    {
+        "id": "bit-GU",
+        "k": "bit",
+        "n": "Glide Unite",
+        "c": "GU",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-GU.webp"
+    },
+    {
+        "id": "bit-H",
+        "k": "bit",
+        "n": "Hexa",
+        "c": "H",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-H.webp"
+    },
+    {
+        "id": "bit-HN",
+        "k": "bit",
+        "n": "High Needle",
+        "c": "HN",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-HN.webp"
+    },
+    {
+        "id": "bit-HT",
+        "k": "bit",
+        "n": "High Taper",
+        "c": "HT",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-HT.webp"
+    },
+    {
+        "id": "bit-I",
+        "k": "bit",
+        "n": "Ignition",
+        "c": "I",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-I.webp"
+    },
+    {
+        "id": "bit-J",
+        "k": "bit",
+        "n": "Jolt",
+        "c": "J",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-J.webp"
+    },
+    {
+        "id": "bit-K",
+        "k": "bit",
+        "n": "Kick",
+        "c": "K",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-K.webp"
+    },
+    {
+        "id": "bit-L",
+        "k": "bit",
+        "n": "Level",
+        "c": "L",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-L.webp"
+    },
+    {
+        "id": "bit-LC",
+        "k": "bit",
+        "n": "Low Cyclone",
+        "c": "LC",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-LC.webp"
+    },
+    {
+        "id": "bit-LF",
+        "k": "bit",
+        "n": "Low Flat",
+        "c": "LF",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-LF.webp"
+    },
+    {
+        "id": "bit-LO",
+        "k": "bit",
+        "n": "Low Orb",
+        "c": "LO",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-LO.webp"
+    },
+    {
+        "id": "bit-LP",
+        "k": "bit",
+        "n": "Low Point",
+        "c": "LP",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-LP.webp"
+    },
+    {
+        "id": "bit-LR",
+        "k": "bit",
+        "n": "Low Rush",
+        "c": "LR",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-LR.webp"
+    },
+    {
+        "id": "bit-M",
+        "k": "bit",
+        "n": "Merge",
+        "c": "M",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-M.webp"
+    },
+    {
+        "id": "bit-MN",
+        "k": "bit",
+        "n": "Metal Needle",
+        "c": "MN",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-MN.webp"
+    },
+    {
+        "id": "bit-MO",
+        "k": "bit",
+        "n": "Metal Orb",
+        "c": "MO",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-MO.webp"
+    },
+    {
+        "id": "bit-MT",
+        "k": "bit",
+        "n": "Metal Taper",
+        "c": "MT",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-MT.webp"
+    },
+    {
+        "id": "bit-N",
+        "k": "bit",
+        "n": "Needle",
+        "c": "N",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-N.webp"
+    },
+    {
+        "id": "bit-Nr",
+        "k": "bit",
+        "n": "Narrow",
+        "c": "Nr",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-Nr.webp"
+    },
+    {
+        "id": "bit-O",
+        "k": "bit",
+        "n": "Orb",
+        "c": "O",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-O.webp"
+    },
+    {
+        "id": "bit-Op",
+        "k": "bit",
+        "n": "Operate",
+        "c": "Op",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-Op.webp"
+    },
+    {
+        "id": "bit-P",
+        "k": "bit",
+        "n": "Point",
+        "c": "P",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-P.webp"
+    },
+    {
+        "id": "bit-Q",
+        "k": "bit",
+        "n": "Quake",
+        "c": "Q",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-Q.webp"
+    },
+    {
+        "id": "bit-R",
+        "k": "bit",
+        "n": "Rush",
+        "c": "R",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-R.webp"
+    },
+    {
+        "id": "bit-RA",
+        "k": "bit",
+        "n": "Rubber Accel",
+        "c": "RA",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-RA.webp"
+    },
+    {
+        "id": "bit-S",
+        "k": "bit",
+        "n": "Spike",
+        "c": "S",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-S.webp"
+    },
+    {
+        "id": "bit-T",
+        "k": "bit",
+        "n": "Taper",
+        "c": "T",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-T.webp"
+    },
+    {
+        "id": "bit-TK",
+        "k": "bit",
+        "n": "Taper Kick",
+        "c": "TK",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-TK.webp"
+    },
+    {
+        "id": "bit-TP",
+        "k": "bit",
+        "n": "Taper Point",
+        "c": "TP",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-TP.webp"
+    },
+    {
+        "id": "bit-Tr",
+        "k": "bit",
+        "n": "Turbo",
+        "c": "Tr",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-Tr.webp"
+    },
+    {
+        "id": "bit-U",
+        "k": "bit",
+        "n": "Unite",
+        "c": "U",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-U.webp"
+    },
+    {
+        "id": "bit-UF",
+        "k": "bit",
+        "n": "Under Flat",
+        "c": "UF",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-UF.webp"
+    },
+    {
+        "id": "bit-UN",
+        "k": "bit",
+        "n": "Under Needle",
+        "c": "UN",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-UN.webp"
+    },
+    {
+        "id": "bit-V",
+        "k": "bit",
+        "n": "Vortex",
+        "c": "V",
+        "t": "Attack",
+        "s": "",
+        "f": "bit-V.webp"
+    },
+    {
+        "id": "bit-W",
+        "k": "bit",
+        "n": "Wedge",
+        "c": "W",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-W.webp"
+    },
+    {
+        "id": "bit-WB",
+        "k": "bit",
+        "n": "Wall Ball",
+        "c": "WB",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-WB.webp"
+    },
+    {
+        "id": "bit-WW",
+        "k": "bit",
+        "n": "Wall Wedge",
+        "c": "WW",
+        "t": "Defense",
+        "s": "",
+        "f": "bit-WW.webp"
+    },
+    {
+        "id": "bit-Y",
+        "k": "bit",
+        "n": "Yielding",
+        "c": "Y",
+        "t": "Stamina",
+        "s": "",
+        "f": "bit-Y.webp"
+    },
+    {
+        "id": "bit-Z",
+        "k": "bit",
+        "n": "Zap",
+        "c": "Z",
+        "t": "Balance",
+        "s": "",
+        "f": "bit-Z.webp"
+    },
+    {
+        "id": "accessory-BX-18",
+        "k": "accessory",
+        "n": "String Launcher",
+        "c": "",
+        "t": "Launcher",
+        "s": "BX-18",
+        "f": "accessory-BX-18.webp"
+    },
+    {
+        "id": "accessory-BX-28",
+        "k": "accessory",
+        "n": "String Launcher White Ver.",
+        "c": "",
+        "t": "Launcher",
+        "s": "BX-28",
+        "f": "accessory-BX-28.webp"
+    },
+    {
+        "id": "accessory-BX-40",
+        "k": "accessory",
+        "n": "Winder Launcher L",
+        "c": "",
+        "t": "Launcher",
+        "s": "BX-40",
+        "f": "accessory-BX-40.webp"
+    },
+    {
+        "id": "accessory-BX-47",
+        "k": "accessory",
+        "n": "String Launcher L Red Ver.",
+        "c": "",
+        "t": "Launcher",
+        "s": "BX-47",
+        "f": "accessory-BX-47.webp"
+    },
+    {
+        "id": "accessory-BX-51",
+        "k": "accessory",
+        "n": "String Launcher Black×Green",
+        "c": "",
+        "t": "Launcher",
+        "s": "BX-51",
+        "f": "accessory-BX-51.webp"
+    },
+    {
+        "id": "accessory-BX-56",
+        "k": "accessory",
+        "n": "String Launcher L White×Violet",
+        "c": "",
+        "t": "Launcher",
+        "s": "BX-56",
+        "f": "accessory-BX-56.webp"
+    },
+    {
+        "id": "accessory-BXG-62",
+        "k": "accessory",
+        "n": "String Launcher B4 Store Limited Color Ver.",
+        "c": "",
+        "t": "Launcher",
+        "s": "BXG-62",
+        "f": "accessory-BXG-62.webp"
+    },
+    {
+        "id": "accessory-BXG-84",
+        "k": "accessory",
+        "n": "String Launcher White×Gold",
+        "c": "",
+        "t": "Launcher",
+        "s": "BXG-84",
+        "f": "accessory-BXG-84.webp"
+    },
+    {
+        "id": "accessory-BX-11",
+        "k": "accessory",
+        "n": "Launcher Grip",
+        "c": "",
+        "t": "Grip",
+        "s": "BX-11",
+        "f": "accessory-BX-11.webp"
+    },
+    {
+        "id": "accessory-BX-29",
+        "k": "accessory",
+        "n": "Custom Grip White Ver.",
+        "c": "",
+        "t": "Grip",
+        "s": "BX-29",
+        "f": "accessory-BX-29.webp"
+    },
+    {
+        "id": "accessory-BX-30",
+        "k": "accessory",
+        "n": "Custom Grip Red Ver.",
+        "c": "",
+        "t": "Grip",
+        "s": "BX-30",
+        "f": "accessory-BX-30.webp"
+    },
+    {
+        "id": "accessory-BX-41",
+        "k": "accessory",
+        "n": "Rubber Custom Grip Gunmetal Ver.",
+        "c": "",
+        "t": "Grip",
+        "s": "BX-41",
+        "f": "accessory-BX-41.webp"
+    },
+    {
+        "id": "accessory-BX-42",
+        "k": "accessory",
+        "n": "Rubber Custom Grip Blue Ver.",
+        "c": "",
+        "t": "Grip",
+        "s": "BX-42",
+        "f": "accessory-BX-42.webp"
+    },
+    {
+        "id": "accessory-BX-00-cg",
+        "k": "accessory",
+        "n": "Custom Grip Clear Black Ver.",
+        "c": "",
+        "t": "Grip",
+        "s": "BX-00",
+        "f": "accessory-BX-00-cg.webp"
+    },
+    {
+        "id": "accessory-BX-10",
+        "k": "accessory",
+        "n": "Xtreme Stadium",
+        "c": "",
+        "t": "Stadium",
+        "s": "BX-10",
+        "f": "accessory-BX-10.webp"
+    },
+    {
+        "id": "accessory-BX-32",
+        "k": "accessory",
+        "n": "Wide Xtreme Stadium",
+        "c": "",
+        "t": "Stadium",
+        "s": "BX-32",
+        "f": "accessory-BX-32.webp"
+    },
+    {
+        "id": "accessory-BXG-02",
+        "k": "accessory",
+        "n": "Xtreme Stadium Light Package",
+        "c": "",
+        "t": "Stadium",
+        "s": "BXG-02",
+        "f": "accessory-BXG-02.webp"
+    },
+    {
+        "id": "accessory-BX-12",
+        "k": "accessory",
+        "n": "3on3 Deck Case",
+        "c": "",
+        "t": "Case",
+        "s": "BX-12",
+        "f": "accessory-BX-12.webp"
+    },
+    {
+        "id": "accessory-BX-25",
+        "k": "accessory",
+        "n": "Gear Case",
+        "c": "",
+        "t": "Case",
+        "s": "BX-25",
+        "f": "accessory-BX-25.webp"
+    },
+    {
+        "id": "accessory-BX-43",
+        "k": "accessory",
+        "n": "Gear Case White Ver.",
+        "c": "",
+        "t": "Case",
+        "s": "BX-43",
+        "f": "accessory-BX-43.webp"
+    },
+    {
+        "id": "accessory-BX-57",
+        "k": "accessory",
+        "n": "3on3 Deck Case Black Ver.",
+        "c": "",
+        "t": "Case",
+        "s": "BX-57",
+        "f": "accessory-BX-57.webp"
+    },
+    {
+        "id": "accessory-BX-09",
+        "k": "accessory",
+        "n": "Bey Battle Pass",
+        "c": "",
+        "t": "Tool",
+        "s": "BX-09",
+        "f": "accessory-BX-09.webp"
+    },
+    {
+        "id": "accessory-BX-00-st01",
+        "k": "accessory",
+        "n": "Beyblade Sticker 01",
+        "c": "",
+        "t": "Sticker",
+        "s": "BX-00",
+        "f": "accessory-BX-00-st01.webp"
+    },
+    {
+        "id": "accessory-BX-00-st02",
+        "k": "accessory",
+        "n": "Beyblade Sticker 02",
+        "c": "",
+        "t": "Sticker",
+        "s": "BX-00",
+        "f": "accessory-BX-00-st02.webp"
+    },
+    {
+        "id": "accessory-BX-00-st03",
+        "k": "accessory",
+        "n": "Beyblade Sticker 03",
+        "c": "",
+        "t": "Sticker",
+        "s": "BX-00",
+        "f": "accessory-BX-00-st03.webp"
+    },
+    {
+        "id": "accessory-BX-00-emb01",
+        "k": "accessory",
+        "n": "Bey Emblem Sticker 01",
+        "c": "",
+        "t": "Sticker",
+        "s": "BX-00",
+        "f": "accessory-BX-00-emb01.webp"
+    }
+]

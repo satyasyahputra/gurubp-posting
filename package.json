@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "parts:sync": "python3 -I tools/fetch_parts.py",
     "release:bump": "node tools/release-bump.mjs",
     "release:tag": "node tools/release-tag.mjs"
   },
