@@ -1,0 +1,62 @@
+name: Sync parts images
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_meta:
+        description: 'Also refresh metadata of existing parts'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-parts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Scrape beybladehub.app
+        id: scrape
+        run: python3 -I tools/fetch_parts.py --report "$RUNNER_TEMP/parts-report.md" ${{ inputs.update_meta && '--update-meta' || '' }}
+
+      - name: Job summary
+        if: always()
+        run: cat "$RUNNER_TEMP/parts-report.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Build PR body
+        if: steps.scrape.outputs.changed == 'true'
+        run: |
+          {
+            echo "@${{ github.repository_owner }} new Beyblade parts were found on beybladehub.app."
+            echo
+            cat "$RUNNER_TEMP/parts-report.md"
+            echo
+            echo "_Triggered manually by @${{ github.actor }} — run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}_"
+          } > "$RUNNER_TEMP/pr-body.md"
+
+      - name: Create pull request
+        if: steps.scrape.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/sync-parts
+          delete-branch: true
+          add-paths: public/parts
+          commit-message: 'chore(parts): sync ${{ steps.scrape.outputs.new_count }} new parts from beybladehub.app'
+          title: 'chore(parts): sync new parts from beybladehub.app'
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: parts-sync
+          assignees: ${{ github.repository_owner }}
+          reviewers: ${{ github.repository_owner }}

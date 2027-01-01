@@ -108,14 +108,17 @@ export function PartPicker({
 
   const pool = useMemo(
     () => [
-      ...parts.map((p) => ({
-        val: `bh:${p.id}`,
-        k: p.k,
-        n: p.n,
-        sub: p.c && p.c !== p.n ? p.c : p.s || kindLabel(p.k),
-        src: `${base}parts/img/${p.f}`,
-        find: [p.n, p.c, p.s],
-      })),
+      // accessories are catalog-only
+      ...parts
+        .filter((p) => KINDS.some(([k]) => k === p.k))
+        .map((p) => ({
+          val: `bh:${p.id}`,
+          k: p.k,
+          n: p.n,
+          sub: p.c && p.c !== p.n ? p.c : p.s || kindLabel(p.k),
+          src: `${base}parts/img/${p.f}`,
+          find: [p.n, p.c, p.s],
+        })),
       ...Object.values(library).map((p) => ({
         val: p.name,
         k: 'custom',
