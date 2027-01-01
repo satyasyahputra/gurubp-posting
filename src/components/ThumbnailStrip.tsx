@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import { ANNOUNCE_LAYOUTS } from '../canvas/renderAnnounce';
 import type { PosterMode, Slide } from '../state/types';
+import { getAnnounceLayoutLabel } from './uiLabels';
 import styles from './TournamentReport.module.css';
 
 interface ThumbnailStripProps {
@@ -26,7 +27,12 @@ export function ThumbnailStrip({
 
   if (mode === 'announce') {
     return (
-      <div className={styles.strip} role="group" aria-label="Layout announcement">
+      <div
+        className={styles.strip}
+        role="region"
+        tabIndex={0}
+        aria-label="Announcement layouts"
+      >
         {ANNOUNCE_LAYOUTS.map((layout, i) => (
           <button
             key={layout.id}
@@ -42,7 +48,9 @@ export function ThumbnailStrip({
               width={192}
               height={240}
             />
-            {i + 1}. {layout.label}
+            <span>
+              {i + 1}. {getAnnounceLayoutLabel(layout.id, layout.label)}
+            </span>
           </button>
         ))}
       </div>
@@ -50,7 +58,12 @@ export function ThumbnailStrip({
   }
 
   return (
-    <div className={styles.strip}>
+    <div
+      className={styles.strip}
+      role="region"
+      tabIndex={0}
+      aria-label="Poster slides"
+    >
       {slides.map((s, i) => (
         <button
           key={s.id}
@@ -67,7 +80,9 @@ export function ThumbnailStrip({
             width={192}
             height={240}
           />
-          {i + 1}. {s.name || s.place}
+          <span>
+            {i + 1}. {s.name || s.place}
+          </span>
         </button>
       ))}
     </div>

@@ -64,8 +64,14 @@ Engineering workarounds solved in `tournament-report/index.html` and `tournament
 - **Client-Side Upload Downscaling (`readImage`)**: Resize uploaded files before storing in IndexedDB (`gurubp-report` / `kv`): photos `<= 1600px`, logos `<= 600px`, sponsors & custom parts `<= 500px`; encode as `image/webp` at `0.92` quality with `image/png` fallback.
 - **JSON Export Pruning & Schema Migration**: Strip unused custom `library` parts during JSON export. In `normalize()`, validate types, coerce legacy string sponsor entries into `{ src, name, on }`, rewrite old CXP default handle `@cxp_team → @cxpteam.id`, and migrate `style.v` (`v2..v10`) defaults safely.
 
-## 7. ReactJS Canvas, Event & StrictMode Pitfalls
+## 7. ReactJS Canvas, Event, Mobile & StrictMode Pitfalls
 
 - **Passive `wheel` Event**: React's synthetic `onWheel` listener is passive, so `e.preventDefault()` fails silently and the host page scrolls while zooming a photo. Attach a native listener inside `useEffect` on the `<canvas>` ref with `{ passive: false }`, and remove it in cleanup.
+- **Mobile Touch Pan vs Pinch-to-Zoom & Scroll Locking**: Track active pointers in a `Map` ref to handle both 1-finger pan and 2-finger pinch-to-zoom (clamping `startDist >= 10` to avoid spikes). When lifting one finger from a pinch, rebase the remaining pointer into a fresh `drag` gesture against the slide's current `photoX`/`photoY` so the photo never jumps. Only set `touch-action: none` on `<canvas>` when `canInteract` is true (`mode === 'report' && Boolean(slide.photo)`); use `touch-action: pan-y` otherwise so mobile page scrolling stays natural.
+- **Native `<dialog>` Modal in StrictMode & Mobile Keyboards**:
+  - Use a native `<dialog>` opened with `showModal()` (without `role="dialog"` or `aria-modal`) and set `closedby="any"` with a `pointerdown` + `pointerup` bounding-rect fallback for browsers without `closedBy` (e.g., Safari).
+  - Guard `useEffect` cleanup with an `ignoreCloseRef` flag before calling `dialog.close()` so React 19 StrictMode's simulated unmount/remount does not fire the `close` listener and immediately dismiss the dialog.
+  - **Never** close the picker on `window.resize`: mobile virtual keyboards trigger `resize` when focusing the search input, which would dismiss the picker mid-tap.
+  - Always scope `display: flex` to `.picker[open]` (never unconditionally on `dialog`) and apply `overscroll-behavior: contain` on `:modal` and `::backdrop` (`overflow: hidden` on `::backdrop`).
 - **Non-Reactive Canvas Caches**: Store `tints` (`Map`, bounded `<= 12`), `fits` (`WeakMap`), offscreen `photoLayer`, and the thumbnail scratch canvas in module scope or `useRef` — never in React state — to avoid unnecessary re-renders.
 - **StrictMode & Unmount Cleanup**: Cancel pending `requestAnimationFrame` IDs, clear `250ms` thumbnail and `400ms` IndexedDB debounce timers, and revoke preview object URLs inside `useEffect` cleanups so React 18/19 StrictMode and SPA route switches never leak memory or trigger stale writes.

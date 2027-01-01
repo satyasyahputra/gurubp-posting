@@ -18,13 +18,14 @@ src/
 ├── main.tsx                     # Standalone Vite entry
 ├── index.ts                     # Library export for embedding in a host React app
 ├── components/
-│   ├── TournamentReport.tsx     # Embeddable root component
-│   ├── TournamentReport.module.css
-│   ├── EditorSidebar.tsx        # Mode switcher, event, theme, slide, sponsor, library controls
+│   ├── TournamentReport.tsx     # Embeddable root + mobile top/bottom Edit/Split/Preview chrome
+│   ├── TournamentReport.module.css # Scoped Crisp UI tokens, cards, modal & container queries
+│   ├── uiLabels.ts              # English UI label maps for ranks, themes, mascots, layouts
+│   ├── EditorSidebar.tsx        # Mode switcher, event, theme, slide, sponsor, library cards
 │   ├── ThemeSwatch.tsx          # 172deg miniature poster swatch button
-│   ├── PosterStage.tsx          # Main 1080×1350 preview canvas + drag/wheel interaction
-│   ├── ThumbnailStrip.tsx       # Report slide strip & Announcement layout strip
-│   └── PartPicker.tsx           # Portal-rendered, viewport-clamped part selector dialog
+│   ├── PosterStage.tsx          # 1080×1350 preview canvas, zoom controls, mobile stepper
+│   ├── ThumbnailStrip.tsx       # Keyboard-accessible snap-scrolling slide/layout strip
+│   └── PartPicker.tsx           # Portal-rendered native <dialog> modal / mobile bottom sheet
 ├── canvas/
 │   ├── shared.ts                # chamfer, fitWidth, titleLines, drawLockup, drawSponsorBar, cxFit
 │   ├── renderReport.ts          # (ctx, state, assets, options) => void
@@ -46,7 +47,7 @@ src/
 └── hooks/
     ├── usePersistedProject.ts   # 400ms debounced IndexedDB persistence
     ├── usePosterCanvas.ts       # rAF main render + 250ms throttled offscreen thumbnail strip
-    ├── usePhotoDrag.ts          # Pointer drag + native non-passive wheel zoom
+    ├── usePhotoDrag.ts          # Single-pointer drag, two-finger pinch zoom & non-passive wheel
     └── usePartCatalog.ts        # fetch metadata + Image(crossOrigin='anonymous') cache
 ```
 
@@ -71,11 +72,13 @@ export interface TournamentReportProps {
 }
 ```
 
-### CSS Isolation for Embedding
+### CSS Isolation & Mobile Workspace for Embedding
 
-- Scope every CSS rule and custom property under a root class (e.g. `.gbp-report`) or CSS Modules (`*.module.css`).
+- Scope every CSS rule and Crisp UI custom property under `.themeVars` / CSS Modules (`*.module.css`).
 - **Never** style global `html`, `body`, `*`, `button`, `input`, `select`, `textarea`, `section`, `h1`, or `h2`.
-- Use container-relative sizing (`height: 100%`, `min-height: 0`, `container-type: inline-size`) and `@container (max-width: 900px)` instead of assuming `100vh` or viewport-only `@media` queries, so the editor adapts cleanly inside host sidebars, modals, or dashboards.
+- Use container-relative sizing (`height: 100%`, `min-height: 0`, `container: gbp / inline-size`) and `@container gbp (max-width: 900px)` (with `@media (max-width: 900px)` fallback) so the editor switches cleanly into the mobile `Edit` / `Split` / `Preview` workspace inside host sidebars, modals, or phones without unmounting `<canvas>`.
+- Use `dvh`, `env(safe-area-inset-*)` padding on mobile top/bottom bars, and `@media (pointer: coarse)` `44px` minimum touch targets.
+- Keep `src/components/uiLabels.ts` as the English label mapping layer over out-of-scope theme, rank, mascot, and layout registries.
 
 ## State, Persistence & Canvas Hooks
 
@@ -85,8 +88,11 @@ export interface TournamentReportProps {
   - Trigger `requestAnimationFrame` draws on state, image-load, or font-ready changes; cancel pending frames on unmount.
   - Reuse a single offscreen `1080×1350` scratch canvas ref for thumbnail strips, throttled at `250ms` (skipped in `thanks` mode).
 - **`usePhotoDrag`**:
-  - Handle pointer drag (`setPointerCapture`) via React handlers or ref listeners on the main `<canvas>`.
+  - Track active pointers in a `Map` to support both single-pointer drag (`setPointerCapture`) and two-finger pinch-to-zoom (with clean single-pointer rebase when lifting one finger).
+  - Apply `touch-action: none` on the `<canvas>` **only** when `canInteract` is true (report mode with a photo); use `touch-action: pan-y` otherwise so mobile users can scroll freely over static posters.
   - Attach the `wheel` listener inside `useEffect` with `{ passive: false }` so `e.preventDefault()` works during zoom—React's synthetic `onWheel` is passive and will scroll the host page.
+- **`PartPicker` (`<dialog>`)**:
+  - Render as a native `<dialog>` opened with `showModal()` inside `createPortal(..., document.body)` (top-layer modal on desktop, bottom sheet on `<= 640px`). Do not close on `window.resize`, because mobile virtual keyboards trigger resize events when focusing search.
 
 ## Vite Asset, Font & Build Standards
 
@@ -99,8 +105,11 @@ export interface TournamentReportProps {
 
 ## Verification
 
-1. Run `npm run build` (and `npx tsc --noEmit` if using TypeScript).
+1. Run `npm run typecheck && npm run build`.
 2. Run `npm run preview` and verify:
    - PNG export (`canvas.toBlob`) succeeds with zero tainted-canvas / CORS errors.
-   - Mouse-wheel photo zoom scales the photo without scrolling the page.
+   - Mouse-wheel photo zoom scales the photo without scrolling the page, and touch drag / pinch-to-zoom + zoom buttons work on mobile.
+   - Desktop (`1280×800`) and mobile (`390×844`, `320px`) show zero horizontal overflow, clean `Edit` / `Split` / `Preview` switching, and comfortable touch targets.
+   - `PartPicker` opens as a centered modal on desktop and a bottom sheet on mobile, staying open when the search input is focused.
+   - All website UI wording is in English.
    - Mounting `<TournamentReport />` inside a styled host container leaks no CSS into surrounding elements.

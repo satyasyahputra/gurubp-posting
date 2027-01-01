@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { KINDS, bhId, kindLabel, slotKind } from '../state/defaults';
 import type { CustomLibrary, PartMeta, PartPickerTarget } from '../state/types';
@@ -26,8 +26,12 @@ export function PartPicker({
   onSelect,
   onClose,
 }: PartPickerProps) {
-  const pickerRef = useRef<HTMLDivElement | null>(null);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const ignoreCloseRef = useRef(false);
 
   const initialValue = row[target.j] ?? '';
   const initialKind = (() => {
@@ -40,39 +44,60 @@ export function PartPicker({
 
   const [kind, setKind] = useState<string>(initialKind);
   const [query, setQuery] = useState('');
-  const [pos, setPos] = useState<{ left: number; top: number }>({ left: 8, top: 8 });
 
   useEffect(() => {
-    const updatePos = () => {
-      const r = target.anchor.getBoundingClientRect();
-      const width = pickerRef.current?.offsetWidth ?? 420;
-      const h = Math.min(480, window.innerHeight - 16);
-      const left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8));
-      const top = r.bottom + 6 + h > window.innerHeight ? Math.max(8, r.top - 6 - h) : r.bottom + 6;
-      setPos({ left, top });
-    };
-    updatePos();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    ignoreCloseRef.current = false;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
     searchRef.current?.focus();
 
-    const handlePointerDown = (e: PointerEvent) => {
-      const node = e.target as Node | null;
-      if (pickerRef.current?.contains(node)) return;
-      if (node && target.anchor.contains(node)) return;
-      onClose(false);
+    const handleClose = () => {
+      if (ignoreCloseRef.current) return;
+      onCloseRef.current(true);
     };
-    const handleResize = () => onClose(false);
+    dialog.addEventListener('close', handleClose);
 
-    document.addEventListener('pointerdown', handlePointerDown);
-    window.addEventListener('resize', handleResize);
+    // Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g., Safari).
+    let cleanupBackdrop: (() => void) | undefined;
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      const handlePointerDown = (e: PointerEvent) => {
+        pressedOutside = isOutside(e);
+      };
+      const handlePointerUp = (e: PointerEvent) => {
+        if (pressedOutside && isOutside(e) && dialog.open) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      };
+      dialog.addEventListener('pointerdown', handlePointerDown);
+      dialog.addEventListener('pointerup', handlePointerUp);
+      cleanupBackdrop = () => {
+        dialog.removeEventListener('pointerdown', handlePointerDown);
+        dialog.removeEventListener('pointerup', handlePointerUp);
+      };
+    }
+
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      window.removeEventListener('resize', handleResize);
+      // Guard React StrictMode cleanup so closing the modal on re-mount does not dismiss state.
+      ignoreCloseRef.current = true;
+      dialog.removeEventListener('close', handleClose);
+      cleanupBackdrop?.();
+      if (dialog.open) dialog.close();
     };
-  }, [target.anchor, onClose]);
+  }, []);
 
   const kinds = useMemo(
     () => [
-      ['all', 'Semua'] as const,
+      ['all', 'All'] as const,
       ...KINDS.filter(([k]) => parts.some((p) => p.k === k)),
       ['custom', 'Custom'] as const,
     ],
@@ -116,24 +141,34 @@ export function PartPicker({
   );
 
   return createPortal(
-    <div
-      ref={pickerRef}
+    <dialog
+      ref={dialogRef}
       className={`${styles.themeVars} ${styles.picker}`}
-      style={{ left: pos.left, top: pos.top }}
-      role="dialog"
-      aria-label="Pilih part"
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          onClose(true);
-        }
-      }}
+      aria-labelledby={titleId}
+      {...({ closedby: 'any' } as Record<string, string>)}
     >
+      <div className={styles.pkHeader}>
+        <h2 id={titleId} className={styles.pkTitle}>
+          Select part
+        </h2>
+        <button
+          type="button"
+          className={`${styles.btn} ${styles.ghost} ${styles.iconBtn}`}
+          aria-label="Close part picker"
+          onClick={() => dialogRef.current?.close()}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
       <input
         ref={searchRef}
+        type="search"
         className={styles.input}
-        placeholder="Cari nama atau kode (mis. WizardRod, 9-60, LR)"
-        aria-label="Cari part"
+        placeholder="Search name or code (e.g. WizardRod, 9-60, LR)"
+        aria-label="Search parts"
         autoComplete="off"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -162,11 +197,11 @@ export function PartPicker({
       </div>
       <div className={styles.pkActions}>
         <button type="button" className={styles.btn} onClick={() => onSelect('')}>
-          Kosongkan slot
+          Clear slot
         </button>
         {trimmed ? (
           <button type="button" className={styles.btn} onClick={() => onSelect(trimmed)}>
-            Pakai teks &quot;{trimmed}&quot; tanpa gambar
+            Use &quot;{trimmed}&quot; as text only
           </button>
         ) : null}
       </div>
@@ -186,11 +221,11 @@ export function PartPicker({
           ))
         ) : (
           <p className={styles.empty}>
-            {parts.length ? 'Tidak ketemu.' : 'Database part belum ada: jalankan tools/fetch_parts.py.'}
+            {parts.length ? 'No matching parts.' : 'Parts database is missing: run tools/fetch_parts.py.'}
           </p>
         )}
       </div>
-    </div>,
+    </dialog>,
     document.body,
   );
 }

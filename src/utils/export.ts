@@ -44,7 +44,7 @@ async function exportCanvasPng(
   render(ctx);
   const blob = await new Promise<Blob | null>((res) => c.toBlob(res, 'image/png'));
   if (!blob) {
-    alert('Gagal membuat PNG.');
+    alert('Failed to generate PNG.');
     return;
   }
   const filename = buildFilename(nameParts);
@@ -171,13 +171,13 @@ export async function importProjectJson(
   try {
     data = JSON.parse(await file.text());
   } catch {
-    alert('File ini bukan JSON project yang valid.');
+    alert('This file is not a valid project JSON.');
     return null;
   }
   const obj = data && typeof data === 'object' ? (data as Record<string, unknown>) : null;
   const rawState = obj?.state && typeof obj.state === 'object' ? (obj.state as Record<string, unknown>) : null;
   if (obj?.app !== 'gurubp-report' || !Array.isArray(rawState?.slides)) {
-    alert('File ini bukan project Report Turnamen.');
+    alert('This file is not a Tournament Report project.');
     return null;
   }
   return {
