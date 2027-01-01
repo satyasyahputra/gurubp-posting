@@ -26,9 +26,9 @@ export const KIND_SIZE: Record<string, number> = {
 export const FALLBACK_SIZE: readonly number[] = [200, 150, 120, 120, 120, 120];
 
 export const COMBO_TYPES: Record<3 | 5 | 6, { label: string; slots: readonly PartKind[] }> = {
-  3: { label: 'BX / UX, 3 part', slots: ['blade', 'ratchet', 'bit'] },
-  5: { label: 'CX, 5 part', slots: ['lock_chip', 'main_blade', 'assist_blade', 'ratchet', 'bit'] },
-  6: { label: 'CX, 6 part', slots: ['lock_chip', 'over_blade', 'metal_blade', 'assist_blade', 'ratchet', 'bit'] },
+  3: { label: 'BX / UX (3 parts)', slots: ['blade', 'ratchet', 'bit'] },
+  5: { label: 'CX (5 parts)', slots: ['lock_chip', 'main_blade', 'assist_blade', 'ratchet', 'bit'] },
+  6: { label: 'CX (6 parts)', slots: ['lock_chip', 'over_blade', 'metal_blade', 'assist_blade', 'ratchet', 'bit'] },
 };
 
 export const MAX_PARTS = 6;

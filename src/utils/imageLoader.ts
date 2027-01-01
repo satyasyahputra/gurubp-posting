@@ -111,7 +111,7 @@ export function readImage(file: File, max: number): Promise<string> {
       const ctx = c.getContext('2d');
       if (!ctx) {
         URL.revokeObjectURL(url);
-        rej(new Error('Canvas context tidak tersedia'));
+        rej(new Error('Canvas context is unavailable'));
         return;
       }
       ctx.drawImage(im, 0, 0, c.width, c.height);
@@ -122,7 +122,7 @@ export function readImage(file: File, max: number): Promise<string> {
     };
     im.onerror = () => {
       URL.revokeObjectURL(url);
-      rej(new Error(`${file.name} tidak bisa dibaca sebagai gambar`));
+      rej(new Error(`Could not read ${file.name} as an image`));
     };
     im.src = url;
   });

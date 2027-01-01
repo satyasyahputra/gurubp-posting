@@ -62,8 +62,16 @@ Sampled directly from the `1801×1768` GURU BP main logo:
 
 ## Companion Editor UI Chrome (Scoped for React Embedding)
 
-Scope all custom properties and styles under `.gbp-report` (or CSS Modules) rather than global `:root` or bare HTML tags so embedded host apps remain untouched:
+Scope all custom properties and styles under `.themeVars` / CSS Modules rather than global `:root` or bare HTML tags so embedded host apps remain untouched. Website chrome uses a **Crisp UI** design language with **English UI copy** (while poster templates, themes, and mascots remain decoupled and unchanged):
 
-- **Tokens**: `--navy: #000c60`, `--ink: #000038`, `--stage: #0a0a0a` (neutral backdrop so poster colors never visually bleed into UI chrome), `--accent: #00c0fc`, `--paper: #f0f1f5`, `--panel: #ffffff`, `--line: #cfd3e2`, `--field: #f7f8fb`, `--text: #000c60`, `--muted: #555b7d`, `--danger: #c22f3c`, `accent-color: #0086c9`.
-- **Container-Aware Layout**: `display: grid; grid-template-columns: 420px 1fr; height: 100%; min-height: 0; container-type: inline-size;` collapsing to single column via `@container (max-width: 900px)` (with `@media (max-width: 900px)` fallback for standalone mode).
-- **Brand Header & Controls**: Dark `--stage` header with `5px solid var(--accent)` bottom border, sharp `2px` border-radius inputs/buttons, primary CTA in `--accent` with `--ink` text, left-accented section headings (`border-left: 4px solid var(--accent)`).
+- **Crisp UI Tokens**:
+  - Light editor surfaces: `--gbp-paper: #f6f7fb`, `--gbp-panel: #ffffff`, `--gbp-field: #f8f9fc`, `--gbp-track: #eceff6`.
+  - Borders & text: `--gbp-line: #e2e6f0`, `--gbp-line-strong: #cdd4e3`, `--gbp-text: #0f172a`, `--gbp-muted: #525d73`, `--gbp-ink: #0b1638`.
+  - Accent & status: `--gbp-accent: #0d66e9` (Crisp cobalt primary CTA & active states), `--gbp-accent-hover: #0a56c7`, `--gbp-accent-soft: #edf4ff`, `--gbp-cyan: #00b8f4` (subtle GURU BP brand underline & active preview outline), `--gbp-danger: #d92d20`.
+  - Neutral dark canvas studio: `--gbp-stage: #0f1117`, `--gbp-stage-surface: #171a23`, `--gbp-stage-line: rgba(255, 255, 255, 0.1)`.
+- **Uniform Radii & Subtle Elevation**: Hairline `1px solid var(--gbp-line)` borders, `border-radius: 6px / 8px / 12px` (`--gbp-radius-sm/md/lg`), elevated white section cards (`.card`) with `--gbp-shadow-xs`, segmented mode switcher inside `--gbp-track`, and crisp focus rings.
+- **Container-Aware & Mobile-First Ergonomics**:
+  - Named inline container (`container: gbp / inline-size`) collapsing from `420px 1fr` desktop grid to a stacked mobile workspace at `@container gbp (max-width: 900px)` (with `@media (max-width: 900px)` fallback).
+  - Mobile chrome provides a compact sticky top bar (`env(safe-area-inset-top)`) with quick `Export` CTA and a bottom navigation bar (`env(safe-area-inset-bottom)`) switching between **`Edit`**, **`Split`** (compact docked live preview + quick slide/layout stepper above the editor), and **`Preview`** (full canvas + zoom controls + horizontal snap-scrolling thumbnail strip).
+  - Dynamic viewport units (`dvh`) prevent mobile browser chrome breakage, `@media (pointer: coarse)` promotes interactive target sizes to `44px` (WCAG 2.5.5), and `PartPicker` adapts to a bottom sheet on viewports `<= 640px`.
+- **English Copy Standard**: All editor chrome, HTML metadata (`lang="en"`), dialogs, tooltips, and status/error messages are written in English; map built-in theme, rank, mascot, and announcement layout IDs via `src/components/uiLabels.ts` without altering poster data modules.

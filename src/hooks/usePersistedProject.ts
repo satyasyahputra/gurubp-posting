@@ -85,7 +85,7 @@ export function usePersistedProject(
       } catch (e) {
         if (!cancelled) {
           const msg = e instanceof Error ? e.message : String(e);
-          setText(`Penyimpanan browser tidak tersedia: ${msg}`);
+          setText(`Browser storage unavailable: ${msg}`);
           setError(true);
         }
       } finally {
@@ -108,11 +108,11 @@ export function usePersistedProject(
           s.put(state, 'state');
           s.put(library, 'library');
         });
-        setText('Tersimpan.');
+        setText('Saved');
         setError(false);
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
-        setText(`Gagal menyimpan otomatis: ${msg}. Pakai "Simpan project".`);
+        setText(`Autosave failed: ${msg}. Use "Save project".`);
         setError(true);
       }
     }, 400);
