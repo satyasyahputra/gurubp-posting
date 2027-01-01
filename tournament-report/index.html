@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Turnamen — GURU BP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Tomorrow:wght@900&display=swap" rel="stylesheet">
+<script src="default-logo.js"></script>
+<script src="mascot.js"></script>
+<script src="logo-bey.js"></script>
+<script src="sponsors.js"></script>
+<script src="parts/index.js"></script>
+<style>
+  :root {
+    /* sampled from the GURU BP logo */
+    --navy: #000c60; --ink: #000038; --stage: #0a0a0a; /* neutral, so no poster colour blends into the page */ --accent: #00c0fc; --paper: #f0f1f5;
+    --panel: #ffffff; --line: #cfd3e2; --field: #f7f8fb;
+    --text: #000c60; --muted: #555b7d; --danger: #c22f3c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--stage); color: var(--text);
+    font: 14px/1.4 Archivo, system-ui, sans-serif; }
+  .app { display: grid; grid-template-columns: 420px 1fr; height: 100vh; }
+  aside { background: var(--paper); overflow-y: auto; padding: 0 18px 60px; accent-color: #0086c9; }
+  main { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px; overflow: auto; color: #c4c4c4; }
+  .brand { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: end; margin: 0 -18px 4px; padding: 14px 18px 0;
+    background: var(--stage); color: #fff; border-bottom: 5px solid var(--accent); }
+  .brand img { display: block; width: 72px; height: 72px; object-fit: cover; object-position: top; }
+  .brand > div { padding-bottom: 12px; }
+  h1 { font: 800 25px/1.1 Archivo, system-ui, sans-serif; margin: 0 0 5px; letter-spacing: 0; }
+  .sub { color: #c4c4c4; font-size: 12px; margin: 0; }
+  section { border-top: 1px solid var(--line); padding: 16px 0; }
+  .brand + section { border-top: 0; }
+  h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin: 0 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.15; }
+  label.f { display: block; margin-bottom: 10px; }
+  label.f > span, .lbl { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], input[type=date], input:not([type]), textarea, select {
+    width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 2px; padding: 8px 10px; font: inherit; }
+  ::placeholder { color: #6b7c96; opacity: 1; }
+  textarea { resize: vertical; min-height: 56px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, label.btn:focus-within {
+    outline: 2px solid #0086c9; outline-offset: 2px; }
+  main button:focus-visible { outline-color: #fff; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: 13px; }
+  button, label.btn { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 2px;
+    padding: 7px 11px; font: 600 13px Archivo, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  button:hover, label.btn:hover { background: #e2f5fd; border-color: #8fb9d6; }
+  button.ghost { background: transparent; border-color: transparent; color: var(--muted); padding: 4px 6px; }
+  button.ghost:hover { color: var(--danger); background: transparent; border-color: transparent; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tabs button { justify-content: center; }
+  .tabs button[aria-pressed=true], .pk-kinds button[aria-pressed=true] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .imgrow { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .imgprev { width: 56px; height: 56px; border-radius: 2px; background: #e6e8f1 center/contain no-repeat; border: 1px solid var(--line); flex: none; }
+  #logoPrev { background-color: var(--navy); }
+  .range { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .mascot-head { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+  .mascots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px; }
+  .mascots button { flex-direction: column; gap: 2px; padding: 5px 2px 4px; font-size: 11px; }
+  .mascots img { width: 100%; height: 50px; object-fit: contain; }
+  .mascots button[aria-pressed=true] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: #d5f3fe; }
+  .sets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .themes { grid-template-columns: repeat(2, 1fr); margin-bottom: 0; }
+  [hidden] { display: none !important; }
+  .modes { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+  .modes button { padding-inline: 4px; }
+  .sets button { flex-direction: column; align-items: stretch; gap: 6px; padding: 7px; font-size: 12px; text-align: left; min-width: 0; }
+  .sets button[aria-pressed=true] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: #d5f3fe; }
+  .swatch { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; height: 38px; }
+  .swatch i { position: relative; border-radius: 2px; border: 1px solid rgba(0,12,96,.25); overflow: hidden; }
+  .swatch b { position: absolute; left: 4px; bottom: 5px; width: 12px; height: 4px; }
+  .combo { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 10px; margin-bottom: 10px; }
+  .combo-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .combo-head select { width: auto; margin-left: auto; padding: 5px 8px; font-size: 13px; }
+  .slot { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .pick { width: 100%; justify-content: flex-start; text-align: left; padding: 4px 10px 4px 4px; background: var(--field); }
+  .pick .thumb { width: 40px; height: 40px; flex: none; border-radius: 2px; background: #e6e8f1 center/contain no-repeat; }
+  .pick-label { flex: 1; }
+  .muted { color: var(--muted); font-weight: 400; }
+  .picker { position: fixed; z-index: 20; width: 420px; max-width: calc(100vw - 16px); max-height: 480px; display: flex; flex-direction: column; gap: 8px;
+    background: var(--paper); border: 1px solid #9fc3e0; border-radius: 2px; padding: 10px; box-shadow: 0 16px 48px rgba(8,21,47,.45); }
+  .picker[hidden] { display: none; }
+  .pk-kinds, .pk-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pk-kinds button, .pk-actions button { padding: 4px 8px; font-size: 12px; }
+  .pk-grid { overflow-y: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 0; }
+  .pk-item { flex-direction: column; justify-content: flex-start; padding: 6px 4px; gap: 2px; font-size: 11px; text-align: center; line-height: 1.2; }
+  .pk-item img { width: 64px; height: 64px; object-fit: contain; }
+  .pk-item small { color: var(--muted); font-size: 10px; }
+  .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .lib figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 6px; position: relative; }
+  .lib .imgprev { width: 100%; height: 64px; }
+  .lib figcaption { font-size: 11px; margin-top: 4px; word-break: break-word; }
+  .lib button { position: absolute; top: 2px; right: 2px; }
+  .sponsor { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .sponsor .imgprev { width: 44px; height: 44px; }
+  .sponsor:has(.switch:not(:checked)) .imgprev { opacity: .35; }
+  .switch { appearance: none; position: relative; width: 40px; height: 24px; margin: 0; border-radius: 12px; background: #858ba6; cursor: pointer; transition: background .15s; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .switch:checked { background: #0086c9; }
+  .switch:checked::after { transform: translateX(16px); }
+  .switch:focus-visible { outline: 2px solid #0086c9; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+  .empty { color: var(--muted); font-size: 12px; grid-column: 1 / -1; }
+  .stage { position: relative; }
+  #main { display: block; height: min(calc(100vh - 230px), 1350px); aspect-ratio: 4 / 5; width: auto;
+    border-radius: 2px; cursor: grab; touch-action: none; }
+  #main.dragging { cursor: grabbing; }
+  .hint { font-size: 12px; text-align: center; margin: 0; }
+  .strip { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .strip button, .strip button:hover { padding: 0; border: 2px solid transparent; background: none; border-radius: 2px; flex-direction: column; gap: 4px; color: inherit; font-size: 12px; }
+  .strip button[aria-current=true], .strip button[aria-pressed=true] { border-color: var(--accent); color: #fff; }
+  .strip canvas { width: 96px; height: 120px; display: block; border-radius: 2px; }
+  .status.err { color: #ffb3b8; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .toolbar button { background: transparent; color: #fff; border-color: #6e6e6e; }
+  .toolbar button:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .toolbar button.primary { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 700; }
+  .toolbar button.primary:hover { background: #62d6fd; border-color: #62d6fd; }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; height: auto; }
+    #main { height: auto; width: min(100%, 540px); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <header class="brand">
+      <img id="brandFace" alt="">
+      <div>
+        <h1>Report Turnamen</h1>
+        <p class="sub">PNG 1080×1350, tersimpan otomatis di browser ini. <span id="status" class="status" role="status"></span></p>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="modeLbl">Jenis poster</h2>
+      <div class="tabs modes" role="group" aria-labelledby="modeLbl">
+        <button data-act="mode" data-v="announce">Announcement</button>
+        <button data-act="mode" data-v="report">Report juara</button>
+        <button data-act="mode" data-v="thanks">Thanks sponsor</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Project</h2>
+      <div class="row">
+        <button data-act="new-gathering" data-mode="report">Gathering baru</button>
+        <button data-act="save-json">Simpan project</button>
+        <label class="btn">Buka project<input type="file" accept="application/json,.json" data-file="json"></label>
+      </div>
+    </section>
+
+    <section data-mode="announce">
+      <h2>Isi announcement</h2>
+      <label class="f"><span>Judul (Enter untuk atur baris sendiri)</span><textarea data-bind="announce.title" rows="2"></textarea></label>
+      <div class="grid2">
+        <label class="f"><span>Tanggal</span><input type="date" data-bind="announce.date"></label>
+        <label class="f"><span>Teks di atas</span><input data-bind="announce.label"></label>
+        <label class="f"><span>Jam mulai</span><input data-bind="announce.time"></label>
+        <label class="f"><span>Keterangan jam</span><input data-bind="announce.timeNote"></label>
+        <label class="f"><span>Tempat</span><input data-bind="announce.venue"></label>
+        <label class="f"><span>Alamat (opsional)</span><input data-bind="announce.address" placeholder="mis. Jl. ..., Purwokerto"></label>
+        <label class="f"><span>HTM (opsional)</span><input data-bind="announce.fee" placeholder="mis. 25k"></label>
+        <label class="f"><span>Keterangan HTM</span><input data-bind="announce.feeNote" placeholder="mis. pay at venue"></label>
+        <label class="f"><span>Highlight (opsional)</span><input data-bind="announce.highlight" placeholder="mis. Prizes for top 8"></label>
+        <label class="f"><span>Teks paling bawah</span><input data-bind="announce.footer"></label>
+      </div>
+      <div id="announceStyle"></div>
+    </section>
+
+    <section data-mode="thanks">
+      <h2>Halaman sponsor</h2>
+      <div id="thanksStyle"></div>
+    </section>
+
+    <section data-mode="report">
+      <h2>Event</h2>
+      <label class="f"><span>Nama event</span><input data-bind="event.name"></label>
+      <div class="grid2">
+        <label class="f"><span>Tanggal</span><input data-bind="event.date"></label>
+        <label class="f"><span>Judul panel combo</span><textarea data-bind="event.corner" rows="2"></textarea></label>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="themeLbl">Color theme</h2>
+      <div class="sets themes" id="themes" role="group" aria-labelledby="themeLbl"></div>
+    </section>
+
+    <section data-mode="report">
+      <h2>Slide</h2>
+      <div class="tabs" id="tabs"></div>
+      <div id="slideEditor"></div>
+    </section>
+
+    <section>
+      <h2>Sponsor</h2>
+      <div id="sponsors"></div>
+      <label class="btn" style="margin:4px 0 12px">Tambah sponsor<input type="file" accept="image/*" multiple data-file="sponsor"></label>
+      <label class="check" data-mode="announce"><input type="checkbox" data-bind="style.sponsorAnnounce"> Tampilkan baris sponsor di announcement</label>
+      <label class="check" data-mode="report"><input type="checkbox" data-bind="style.sponsorReport"> Tampilkan baris sponsor di report juara</label>
+    </section>
+
+    <section>
+      <h2>Branding &amp; style</h2>
+      <div class="imgrow">
+        <div class="imgprev" id="logoPrev"></div>
+        <div class="row">
+          <label class="btn">Ganti logo<input type="file" accept="image/*" data-file="logo"></label>
+          <button data-act="default-logo">Logo GURU BP</button>
+          <button class="ghost" data-act="del-logo">Hapus</button>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" data-bind="style.symbol"> Simbol bey dari logo di belakang pemain</label>
+      <label class="check"><input type="checkbox" data-bind="style.halftone"> Halftone dari logo di background</label>
+      <label class="check" data-mode="report"><input type="checkbox" data-bind="style.showPartNames"> Nama di bawah tiap part</label>
+    </section>
+
+    <section data-mode="report">
+      <h2>Library part</h2>
+      <p class="empty" style="margin-top:0"><span id="dbCount"></span> Part yang belum ada di database bisa kamu upload sendiri di sini (PNG transparan, nama file jadi nama part). Hasilnya muncul di tab Custom.</p>
+      <label class="btn" style="margin-bottom:10px">Upload part<input type="file" accept="image/*" multiple data-file="lib"></label>
+      <div class="lib" id="lib"></div>
+    </section>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button class="primary" data-act="dl-one">Download slide ini</button>
+      <button data-act="dl-all" data-mode="report">Download semua</button>
+    </div>
+    <div class="stage"><canvas id="main" width="1080" height="1350" aria-label="Preview slide"></canvas></div>
+    <p class="hint" data-mode="report">Geser foto pemain langsung di preview, scroll untuk zoom.</p>
+    <div class="strip" id="strip" data-mode="report"></div>
+    <div class="strip" id="layouts" data-mode="announce" role="group" aria-label="Layout announcement"></div>
+  </main>
+</div>
+<div id="picker" class="picker" hidden role="dialog" aria-label="Pilih part">
+  <input id="pkSearch" placeholder="Cari nama atau kode (mis. WizardRod, 9-60, LR)" aria-label="Cari part" autocomplete="off">
+  <div class="pk-kinds" id="pkKinds"></div>
+  <div class="pk-actions" id="pkActions"></div>
+  <div class="pk-grid" id="pkGrid"></div>
+</div>
+
+<script>
+const W = 1080, H = 1350;
+const KINDS = [['blade', 'Blade'], ['ratchet', 'Ratchet'], ['bit', 'Bit'], ['lock_chip', 'Lock Chip'], ['main_blade', 'Main Blade'],
+  ['assist_blade', 'Assist Blade'], ['over_blade', 'Over Blade'], ['metal_blade', 'Metal Blade']];
+const KIND_SIZE = { blade: 210, main_blade: 190, over_blade: 180, metal_blade: 180, assist_blade: 150, lock_chip: 110, ratchet: 160, bit: 130 };
+const FALLBACK_SIZE = [200, 150, 120, 120, 120, 120];
+// A combo's type is its slot count; empty slots are skipped when drawing.
+const COMBO_TYPES = {
+  3: { label: 'BX / UX, 3 part', slots: ['blade', 'ratchet', 'bit'] },
+  5: { label: 'CX, 5 part', slots: ['lock_chip', 'main_blade', 'assist_blade', 'ratchet', 'bit'] },
+  6: { label: 'CX, 6 part', slots: ['lock_chip', 'over_blade', 'metal_blade', 'assist_blade', 'ratchet', 'bit'] },
+};
+const comboType = (row) => (row.length >= 6 ? 6 : row.length === 5 ? 5 : 3);
+const slotKind = (row, j) => COMBO_TYPES[comboType(row)].slots[j];
+// Changing type keeps every part that still has a slot, such as the ratchet and bit.
+function retype(row, n) {
+  const byKind = new Map(row.map((v, j) => [partInfo(v)?.k || slotKind(row, j), v]));
+  return COMBO_TYPES[n].slots.map((k) => byKind.get(k) || '');
+}
+const MAX_PARTS = 6, PLACES = 8, MAX_COMBOS = 3;
+// Parts database from parts/index.js (built by tools/fetch_parts.py). Combo slots store "bh:<id>" for these.
+const BH = Array.isArray(window.BH_PARTS) ? window.BH_PARTS : [];
+const BH_BY_ID = new Map(BH.map((p) => [p.id, p]));
+const DATA_IMG = /^data:image\/(png|webp|jpeg|gif);base64,[A-Za-z0-9+/=]+$/;
+
+const $ = (s) => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const up = (v) => String(v ?? '').toUpperCase();
+const today = () => { const d = new Date(); return [d.getDate(), d.getMonth() + 1].map((n) => String(n).padStart(2, '0')).join('.') + '.' + d.getFullYear(); };
+
+// Mascot poses from mascot.js (built by tools/build_mascot.sh).
+const MASCOTS = [['laugh', 'Tertawa'], ['glasses', 'Tenang'], ['think', 'Berpikir'], ['angry', 'Tegas'], ['dizzy', 'Pusing'], ['bstn', 'BSTN']];
+const defaultMascot = (i) => MASCOTS[i % 4][0]; // the first four poses take turns
+// A theme holds one colour set per rank: 1st, 2nd, 3rd, and one shared by 4th to 8th.
+// Each set is [background, swoosh and band, logo bey behind the player, place tag]; palette() derives the text colours.
+const RANKS = ['Juara 1', 'Juara 2', 'Juara 3', 'Juara 4–8'];
+const THEMES = {
+  gurubp: ['GuruBp color theme', ['#00c0fc', '#000c60', '#ffffff', '#ffffff'], ['#e4e6ec', '#000c60', '#00c0fc', '#00c0fc'], ['#000c60', '#00c0fc', '#293379', '#ffffff'], ['#000c60', '#e4e6ec', '#293379', '#00c0fc']],
+  podium: ['Emas perak perunggu', ['#f2b829', '#1a1408', '#ffdd7a', '#ffffff'], ['#c9ced6', '#1b1e24', '#e9ecf1', '#ffffff'], ['#c77b43', '#23140a', '#e0a376', '#ffffff'], ['#1b1d22', '#3a3e47', '#2f3238', '#f2b829']],
+  red: ['Merah hitam', ['#d4122a', '#14060a', '#f0566a', '#ffd23f'], ['#f3ece8', '#d4122a', '#f5bfc0', '#14060a'], ['#14060a', '#d4122a', '#3a1a20', '#ffd23f'], ['#14060a', '#f3ece8', '#3a1a20', '#d4122a']],
+  yellow: ['Kuning hitam', ['#ffd21f', '#111111', '#ffffff', '#ffffff'], ['#f5f1e4', '#111111', '#ffe27a', '#ffd21f'], ['#111111', '#ffd21f', '#2e2d26', '#111111'], ['#111111', '#f5f1e4', '#2e2d26', '#111111']],
+  green: ['Hijau neon', ['#7bd321', '#101418', '#b4ec74', '#ffffff'], ['#eef3e6', '#101418', '#c0e690', '#7bd321'], ['#101418', '#7bd321', '#2b3a2f', '#ffffff'], ['#101418', '#eef3e6', '#2b3a2f', '#7bd321']],
+  orange: ['Oranye', ['#ff5a1f', '#23130d', '#ff9468', '#ffffff'], ['#f4f4f4', '#ff5a1f', '#ffc4ad', '#23130d'], ['#23130d', '#ff5a1f', '#45291d', '#ffffff'], ['#23130d', '#f4f4f4', '#45291d', '#ff5a1f']],
+  purple: ['Ungu pink', ['#6b2fd6', '#ff8ad8', '#8f5bea', '#ffffff'], ['#ff8ad8', '#1c0b45', '#ffb3e6', '#ffffff'], ['#1c0b45', '#6b2fd6', '#34206a', '#ff8ad8'], ['#1c0b45', '#f0e6ff', '#34206a', '#ff8ad8']],
+  teal: ['Hijau krem', ['#0e7c66', '#f5e6c8', '#1b9a80', '#0e7c66'], ['#f5e6c8', '#0e7c66', '#e3cfa4', '#f2b134'], ['#0a3129', '#0e7c66', '#1d4a40', '#f2b134'], ['#0a3129', '#f5e6c8', '#1d4a40', '#0e7c66']],
+  pink: ['Pink marun', ['#ff5c8a', '#3a0d22', '#ff93b1', '#ffffff'], ['#ffe9ee', '#ff5c8a', '#ffc9d6', '#3a0d22'], ['#3a0d22', '#ff5c8a', '#5a2440', '#ffffff'], ['#3a0d22', '#ffe9ee', '#5a2440', '#ff5c8a']],
+  mono: ['Hitam putih', ['#f2f2f2', '#111111', '#d0d0d0', '#ffffff'], ['#b9bcc2', '#111111', '#d3d5da', '#ffffff'], ['#4a4d54', '#f2f2f2', '#5e626a', '#111111'], ['#17181b', '#b9bcc2', '#2f3136', '#ffffff']],
+};
+// Sticker colours per theme, best first. A poster takes the first three that stand out from its ring, its background and each other.
+const STICKERS = {
+  gurubp: ['#ffd23f', '#ffffff', '#ff5a4f', '#00c0fc', '#000c60'],
+  podium: ['#ffffff', '#f2b829', '#e0482e', '#c9ced6', '#1a1408'],
+  red: ['#ffd23f', '#ffffff', '#5fd0e0', '#14060a', '#d4122a'],
+  yellow: ['#ff5a1f', '#ffffff', '#3fb6e8', '#111111', '#ffd21f'],
+  green: ['#ffd23f', '#ffffff', '#ff5fa2', '#101418', '#7bd321'],
+  orange: ['#ffd23f', '#ffffff', '#5fd0e0', '#23130d', '#ff5a1f'],
+  purple: ['#ffd23f', '#ffffff', '#5fe0d0', '#ff8ad8', '#1c0b45'],
+  teal: ['#f2b134', '#ffffff', '#e8593a', '#0a3129', '#0e7c66'],
+  pink: ['#ffd23f', '#ffffff', '#5fd0e0', '#3a0d22', '#ff5c8a'],
+  mono: ['#ffffff', '#8d929b', '#111111', '#b5b9c0', '#4a4d54'],
+};
+// `on` is text on the field, `name` text on the band, `ink` the dark text on the white panel.
+function palette([field, band, symbol, tag]) {
+  const base = contrast(field, '#ffffff') > contrast(band, '#ffffff') ? field : band;
+  let ink, t = 0.42;
+  do { ink = mix(base, '#000000', t); t += 0.05; } while (contrast(ink, '#ffffff') < 16);
+  const text = (bg) => (contrast(bg, '#ffffff') >= contrast(bg, ink) ? '#ffffff' : ink);
+  return { field, band, symbol, tag, ink, on: text(field), name: text(band), tagText: text(tag), head: contrast(band, '#ffffff') >= 4.5 ? band : ink };
+}
+
+const newSlide = (place, i) => ({
+  id: uid(), place, mascot: defaultMascot(i), color: Math.min(i, RANKS.length - 1), name: '', note: '', photo: null, fadeEdges: false,
+  photoX: 290, photoY: 1240, photoScale: 1,
+  combos: [['', '', ''], ['', '', ''], ['', '', '']],
+});
+const placeLabel = (n) => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'} Place`;
+const defaultSlides = () => Array.from({ length: PLACES }, (_, i) => newSlide(placeLabel(i + 1), i));
+const defaultStyle = () => ({ v: 10, theme: 'gurubp', symbol: true, halftone: false, showPartNames: true, sponsorAnnounce: true, sponsorReport: true });
+// The announcement is one poster made before the gathering, so it keeps its own date. Times and place come from the community's own posters.
+const nextSunday = () => { const d = new Date(); d.setDate(d.getDate() + (7 - d.getDay()) % 7); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+const defaultAnnounce = () => ({
+  title: 'Weekly\nGathering', label: 'Beyblade X', date: nextSunday(), time: '14.00', timeNote: 'until drop',
+  venue: 'Oto Bento Purwokerto', address: '', fee: '', feeNote: '', highlight: '', footer: 'Guyub Rukun Beyblade Purwokerto',
+  layout: 0, mascot: 'laugh', color: 0,
+});
+const defaultThanks = () => ({ mascot: 'laugh', color: 0 });
+// Logos in sponsors.js (built by tools/build_sponsors.sh) are stored by id, added ones as images: { src, name, on }.
+const SPONSORS = window.SPONSORS || {};
+const SPONSOR_NAMES = { argonaut: '@argonaut.ya', jbcustom: '@jb.custom.figure', bikyu: '@bikyutoys', royalhobby: '@royal_hobby2020', cxp: '@cxpteam.id', otobento: '@OTO_BENTO', bopan: '@aryabopan' };
+const defaultSponsors = () => Object.keys(SPONSORS).map((src) => ({ src, name: SPONSOR_NAMES[src] || '', on: true }));
+const defaultState = () => ({
+  mode: 'report', announce: defaultAnnounce(), thanks: defaultThanks(),
+  event: { name: 'GURU BP Weekly Gathering', date: today(), corner: 'Winning\nCombo' },
+  style: defaultStyle(),
+  logo: 'default', sponsors: defaultSponsors(), slides: defaultSlides(), current: 0,
+});
+
+let state = defaultState();
+let library = {}; // lowercased part name -> { name, src }
+const cur = () => state.slides[state.current];
+const announcing = () => state.mode === 'announce', thanking = () => state.mode === 'thanks';
+
+/* ---------- images ---------- */
+const imgCache = new Map();
+function imgEntry(src) {
+  if (src === 'default') src = window.DEFAULT_LOGO;
+  if (!src) return null;
+  let e = imgCache.get(src);
+  if (!e) {
+    const im = new Image();
+    e = { im, ok: false };
+    e.p = new Promise((res) => {
+      im.onload = () => { e.ok = true; res(); scheduleRender(); scheduleThumbs(); };
+      im.onerror = () => res();
+    });
+    im.src = src;
+    imgCache.set(src, e);
+  }
+  return e;
+}
+const sponsorSrc = ({ src }) => SPONSORS[src] || src;
+const activeSponsors = () => state.sponsors.filter((s) => s.on);
+const mascotSrc = (id) => window.MASCOT?.[id] || null;
+const beySrc = () => window.LOGO_BEY?.src || null;
+const img = (src) => { const e = imgEntry(src); return e && e.ok ? e.im : null; };
+// Part images are loaded as scripts (parts/js/<id>.js) so the canvas stays exportable on file://.
+const bhSrc = {}, bhPending = {};
+window.__bhPart = (id, src) => { if (BH_BY_ID.has(id) && DATA_IMG.test(src)) bhSrc[id] = src; };
+function bhLoad(id) {
+  if (bhSrc[id] || !BH_BY_ID.has(id)) return Promise.resolve();
+  return (bhPending[id] ||= new Promise((res) => {
+    const el = document.createElement('script');
+    el.src = `parts/js/${encodeURIComponent(id)}.js`;
+    el.onload = () => { res(); scheduleRender(); scheduleThumbs(); };
+    el.onerror = () => res();
+    document.head.append(el);
+  }));
+}
+const bhId = (v) => (typeof v === 'string' && v.startsWith('bh:') ? v.slice(3) : null);
+const partInfo = (v) => BH_BY_ID.get(bhId(v)) || null;
+function partSrc(v) {
+  const id = bhId(v);
+  if (id) { bhLoad(id); return bhSrc[id] || null; }
+  return library[String(v).trim().toLowerCase()]?.src || null;
+}
+const partLabel = (v) => (bhId(v) ? partInfo(v)?.n || '' : String(v));
+const partThumb = (v) => { const p = partInfo(v); return p ? `parts/img/${p.f}` : partSrc(v); };
+
+function readImage(file, max) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      let d = c.toDataURL('image/webp', 0.92);
+      if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png');
+      res(d);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error(`${file.name} tidak bisa dibaca sebagai gambar`)); };
+    im.src = url;
+  });
+}
+
+/* ---------- fonts ---------- */
+const display = (size) => `900 ${size}px Tomorrow, Impact, sans-serif`;
+const label = (size) => `800 ${size}px Archivo, system-ui, sans-serif`;
+function loadFont() {
+  return Promise.all([display(40), label(20)].map((f) => document.fonts.load(f)))
+    .catch(() => {}).then(() => { scheduleRender(); scheduleThumbs(); });
+}
+
+/* ---------- drawing ---------- */
+function fitSize(ctx, font, text, size, maxW, min) {
+  let s = size; ctx.font = font(s);
+  while (s > min && ctx.measureText(text).width > maxW) { s -= 1; ctx.font = font(s); }
+  return s;
+}
+function drawContain(ctx, im, x, y, w, h, alignX = 0.5) {
+  const r = Math.min(w / im.naturalWidth, h / im.naturalHeight);
+  const dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+  ctx.drawImage(im, x + (w - dw) * alignX, y + (h - dh) / 2, dw, dh);
+  return dw;
+}
+function mix(a, b, t) {
+  const p = (h) => [16, 8, 0].map((s) => (parseInt(h.slice(1), 16) >> s) & 255);
+  const A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+function luminance(hex) {
+  const [r, g, b] = [16, 8, 0].map((s) => { const v = ((parseInt(hex.slice(1), 16) >> s) & 255) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const SLOPE = Math.tan(-7 * Math.PI / 180); // the logo's wordmark climbs to the right; so do the band, tag and name
+const BAND_TOP = 1052; // at the left edge
+const PANEL = { x: 536, y: 184, w: 500, head: 58, rowMax: 290, bottom: 966 };
+const COMBO_CX = PANEL.x + PANEL.w / 2, COMBO_W = 446;
+const LOGO_SCALE = 1.06, LOGO_AT = { x: -570, y: 120 }; // places the logo's own canvas on a poster
+
+// Block with two opposite corners cut, like the logo's letters.
+function chamfer(ctx, x, y, w, h, c) {
+  ctx.beginPath();
+  ctx.moveTo(x + c, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - c); ctx.lineTo(x + w - c, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + c);
+  ctx.closePath();
+}
+
+// The swoosh under the logo's bey, traced in logo coordinates. SWOOSH_ABOVE is everything inside its outer edge.
+const SWOOSH_EDGE = 'M347 567C343 586 318 642 321 680C324 718 338 762 362 792C386 822 419 845 465 862C511 879 574 894 640 895C706 896 785 888 860 867C935 846 1021 812 1090 772C1159 732 1228 672 1275 628C1322 584 1353 544 1375 505C1397 466 1406 432 1405 395C1404 358 1376 302 1370 283';
+const SWOOSH = new Path2D(SWOOSH_EDGE + 'C1373 298 1390 340 1387 370C1384 400 1374 433 1350 465C1326 497 1290 530 1245 562C1200 594 1139 629 1080 660C1021 691 953 724 890 746C827 768 755 787 700 795C645 803 606 800 560 792C514 784 459 765 425 745C391 725 370 689 355 670C340 651 339 647 338 630C337 613 346 578 347 567Z');
+const SWOOSH_ABOVE = new Path2D(SWOOSH_EDGE + 'L1900 430V-400H200V567Z');
+const toLogo = (ctx, at = LOGO_AT) => ctx.transform(LOGO_SCALE, 0, 0, LOGO_SCALE, at.x, at.y);
+
+// The logo's bey is a white cutout; tint it per colourway.
+const tints = new Map();
+function drawBey(ctx, color, place) {
+  const im = img(beySrc()), at = window.LOGO_BEY;
+  if (!im) return;
+  if (!tints.has(color)) {
+    if (tints.size > 12) tints.clear(); // dragging the colour picker makes a new one per step
+    const c = Object.assign(document.createElement('canvas'), { width: im.naturalWidth, height: im.naturalHeight }), x = c.getContext('2d');
+    x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+    tints.set(color, c);
+  }
+  ctx.save(); toLogo(ctx, place); ctx.drawImage(tints.get(color), at.x, at.y, at.w, at.h); ctx.restore();
+}
+
+function drawBackground(ctx, st, th, place) {
+  ctx.fillStyle = th.field; ctx.fillRect(0, 0, W, H);
+  if (st.halftone) {
+    ctx.fillStyle = mix(th.field, th.band, 0.22);
+    const step = 22;
+    for (let y = 0; y < H; y += step) {
+      for (let x = (y / step) % 2 ? step / 2 : 0; x < W; x += step) {
+        const rad = (1 - Math.min(Math.hypot(W - x, y) / 520, Math.hypot(x, 1060 - y) / 420)) * 7;
+        if (rad > 0.8) { ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); }
+      }
+    }
+  }
+  if (st.symbol) drawBey(ctx, th.symbol, place);
+}
+
+function drawHeader(ctx, th, ev) {
+  ctx.save();
+  ctx.fillStyle = th.on; ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'right'; ctx.font = label(26);
+  const dw = ctx.measureText(ev.date).width;
+  ctx.fillText(ev.date, W - 44, 104);
+  ctx.textAlign = 'left';
+  fitSize(ctx, display, up(ev.name), 50, W - 88 - dw - 40, 22);
+  ctx.fillText(up(ev.name), 44, 106);
+  ctx.restore();
+}
+
+// Combo panel: one flat white sheet, a solid head, hairlines between combos.
+function panelLayout(rows) {
+  const n = Math.max(rows, 1), top = PANEL.y + PANEL.head;
+  const rowH = Math.min(PANEL.rowMax, (PANEL.bottom - top) / n);
+  return { rows: Array.from({ length: n }, (_, i) => ({ y: top + i * rowH, h: rowH })), bottom: top + n * rowH };
+}
+function drawPanel(ctx, th, lay, title) {
+  const { x, y, w, head } = PANEL;
+  ctx.save();
+  chamfer(ctx, x, y, w, lay.bottom - y, 30); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.clip();
+  ctx.fillStyle = th.head; ctx.fillRect(x, y, w, head);
+  ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle';
+  fitSize(ctx, label, title, 32, w - 72, 14);
+  ctx.fillText(title, x + 36, y + head / 2 + 2);
+  ctx.fillStyle = mix('#ffffff', th.ink, 0.16);
+  for (const r of lay.rows.slice(1)) ctx.fillRect(x + 28, r.y - 1, w - 56, 2);
+  ctx.restore();
+}
+
+// Bottom to top: a metal blade is an open ring, and the over blade sits inside it.
+const CX_STACK = ['metal_blade', 'main_blade', 'over_blade'];
+
+// True CX proportions, measured on Takara Tomy's assembled photos (CX-01, CX-13 to CX-20). The part photos are each
+// cropped to their own size, so the scale comes from the centre hole, which is the same on every part of a kind.
+// Unit: the radius of a metal blade's hole. `unit` is the kind's hole in that unit, `hole` its usual share of the photo.
+const RINGS = { metal_blade: { unit: 1, hole: 0.313 }, over_blade: { unit: 0.516, hole: 0.174 }, main_blade: { unit: 0.516, hole: 0.163 } };
+const CHIP_UNIT = 0.685, CX_WIDTH = 3.2; // radius of a lock chip without its prongs, width of a whole bey
+const fits = new WeakMap();
+// Centre of the part's axis and the number of photo pixels in one unit.
+function cxFit(im, kind) {
+  if (fits.has(im)) return fits.get(im);
+  const w = im.naturalWidth, h = im.naturalHeight, ring = RINGS[kind];
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, w, h).data, solid = (i) => d[i * 4 + 3] > 127;
+  let n = 0, sx = 0, sy = 0;
+  const add = (i) => { n++; sx += i % w; sy += Math.floor(i / w); };
+  if (ring) { // flood the centre hole
+    const seen = new Uint8Array(w * h), stack = [(h >> 1) * w + (w >> 1)];
+    while (stack.length) {
+      const i = stack.pop();
+      if (i < 0 || i >= w * h || seen[i] || solid(i)) continue;
+      seen[i] = 1; add(i);
+      if (i % w) stack.push(i - 1);
+      if (i % w < w - 1) stack.push(i + 1);
+      stack.push(i - w, i + w);
+    }
+  } else for (let i = 0; i < w * h; i++) if (solid(i)) add(i);
+  let cx = sx / n + 0.5, cy = sy / n + 0.5, unit;
+  if (ring) {
+    let r = Math.sqrt(n / Math.PI);
+    // Some photos already have a chip in the hole, and one blade has a wider opening.
+    if (Math.abs(r / w / ring.hole - 1) > 0.25) { r = ring.hole * w; cx = w / 2; cy = h / 2; }
+    unit = r / ring.unit;
+  } else { // the median reach over all directions skips the three prongs
+    const reach = Array.from({ length: 90 }, (_, a) => {
+      const ux = Math.cos(a * Math.PI / 45), uy = Math.sin(a * Math.PI / 45);
+      let r = Math.hypot(w, h) / 2;
+      for (; r > 0; r--) { const px = Math.floor(cx + ux * r), py = Math.floor(cy + uy * r); if (px >= 0 && py >= 0 && px < w && py < h && solid(py * w + px)) break; }
+      return r;
+    }).sort((a, b) => a - b);
+    unit = reach[45] / CHIP_UNIT;
+  }
+  const fit = { cx, cy, unit };
+  fits.set(im, fit);
+  return fit;
+}
+// A lock chip and the main/over/metal blades after it are drawn as one blade, the chip in its centre.
+function comboItems(row) {
+  const kind = (v) => partInfo(v)?.k, items = [];
+  for (let j = 0; j < row.length; j++) {
+    const k = kind(row[j]), body = [];
+    if (k === 'lock_chip') while (CX_STACK.includes(kind(row[j + 1 + body.length]))) body.push(row[j + 1 + body.length]);
+    if (body.length) {
+      const layers = [...body].sort((a, b) => CX_STACK.indexOf(kind(a)) - CX_STACK.indexOf(kind(b)));
+      const chip = partLabel(row[j]), names = body.map(partLabel), stacked = body.length > 1;
+      items.push({
+        label: stacked ? [chip, names.join(' ')] : [chip + names[0]],
+        cx: true, layers: [...layers, row[j]],
+        size: stacked ? 270 : KIND_SIZE.blade, // bigger, so three layers stay readable in a row of four
+      });
+      j += body.length;
+    } else items.push({ label: [partLabel(row[j])], layers: [row[j]], size: KIND_SIZE[k] || FALLBACK_SIZE[j] });
+  }
+  return items;
+}
+
+function partName(ctx, th, lines, cx, y, maxW) {
+  ctx.font = label(20);
+  if (lines.length === 1 && ctx.measureText(lines[0]).width > maxW) lines = lines[0].split(/ (.*)/).filter(Boolean);
+  const size = Math.min(...lines.map((l) => fitSize(ctx, label, l, 20, maxW, 12)));
+  ctx.font = label(size);
+  ctx.fillStyle = th.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, cx, y + 14 + (size + 3) * i, maxW));
+}
+
+function drawCombo(ctx, row, cy, st, th) {
+  const gap = 20, items = comboItems(row), banners = st.showPartNames;
+  const gaps = gap * (items.length - 1), sum = items.reduce((a, it) => a + it.size, 0);
+  const k = Math.min(1, (COMBO_W - gaps) / sum), total = sum * k + gaps;
+  const sizes = items.map((it) => it.size * k);
+  const maxSz = Math.max(...sizes), imgCy = banners ? cy - 19 : cy;
+  let x = COMBO_CX - total / 2;
+  items.forEach((it, j) => {
+    const sz = sizes[j], ims = it.layers.map((v) => img(partSrc(v)));
+    if (ims[0]) {
+      if (!it.cx) drawContain(ctx, ims[0], x, imgCy - sz / 2, sz, sz);
+      else ims.forEach((im, n) => {
+        if (!im) return;
+        const f = cxFit(im, partInfo(it.layers[n]).k), z = sz / CX_WIDTH / f.unit;
+        ctx.drawImage(im, x + sz / 2 - f.cx * z, imgCy - f.cy * z, im.naturalWidth * z, im.naturalHeight * z);
+      });
+    } else {
+      ctx.save();
+      ctx.strokeStyle = th.ink; ctx.setLineDash([8, 8]); ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (j === 0) ctx.arc(x + sz / 2, imgCy, sz / 2 - 2, 0, Math.PI * 2);
+      else ctx.roundRect(x + 1, imgCy - sz / 2 + 1, sz - 2, sz - 2, 14);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (banners || !ims[0]) {
+      ctx.save();
+      partName(ctx, th, it.label, x + sz / 2, banners ? imgCy + maxSz / 2 + 6 : imgCy - 15, sz + gap - 6);
+      ctx.restore();
+    }
+    x += sz + gap;
+  });
+}
+
+let photoLayer;
+function drawPhoto(ctx, s, ph) {
+  const h = 1050 * s.photoScale, w = ph.naturalWidth * h / ph.naturalHeight;
+  const x = s.photoX - w / 2, y = s.photoY - h;
+  if (!s.fadeEdges) { ctx.drawImage(ph, x, y, w, h); return; }
+  photoLayer ||= Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const o = photoLayer.getContext('2d');
+  o.globalCompositeOperation = 'source-over';
+  o.clearRect(0, 0, W, H);
+  o.drawImage(ph, x, y, w, h);
+  o.globalCompositeOperation = 'destination-in';
+  let g = o.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.2, '#000'); g.addColorStop(0.8, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  o.fillStyle = g; o.fillRect(0, 0, W, H);
+  g = o.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.18, '#000');
+  o.fillStyle = g; o.fillRect(0, 0, W, H);
+  ctx.drawImage(photoLayer, 0, 0);
+}
+
+function drawBand(ctx, th) {
+  ctx.fillStyle = th.band;
+  ctx.beginPath(); ctx.moveTo(0, BAND_TOP); ctx.lineTo(W, BAND_TOP + W * SLOPE); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+}
+
+// One line, or two when splitting at a space lets a long name run clearly larger.
+function nameLines(ctx, text, maxW, cap) {
+  const fit = (lines, cap) => Math.min(...lines.map((l) => fitSize(ctx, display, l, cap, maxW, 20)));
+  const one = { lines: [text], size: fit([text], cap) };
+  const words = text.split(/\s+/);
+  let best = one;
+  for (let i = 1; i < words.length; i++) {
+    const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')], size = fit(lines, 70); // two lines this tall still clear the logo below
+    if (size > best.size * 1.15) best = { lines, size };
+  }
+  return best;
+}
+// Everything here sits in a sheared space whose x axis runs along the band's edge.
+function drawName(ctx, th, s, hints, right) {
+  const X = 44;
+  ctx.save();
+  ctx.transform(1, SLOPE, 0, 1, 0, BAND_TOP);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const chip = (x, text, font, bg, fg) => {
+    ctx.font = font;
+    const w = Math.min(ctx.measureText(text).width, right - x - 44) + 44;
+    chamfer(ctx, x, -36, w, 72, 16); ctx.fillStyle = bg; ctx.fill();
+    ctx.fillStyle = fg; ctx.fillText(text, x + 22, 3, w - 44);
+    return x + w;
+  };
+  let x = X;
+  if (s.place.trim()) x = chip(x, up(s.place.trim()), display(40), th.tag, th.tagText);
+  if (s.note.trim()) chip(x, s.note.trim(), label(30), th.ink, '#ffffff');
+  const text = up(s.name).trim() || (hints ? 'NAMA BLADER' : '');
+  if (text) {
+    const { lines, size } = nameLines(ctx, text, right - X, hasSponsors('report') ? 156 : 168);
+    ctx.font = display(size);
+    const cap = ctx.measureText('H').actualBoundingBoxAscent + ctx.measureText('H').actualBoundingBoxDescent;
+    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = th.name; ctx.globalAlpha = s.name ? 1 : 0.45;
+    lines.forEach((l, i) => ctx.fillText(l, X, 58 + cap + i * (cap + 12)));
+  }
+  ctx.restore();
+}
+
+// Next to a player photo the mascot stands in the corner; without one it takes the player's place.
+function mascotBox(s, im, panelBottom, floor) {
+  const ratio = im.naturalWidth / im.naturalHeight;
+  if (s.photo) { const h = Math.min(430, floor - panelBottom + 24); return [W - 26 - h * ratio, floor - h, h * ratio, h]; }
+  const h = 760; return [300 - h * ratio / 2, 1080 - h, h * ratio, h];
+}
+
+function drawFooter(ctx, th, right) {
+  const logo = img(state.logo), cy = 1284;
+  let x = 44;
+  if (logo) x += drawContain(ctx, logo, x, cy - 50, 300, 100, 0) + 24;
+  // Two lines set to the same ink width, centred on the logo. (The display face fills in at this size.)
+  const width = Math.min(270, right - x), gap = 11;
+  ctx.save(); ctx.fillStyle = th.name; ctx.textBaseline = 'alphabetic';
+  const lines = ['BEYBLADE X', 'PURWOKERTO'].map((text) => {
+    ctx.font = label(100);
+    const m = ctx.measureText(text), k = width / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    return { text, font: label(100 * k), dx: m.actualBoundingBoxLeft * k, cap: ctx.measureText('E').actualBoundingBoxAscent * k };
+  });
+  let y = cy - (lines[0].cap + gap + lines[1].cap) / 2;
+  for (const l of lines) { ctx.font = l.font; ctx.fillText(l.text, x + l.dx, y += l.cap); y += gap; }
+  ctx.restore();
+}
+
+// Layer order rebuilds the logo around the player: bey behind, swoosh across the front.
+function draw(ctx, s, opt = {}) {
+  const st = state.style, ev = state.event, th = palette(THEMES[st.theme][s.color + 1]);
+  ctx.save();
+  ctx.clearRect(0, 0, W, H);
+  const sponsors = hasSponsors('report'), lift = sponsors ? 48 : 0; // the slide moves up to make room for the sponsor bar
+  drawBackground(ctx, st, th, { x: LOGO_AT.x, y: LOGO_AT.y - lift });
+  ctx.save(); ctx.translate(0, -lift / 2); drawHeader(ctx, th, ev); ctx.restore();
+  ctx.save(); ctx.translate(0, -lift);
+
+  const rows = s.combos.map((r) => r.map((p) => p.trim()).filter(Boolean)).filter((r) => r.length);
+  const lay = panelLayout(rows.length);
+  const ph = img(s.photo), mascot = s.mascot && img(mascotSrc(s.mascot));
+  const box = mascot && mascotBox(s, mascot, lay.bottom, sponsors ? SPONSOR_BAR + lift + 6 : H - 14), corner = box && s.photo;
+  ctx.save();
+  if (st.symbol) { const m = ctx.getTransform(); toLogo(ctx); ctx.clip(SWOOSH_ABOVE); ctx.setTransform(m); } // the swoosh cuts the figure off, as it does the logo's bey
+  if (ph) drawPhoto(ctx, s, ph);
+  if (box && !corner) ctx.drawImage(mascot, ...box);
+  ctx.restore();
+  if (st.symbol) { ctx.save(); toLogo(ctx); ctx.fillStyle = th.band; ctx.fill(SWOOSH); ctx.restore(); }
+  drawBand(ctx, th);
+
+  drawPanel(ctx, th, lay, up(String(ev.corner || '').replace(/\s*\n\s*/g, ' ').trim()));
+  rows.forEach((row, i) => drawCombo(ctx, row, lay.rows[i].y + lay.rows[i].h / 2, st, th));
+  if (!rows.length && opt.hints) partName(ctx, th, ['Pilih combo dulu'], COMBO_CX, lay.rows[0].y + lay.rows[0].h / 2 - 14, 400);
+
+  if (corner) ctx.drawImage(mascot, ...box);
+  const right = corner ? box[0] - 16 : W - 44;
+  drawName(ctx, th, s, opt.hints, right);
+  if (!sponsors) drawFooter(ctx, th, right);
+  ctx.restore();
+  if (sponsors) drawSponsorBar(ctx);
+  ctx.restore();
+}
+
+/* ---------- announcement poster ---------- */
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const EDGE = 44, INNER = W - EDGE * 2;
+// Font size and cap height that make `text` as wide as `width`, unless its capitals would get taller than `maxCap`.
+function fitWidth(ctx, font, text, width, maxCap) {
+  ctx.font = font(100);
+  const m = ctx.measureText(text), cap = ctx.measureText('H').actualBoundingBoxAscent;
+  const size = 100 * Math.min(width / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight), maxCap / cap);
+  return { text, size, cap: cap * size / 100, dx: m.actualBoundingBoxLeft * size / 100 };
+}
+function drawAnnounceHeader(ctx, th, a, labelRight = false) {
+  const logo = img(state.logo);
+  let x = EDGE;
+  if (logo) x += drawContain(ctx, logo, x, 44, 300, 112, 0) + 20;
+  if (!a.label.trim()) return;
+  ctx.save(); ctx.fillStyle = th.on; ctx.textBaseline = 'middle'; ctx.textAlign = labelRight ? 'right' : 'left';
+  fitSize(ctx, display, up(a.label), 36, labelRight ? 310 : 470 - x, 16);
+  ctx.fillText(up(a.label), labelRight ? W - EDGE : x, 102); ctx.restore();
+}
+const dateParts = (iso) => {
+  if (!iso) return null;
+  const d = new Date(iso + 'T00:00');
+  return { weekday: WEEKDAYS[d.getDay()], day: String(d.getDate()).padStart(2, '0'), month: MONTHS[d.getMonth()], year: String(d.getFullYear()) };
+};
+// Line breaks typed by the user are kept. Otherwise every split into one to three lines is tried, and the one with the tallest letters wins.
+function titleLines(ctx, title, gap, room, width) {
+  const fit = (texts) => {
+    const lines = texts.map((l) => fitWidth(ctx, display, l, width, texts.length === 1 ? room : 170));
+    const k = Math.min(1, (room - gap * (lines.length - 1)) / lines.reduce((h, l) => h + l.cap, 0));
+    return { lines, k, smallest: Math.min(...lines.map((l) => l.cap)) * k };
+  };
+  const typed = title.split('\n').map((l) => l.trim()).filter(Boolean);
+  if (typed.length !== 1) return fit(typed.slice(0, 3));
+  const words = typed[0].split(/\s+/), join = (a, b) => words.slice(a, b).join(' '), tries = [[typed[0]]];
+  for (let a = 1; a < words.length; a++) {
+    tries.push([join(0, a), join(a)]);
+    for (let b = a + 1; b < words.length; b++) tries.push([join(0, a), join(a, b), join(b)]);
+  }
+  return tries.map(fit).reduce((best, f) => (f.smallest > best.smallest ? f : best));
+}
+// Every line is set to the same width.
+function drawTitle(ctx, th, title, { x, top, width, room }) {
+  const gap = 18, { lines, k } = titleLines(ctx, up(title), gap, room, width);
+  let y = top;
+  ctx.save(); ctx.fillStyle = th.name; ctx.textBaseline = 'alphabetic';
+  for (const l of lines) { ctx.font = display(l.size * k); y += l.cap * k; ctx.fillText(l.text, x + l.dx * k, y); y += gap; }
+  ctx.restore();
+}
+// The same title with a black 3D shadow, which the box includes.
+function drawShadowTitle(ctx, fill, title, { x, top, width, room }) {
+  const gap = 20, mean = ({ lines, k }) => lines.reduce((n, l) => n + l.cap * k, 0) / lines.length;
+  if (!title.trim()) return;
+  const depth = 0.17 * mean(titleLines(ctx, up(title), gap, room, width)), side = depth * 0.6;
+  const { lines, k } = titleLines(ctx, up(title), gap, room - depth, width - side);
+  const inked = Math.max(...lines.map((l) => { ctx.font = display(l.size * k); return ctx.measureText(l.text).width; })), left = x + side + Math.max(0, width - side - inked) / 2;
+  let y = top;
+  drawLockup(ctx, lines.map((l) => { y += l.cap * k; const it = { text: l.text, font: display(l.size * k), x: left + l.dx * k, y, fill }; y += gap; return it; }), { deep: '#000000' }, { depth, inner: 0, outer: 0 });
+}
+function drawHighlight(ctx, th, raw, right, cy) {
+  const text = up(raw.trim());
+  if (!text) return;
+  ctx.save();
+  const size = fitSize(ctx, display, text, 34, 400, 14), w = Math.min(400, ctx.measureText(text).width) + 48, x = right - w;
+  chamfer(ctx, x, cy - 32, w, 64, 15); ctx.fillStyle = th.tag; ctx.fill();
+  ctx.font = display(size); ctx.fillStyle = th.tagText; ctx.textBaseline = 'middle'; ctx.fillText(text, x + 24, cy + 3, 400);
+  ctx.restore();
+}
+function wrapTwo(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return [text];
+  const words = text.split(/\s+/);
+  let n = words.length - 1;
+  while (n > 1 && ctx.measureText(words.slice(0, n).join(' ')).width > maxW) n--;
+  return n ? [words.slice(0, n).join(' '), words.slice(n).join(' ')] : [text];
+}
+function infoCell(ctx, [head, value, note], x, y, inner, ink, muted) {
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = muted; ctx.font = label(22); ctx.fillText(head, x, y + 43);
+  ctx.fillStyle = ink;
+  fitSize(ctx, label, value, 42, inner, 20); ctx.fillText(value, x, y + 87, inner);
+  ctx.font = label(23);
+  wrapTwo(ctx, note, inner).forEach((l, n) => ctx.fillText(l, x, y + 117 + n * 25, inner));
+}
+// One row of cells, `share` setting each width. Empty cells drop out and the rest fill the row.
+function infoRow(ctx, cells, x, y, w, pad, ink, paper) {
+  cells = cells.filter(([, value, note]) => value.trim() || note.trim());
+  const unit = w / cells.reduce((n, c) => n + c[3], 0);
+  cells.forEach((cell, i) => {
+    const cw = cell[3] * unit;
+    if (i) { ctx.fillStyle = mix(paper, ink, 0.2); ctx.fillRect(x - 1, y + 26, 2, 106); }
+    infoCell(ctx, cell, x + pad, y, cw - pad * 2, ink, mix(ink, paper, 0.3));
+    x += cw;
+  });
+  return cells.length;
+}
+const timeCell = (a, share) => ['Time', a.time, a.timeNote, share];
+const venueCell = (a, share) => ['Venue', a.venue, a.address, share];
+const feeCell = (a, share) => ['Entry fee', a.fee, a.feeNote, share];
+const SPONSOR_BAR = 1204; // its top edge; with sponsors every poster ends above it
+const hasSponsors = (where = 'announce') => state.style[where === 'report' ? 'sponsorReport' : 'sponsorAnnounce'] && activeSponsors().length > 0;
+function drawSponsorBar(ctx) {
+  ctx.save(); ctx.fillStyle = '#111111';
+  ctx.beginPath(); ctx.roundRect(0, SPONSOR_BAR, W, H - SPONSOR_BAR, [30, 30, 0, 0]); ctx.fill(); ctx.restore();
+  const ims = activeSponsors().map(sponsorSrc).map(img).filter(Boolean), gap = 24;
+  if (!ims.length) return;
+  const sizes = ims.map((im) => { const r = Math.min(190 / im.naturalWidth, 106 / im.naturalHeight); return [im.naturalWidth * r, im.naturalHeight * r]; });
+  const total = sizes.reduce((n, [w]) => n + w, 0) + gap * (ims.length - 1), k = Math.min(1, INNER / total), cy = (SPONSOR_BAR + H) / 2;
+  ims.reduce((x, im, i) => { const [w, h] = sizes[i]; ctx.drawImage(im, x, cy - h * k / 2, w * k, h * k); return x + (w + gap) * k; }, (W - total * k) / 2);
+}
+// The community line; the sponsor bar takes its place.
+function drawAnnounceFooter(ctx, color, a, centred = false) {
+  if (hasSponsors()) return;
+  ctx.save(); ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.textAlign = centred ? 'center' : 'left';
+  fitSize(ctx, label, a.footer, 26, INNER, 16);
+  ctx.fillText(a.footer, centred ? W / 2 : EDGE, 1290, INNER); ctx.restore();
+}
+// Shrinks what follows towards the top of the poster, to leave room for the sponsor bar.
+function makeRoom(ctx, top, k) { if (hasSponsors()) { ctx.translate(W / 2, top); ctx.scale(k, k); ctx.translate(-W / 2, -top); } }
+function drawAnnounceMascot(ctx, id, cx, bottom, h) {
+  const im = img(mascotSrc(id));
+  if (im) { const w = h * im.naturalWidth / im.naturalHeight; ctx.drawImage(im, cx - w / 2, bottom - h, w, h); }
+}
+const chipOnWhite = (th) => (contrast(th.tag, '#ffffff') < 1.5 ? { tag: th.field, tagText: th.on } : th); // a white chip would melt into the white card
+const faintSymbol = (th) => ({ ...th, symbol: mix(th.symbol, th.field, 0.72) }); // fainter than on a report: text sits on it
+const rgbGap = (a, b) => Math.hypot(...[16, 8, 0].map((n) => ((parseInt(a.slice(1), 16) >> n) & 255) - ((parseInt(b.slice(1), 16) >> n) & 255)));
+// Big text is one die-cut sticker with thick 3D sides. `items` are { text, font, x, y, fill, flat }; a flat one gets the outline but no depth.
+function drawLockup(ctx, items, { deep, line, edge }, { depth, inner, outer }) {
+  const at = (it, d, draw) => { ctx.font = it.font; draw.call(ctx, it.text, it.x - d * 0.6, it.y + d); };
+  const outline = (color, width) => {
+    ctx.strokeStyle = color; ctx.lineWidth = width * 2;
+    for (const it of items) for (let d = 0; d <= (it.flat ? 0 : depth); d += 4) at(it, d, ctx.strokeText);
+  };
+  ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  if (outer) outline(edge, inner + outer);
+  if (inner) outline(line, inner);
+  ctx.fillStyle = ctx.strokeStyle = deep; ctx.lineWidth = 6;
+  for (const it of items) if (!it.flat) for (let d = depth; d >= 0; d -= 1) { at(it, d, ctx.fillText); if (d % 4 === 0) at(it, d, ctx.strokeText); }
+  for (const it of items) { ctx.fillStyle = it.fill; at(it, 0, ctx.fillText); }
+  ctx.restore();
+}
+// The title is white on the theme's own main colour, so it always belongs to the poster. `text` reads on that colour, `venue` on the dark sides.
+function lockupColors(theme, th) {
+  const line = THEMES[theme].slice(1).map(([field]) => field).find((c) => rgbGap(c, '#ffffff') > 60);
+  return {
+    fill: '#ffffff', line, deep: th.ink, edge: '#ffffff',
+    text: contrast(line, th.ink) >= contrast(line, '#ffffff') ? th.ink : '#ffffff',
+    venue: contrast(line, th.ink) >= 4.5 ? line : '#ffffff',
+  };
+}
+// 1. A bey seen from above: the title and the date run around its ring, the mascot rides in the middle.
+const RING = { x: W / 2, y: 568, outer: 468, tooth: 24, inner: 324, teeth: 9 };
+// Sets text along a circle, upright at the top or at the bottom, no longer than `arc` radians.
+function arcText(ctx, text, r, maxCap, arc, bottom) {
+  ctx.font = display(100);
+  const cap100 = ctx.measureText('H').actualBoundingBoxAscent;
+  const wide = (s) => ctx.measureText(s).width + 30 * (s.split(' ').length - 1); // the font's own space gets lost between letters on a curve
+  const size = 100 * Math.min(maxCap / cap100, arc * r / wide(text)), k = size / 100, cap = cap100 * k, total = wide(text) * k, dir = bottom ? -1 : 1;
+  const mids = [...text].map((ch, i) => (wide(text.slice(0, i)) + ctx.measureText(ch).width / 2) * k - total / 2);
+  ctx.font = display(size); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  [...text].forEach((ch, i) => {
+    ctx.save(); ctx.rotate(dir * mids[i] / r); ctx.translate(0, -dir * r);
+    ctx.fillText(ch, 0, cap / 2); ctx.restore();
+  });
+  return total / r;
+}
+function stickerColors(theme, th) {
+  const picked = [];
+  for (const min of [110, 80, 50, 0]) for (const c of STICKERS[theme]) {
+    if (picked.length < 3 && !picked.includes(c) && [th.band, th.field, ...picked].every((o) => rgbGap(c, o) >= min)) picked.push(c);
+  }
+  return picked;
+}
+// Each sticker has the outline of what it says: a stopwatch, an entry ticket, a prize burst.
+const STICKER_SHAPES = {
+  burst(r) {
+    const p = new Path2D();
+    for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16, d = i % 2 ? r * 0.87 : r; p.lineTo(Math.cos(a) * d, Math.sin(a) * d); }
+    p.closePath(); return p;
+  },
+  watch(r) {
+    const p = new Path2D();
+    p.arc(0, 0, r * 0.93, 0, 2 * Math.PI);
+    p.rect(-r * 0.09, -r * 1.06, r * 0.18, r * 0.16); p.rect(-r * 0.19, -r * 1.2, r * 0.38, r * 0.16);
+    const knob = new Path2D(); knob.rect(-r * 0.1, -r * 1.08, r * 0.2, r * 0.2);
+    p.addPath(knob, new DOMMatrix().rotate(-48)); return p;
+  },
+  ticket(r) {
+    const p = new Path2D(), w = r * 0.96, h = r * 0.76, c = r * 0.16, n = r * 0.14;
+    p.moveTo(-w + c, -h); p.lineTo(w, -h); p.lineTo(w, -n); p.arc(w, 0, n, -Math.PI / 2, Math.PI / 2, true); p.lineTo(w, h - c); p.lineTo(w - c, h);
+    p.lineTo(-w, h); p.lineTo(-w, n); p.arc(-w, 0, n, Math.PI / 2, -Math.PI / 2, true); p.lineTo(-w, -h + c); p.closePath(); return p;
+  },
+};
+// The value is set as large as it goes; `head` above it and `note` below it stay small.
+function drawSticker(ctx, th, shape, color, { head = '', value = '', note = '' }, x, y, r, tilt) {
+  const gap = r * 0.08, small = (text) => {
+    if (!text.trim()) return [];
+    let size = Math.round(r * 0.2), lines;
+    do { ctx.font = label(size); lines = wrapTwo(ctx, text.trim(), r * 1.25); } while (lines.some((l) => ctx.measureText(l).width > r * 1.25) && --size > 13);
+    return lines.map((l) => ({ text: l, font: label(size), cap: size * 0.72 }));
+  };
+  const above = small(head), below = small(note), others = [...above, ...below].reduce((h, l) => h + l.cap + gap, 0);
+  const fit = value.trim() && titleLines(ctx, up(value.trim()), gap, Math.min(r * 1.05, r * 1.4 - others), r * 1.3);
+  const set = fit ? fit.lines.map((l) => { const k = Math.min(fit.k, 1.6 * fit.smallest / l.cap); return { text: l.text, font: display(l.size * k), cap: l.cap * k }; }) : []; // a short word such as RP must not dwarf the number under it
+  const rows = [...above, ...set, ...below];
+  if (!rows.length) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  const path = STICKER_SHAPES[shape](r), text = contrast(color, '#ffffff') >= contrast(color, th.ink) ? '#ffffff' : th.ink;
+  ctx.lineJoin = 'round'; ctx.lineWidth = 20; ctx.strokeStyle = th.band; ctx.stroke(path); ctx.fillStyle = color; ctx.fill(path);
+  ctx.fillStyle = text;
+  if (shape === 'watch') for (let i = 0; i < 12; i++) { ctx.save(); ctx.rotate(i * Math.PI / 6); ctx.globalAlpha = 0.45; ctx.fillRect(-2, -r * 0.87, 4, r * (i % 3 ? 0.06 : 0.11)); ctx.restore(); }
+  let top = -(rows.reduce((h, l) => h + l.cap, 0) + gap * (rows.length - 1)) / 2;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  for (const l of rows) { ctx.font = l.font; top += l.cap; ctx.fillText(l.text, 0, top, r * 1.5); top += gap; }
+  ctx.restore();
+}
+// Centred under the ring: the venue as the big line, then its address.
+function drawRingVenue(ctx, th, a, top, bottom) {
+  const venue = a.venue.trim(), address = a.address.trim(), k = 1.2, big = 48 * k, small = 20 * k, gap = 20;
+  let y = (top + bottom - (venue && big) - (address && small) - (venue && address ? gap : 0)) / 2;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = th.name;
+  if (venue) {
+    let font = display, line = fitWidth(ctx, font, up(venue), INNER, big);
+    if (line.cap < 30) { font = label; line = fitWidth(ctx, font, venue, INNER, big); } // Tomorrow fills in when it gets this small
+    ctx.font = font(line.size); ctx.fillText(line.text, W / 2, y + (big + line.cap) / 2); y += big + gap;
+  }
+  if (address) { fitSize(ctx, label, address, 27 * k, INNER, 18); ctx.fillText(address, W / 2, y + small, INNER); }
+  ctx.restore();
+}
+function layoutRing(ctx, st, th, a) {
+  const { x, y, outer, tooth, inner, teeth } = RING, d = dateParts(a.date), mid = (inner + outer) / 2;
+  ctx.fillStyle = th.band; ctx.fillRect(0, 0, W, H);
+  drawAnnounceHeader(ctx, { on: th.name }, a, true);
+  ctx.save(); makeRoom(ctx, 76, 0.93);
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); // the outer edge swells into blades that point the way it spins
+  for (let i = 0; i < teeth; i++) for (let n = 0; n <= 24; n++) {
+    const at = (i + n / 24) * 2 * Math.PI / teeth, r = outer + tooth * (n / 24) ** 2;
+    ctx.lineTo(Math.sin(at) * r, -Math.cos(at) * r);
+  }
+  ctx.closePath(); ctx.fillStyle = th.field; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, inner, 0, 2 * Math.PI); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.lineWidth = 12; ctx.strokeStyle = th.band; ctx.stroke();
+  ctx.restore();
+  if (st.symbol) {
+    const at = window.LOGO_BEY;
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, inner - 6, 0, 2 * Math.PI); ctx.clip();
+    drawBey(ctx, mix(th.field, '#ffffff', 0.62), { x: x - (at.x + at.w / 2) * LOGO_SCALE, y: y - (at.y + at.h / 2) * LOGO_SCALE });
+    ctx.restore();
+  }
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = th.on;
+  const title = up(a.title.trim().replace(/\s+/g, ' ')), arc = 2.75;
+  const spans = [arcText(ctx, title, mid, 84, arc, false), arcText(ctx, d ? up(`${d.weekday} ${+d.day} ${d.month}`) : title, mid, 84, arc, true)];
+  const side = Math.PI / 2 + (spans[0] - spans[1]) / 4; // halfway between the ends of the two texts
+  for (const at of [side, -side]) { ctx.save(); ctx.rotate(at); ctx.translate(0, -mid); ctx.rotate(Math.PI / 4); ctx.fillRect(-13, -13, 26, 26); ctx.restore(); }
+  ctx.restore();
+  drawAnnounceMascot(ctx, a.mascot, x, y + 301, 602);
+  const hasFee = a.fee.trim() || a.feeNote.trim(), [prize, time, fee] = stickerColors(st.theme, th);
+  if (a.time.trim() || a.timeNote.trim()) drawSticker(ctx, th, 'watch', time, { head: 'Time', value: a.time, note: a.timeNote }, 140, 984, 122, 0.06);
+  if (hasFee) drawSticker(ctx, th, 'ticket', fee, { head: 'Entry fee', value: a.fee, note: a.feeNote }, 934, 988, 122, -0.14);
+  drawSticker(ctx, th, 'burst', prize, { value: a.highlight }, ...(hasFee ? [962, 224, 96, 0.14] : [934, 970, 122, -0.14])); // takes the fee's corner when there is no fee
+  ctx.restore();
+  drawRingVenue(ctx, th, a, ...(hasSponsors() ? [1044, 1196] : [1112, a.footer.trim() ? 1262 : 1310]));
+  drawAnnounceFooter(ctx, th.name, a, true);
+}
+
+// 2. The day fills the poster, with the mascot standing between its two digits.
+function layoutBigDate(ctx, st, th, a) {
+  const lift = hasSponsors() ? 62 : 0, edge = 790 - lift, d = dateParts(a.date);
+  drawBackground(ctx, { ...st, symbol: false }, th);
+  ctx.fillStyle = th.band; ctx.fillRect(0, edge, W, H - edge);
+  drawAnnounceHeader(ctx, th, a);
+  drawHighlight(ctx, contrast(th.tag, th.field) < 1.5 ? { tag: th.band, tagText: th.name } : th, a.highlight, W - EDGE, 100);
+  if (d) {
+    ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = th.band;
+    const day = fitWidth(ctx, display, d.day, INNER, 470 - lift);
+    ctx.font = display(day.size);
+    // The digits are pushed to opposite edges, so a narrow day such as 11 still leaves room for the mascot.
+    ctx.fillText(d.day[0], EDGE + ctx.measureText(d.day[0]).actualBoundingBoxLeft, 184 + day.cap);
+    ctx.fillText(d.day[1], W - EDGE - ctx.measureText(d.day[1]).actualBoundingBoxRight, 184 + day.cap);
+    ctx.fillStyle = th.on;
+    const put = (text, x, y, cap, align) => { ctx.textAlign = align; ctx.font = display(fitWidth(ctx, display, up(text), 250, cap).size); ctx.fillText(up(text), x, y); };
+    put(d.weekday, EDGE, edge - 36, 60, 'left');
+    put(d.month, W - EDGE, edge - 85, 36, 'right'); put(d.year, W - EDGE, edge - 36, 36, 'right');
+    ctx.restore();
+  }
+  drawAnnounceMascot(ctx, a.mascot, W / 2, edge + 18, 540 - lift);
+  drawTitle(ctx, th, a.title, { x: EDGE, top: edge + 38, width: INNER, room: 272 });
+  infoRow(ctx, [timeCell(a, 1), venueCell(a, 2.1), feeCell(a, 1)], EDGE - 24, edge + 316 - lift * 0.1, INNER + 48, 24, th.name, th.band);
+  drawAnnounceFooter(ctx, th.name, a);
+}
+
+// 3. An entry ticket, tilted, with the mascot climbing out of it and the details on the stub.
+const TICKET = { x: 100, y: 240, w: 880, h: 974, tear: 884, notch: 28, tilt: -4 * Math.PI / 180 };
+function ticketPath(ctx) {
+  const { x, y, w, h, tear, notch } = TICKET, c = 34, r = x + w, b = y + h;
+  ctx.beginPath();
+  ctx.moveTo(x + c, y); ctx.lineTo(r, y); ctx.lineTo(r, tear - notch); ctx.arc(r, tear, notch, -Math.PI / 2, Math.PI / 2, true);
+  ctx.lineTo(r, b - c); ctx.lineTo(r - c, b); ctx.lineTo(x, b); ctx.lineTo(x, tear + notch); ctx.arc(x, tear, notch, Math.PI / 2, -Math.PI / 2, true);
+  ctx.lineTo(x, y + c); ctx.closePath();
+}
+function layoutTicket(ctx, st, th, a) {
+  const { x, y, w, h, tear, notch, tilt } = TICKET, d = dateParts(a.date), ink = th.ink;
+  drawBackground(ctx, st, faintSymbol(th), { x: -350, y: 30 });
+  drawAnnounceHeader(ctx, th, a, true);
+  ctx.save(); makeRoom(ctx, 64, 0.93);
+  ctx.save(); ctx.translate(W / 2, y + h / 2); ctx.rotate(tilt); ctx.translate(-W / 2, -y - h / 2);
+  ctx.save(); ctx.translate(16, 16); ticketPath(ctx); ctx.fillStyle = '#000000'; ctx.fill(); ctx.restore();
+  ctx.save(); ticketPath(ctx); ctx.clip();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = th.band; ctx.fillRect(x, y, w, tear - y);
+  ctx.restore();
+  ctx.strokeStyle = mix('#ffffff', ink, 0.45); ctx.lineWidth = 4; ctx.setLineDash([14, 12]);
+  ctx.beginPath(); ctx.moveTo(x + notch + 12, tear + 2); ctx.lineTo(x + w - notch - 12, tear + 2); ctx.stroke(); ctx.setLineDash([]);
+  drawShadowTitle(ctx, rgbGap(th.band, '#ffffff') < 70 ? lockupColors(st.theme, th).line : '#ffffff', a.title, { x: x + 40, top: 614, width: w - 80, room: 226 });
+  const rows = [[['Date', d ? `${+d.day} ${d.month} ${d.year}` : '', d?.weekday || '', 1.7], timeCell(a, 1)], [venueCell(a, 1.7), feeCell(a, 1)]].filter((row) => row.some(([, value, note]) => value.trim() || note.trim()));
+  rows.forEach((row, i) => infoRow(ctx, row, x + 8, (tear + y + h - rows.length * 152) / 2 + 9 + i * 152, w - 16, 32, ink, '#ffffff'));
+  drawHighlight(ctx, chipOnWhite(th), a.highlight, x + w - 40, tear);
+  ctx.restore();
+  drawAnnounceMascot(ctx, a.mascot, W / 2, 614, 550);
+  ctx.restore();
+  drawAnnounceFooter(ctx, th.on, a);
+}
+
+// 4. A close-up: the mascot fills the poster, a rival looks in from the right, and a thick 3D title sticker sits across the bottom.
+function layoutCloseUp(ctx, st, th, a) {
+  const d = dateParts(a.date), c = lockupColors(st.theme, th), lift = hasSponsors() ? 36 : 0, strip = 1136 - lift;
+  const text = (v) => up(v.trim().replace(/\s+/g, ' '));
+  drawBackground(ctx, { ...st, halftone: false }, faintSymbol(th), { x: -310, y: 10 });
+  ctx.imageSmoothingQuality = 'high'; // the art is 660 px tall and is enlarged here
+  if (a.mascot === 'bstn') drawAnnounceMascot(ctx, 'laugh', 940, 1130, 860); else drawAnnounceMascot(ctx, 'bstn', 1082, 1210, 960);
+  drawAnnounceMascot(ctx, a.mascot, 472, 1262, 1120);
+  ctx.fillStyle = th.ink; ctx.globalAlpha = 0.1; // printed dots over the whole scene
+  ctx.beginPath();
+  for (let y = 4, row = 0; y < strip; y += 6, row++) for (let x = row % 2 ? 3 : 6; x < W; x += 12) { ctx.moveTo(x + 2, y); ctx.arc(x, y, 2, 0, 2 * Math.PI); }
+  ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = th.band; ctx.fillRect(0, strip, W, H - strip);
+
+  const logo = img(state.logo);
+  const right = W - EDGE - (logo ? drawContain(ctx, logo, W - EDGE - 300, 38, 300, 128, 1) + 22 : 0);
+  if (a.label.trim()) { // beside the logo, on two lines unless one of them would be a stray letter or two
+    const words = text(a.label).split(' '), n = Math.ceil(words.length / 2), halves = [words.slice(0, n).join(' '), words.slice(n).join(' ')];
+    const lines = halves.every((l) => l.length > 3) ? halves : [text(a.label)];
+    const fits = lines.map((l) => fitWidth(ctx, display, l, 310, 40)), { size, cap } = fits.reduce((x, y) => (y.size < x.size ? y : x)), step = cap + 14;
+    ctx.save(); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.font = display(size); ctx.fillStyle = th.on;
+    lines.forEach((l, i) => ctx.fillText(l, right, 102 + cap / 2 + (i - (lines.length - 1) / 2) * step)); ctx.restore();
+  }
+  const [prize, time, fee] = stickerColors(st.theme, th), hasPrize = a.highlight.trim();
+  if (hasPrize) drawSticker(ctx, th, 'burst', prize, { value: a.highlight }, 172, 176, 136, -0.14);
+  if (a.time.trim() || a.timeNote.trim()) drawSticker(ctx, th, 'watch', time, { head: 'Start', value: a.time, note: a.timeNote }, ...(hasPrize ? [132, 480, 106, -0.08] : [168, 200, 126, -0.08])); // moves up when there are no prizes
+  if (a.fee.trim() || a.feeNote.trim()) drawSticker(ctx, th, 'ticket', fee, { head: 'Entry fee', value: a.fee, note: a.feeNote }, 938, 632 - lift, 112, 0.1);
+
+  ctx.save(); ctx.transform(1, SLOPE, 0, 1, 0, 0);
+  const width = 930, left = 82, top = 930 - lift, gap = 20, items = [];
+  const { lines, k } = titleLines(ctx, up(a.title), gap, 268, width);
+  let y = top;
+  for (const l of lines) { y += l.cap * k; items.push({ text: l.text, font: display(l.size * k), x: left + l.dx * k, y, fill: c.fill }); y += gap; }
+  if (d) { // rides on the right end of the title
+    const date = fitWidth(ctx, display, up(`${d.weekday} ${+d.day} ${d.month}`), 560, 38);
+    const end = left + Math.max(0, ...lines.map((l) => { ctx.font = display(l.size * k); return ctx.measureText(l.text).width; }));
+    ctx.font = display(date.size);
+    items.push({ text: date.text, font: display(date.size), x: Math.max(left, end - ctx.measureText(date.text).width), y: top - 22, fill: c.text, flat: true });
+  }
+  drawLockup(ctx, items, c, { depth: 24, inner: 17, outer: 9 });
+  if (a.venue.trim()) { // hangs under the title's right end
+    let font = display, v = fitWidth(ctx, font, text(a.venue), 680, 38);
+    if (v.cap < 24) { font = label; v = fitWidth(ctx, font, a.venue.trim(), 680, 38); } // Tomorrow fills in when it gets this small
+    ctx.font = font(v.size);
+    drawLockup(ctx, [{ text: v.text, font: font(v.size), x: W - 56 - ctx.measureText(v.text).width, y: y + 56, fill: c.venue, flat: true }], { ...c, line: th.ink }, { depth: 0, inner: 12, outer: 0 });
+  }
+  ctx.restore();
+
+  drawAnnounceFooter(ctx, th.name, a, true);
+}
+
+const LAYOUTS = [['Lingkaran', layoutRing], ['Tanggal besar', layoutBigDate], ['Tiket', layoutTicket], ['Close-up', layoutCloseUp]];
+function drawAnnounce(ctx, layout = state.announce.layout) {
+  const a = state.announce, st = state.style;
+  ctx.save();
+  ctx.clearRect(0, 0, W, H);
+  LAYOUTS[layout][1](ctx, st, palette(THEMES[st.theme][a.color + 1]), a);
+  if (hasSponsors()) drawSponsorBar(ctx);
+  ctx.restore();
+}
+
+/* ---------- thanks to sponsors ---------- */
+const THANKS_TITLE = 'Our Sponsor', THANKS_LINE = 'Terima kasih atas dukungannya!'; // fixed on purpose, not editable in the panel
+const THANKS = { x: 70, y: 120, w: 940, bottom: 1070, top: 196 }; // the white card; logos start at `top`, below the title bar
+// Rows of at most three (four from 13 logos up). What does not divide evenly is spread so no logo ends up alone: 7 becomes 2-3-2, 8 becomes 3-2-3.
+function sponsorRows(n) {
+  const cols = n > 12 ? 4 : 3, rows = Math.ceil(n / cols), extra = n % rows, mid = (rows - 1) / 2;
+  const first = Array.from({ length: rows }, (_, i) => i); // rows in the order they get an extra logo
+  if (extra % 2 === 0) first.sort((a, b) => Math.abs(b - mid) - Math.abs(a - mid)); // pairs go outside
+  else if (rows % 2) first.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid)); // one goes in the middle
+  return first.map((_, i) => Math.floor(n / rows) + (first.indexOf(i) < extra ? 1 : 0));
+}
+// An account name too long for its column breaks before a dot, an underscore or a space, where the two halves are most even.
+function nameHalves(ctx, name, maxW) {
+  ctx.font = label(27);
+  const wide = (l) => ctx.measureText(l).width;
+  const cuts = [...name.matchAll(/[._ ]/g)].map((m) => m.index).filter((i) => i > 1);
+  if (wide(name) <= maxW || !cuts.length) return [name];
+  return cuts.map((i) => [name.slice(0, i), name.slice(i).trim()]).reduce((a, b) => (Math.max(...b.map(wide)) < Math.max(...a.map(wide)) ? b : a));
+}
+function drawThanks(ctx, { hints } = {}) {
+  const t = state.thanks, st = state.style, th = palette(THEMES[st.theme][t.color + 1]), { x, y, w, bottom, top } = THANKS, list = activeSponsors();
+  ctx.save();
+  ctx.clearRect(0, 0, W, H);
+  drawBackground(ctx, st, faintSymbol(th));
+  drawBand(ctx, th);
+  chamfer(ctx, x, y, w, bottom - y, 30); ctx.fillStyle = '#ffffff'; ctx.fill();
+
+  // The title bar has to stand out from both the background and the white card.
+  const bar = [th.band, th.tag, THEMES[st.theme][1][0]].find((c) => rgbGap(c, th.field) > 90 && rgbGap(c, '#ffffff') > 90) || th.ink;
+  chamfer(ctx, EDGE, 50, INNER, 116, 26); ctx.fillStyle = bar; ctx.fill();
+  const l = fitWidth(ctx, display, up(THANKS_TITLE), INNER - 88, 60);
+  ctx.font = display(l.size); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.fillStyle = contrast(bar, '#ffffff') >= contrast(bar, th.ink) ? '#ffffff' : th.ink;
+  const inked = ctx.measureText(l.text);
+  ctx.fillText(l.text, W / 2 - (inked.actualBoundingBoxRight - inked.actualBoundingBoxLeft) / 2, 108 + l.cap / 2);
+
+  const counts = list.length ? sponsorRows(list.length) : [], cellW = (w - 40) / Math.max(2, ...counts), rowH = (bottom - 20 - top) / Math.max(counts.length, 2);
+  const names = list.map((s) => nameHalves(ctx, s.name.trim(), cellW - 20)), under = names.some((l) => l.length > 1) ? 76 : 46; // room for the names, on one line or two
+  const size = Math.min(rowH - under - 26, cellW - 50, 290), first = top + (bottom - 20 - top - rowH * counts.length) / 2;
+  ctx.fillStyle = th.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let n = 0;
+  counts.forEach((count, r) => {
+    for (let c = 0; c < count; c++) {
+      const s = list[n++], im = img(sponsorSrc(s)), cx = W / 2 + (c - (count - 1) / 2) * cellW, cy = first + r * rowH + (rowH - size - under) / 2, lines = names[n - 1];
+      if (im) drawContain(ctx, im, cx - size / 2, cy, size, size);
+      ctx.font = label(Math.min(...lines.map((l) => fitSize(ctx, label, l, 27, cellW - 20, 14))));
+      lines.forEach((l, k) => ctx.fillText(l, cx, cy + size + 40 + k * 28, cellW - 20));
+    }
+  });
+  if (!list.length && hints) { ctx.font = label(30); ctx.fillText('Nyalakan sponsor di panel kiri', W / 2, (top + bottom) / 2); }
+
+  const im = img(mascotSrc(t.mascot));
+  let right = W - EDGE;
+  if (im) { const h = H - 14 - bottom + 24, mw = h * im.naturalWidth / im.naturalHeight; right = W - 26 - mw; ctx.drawImage(im, right, H - 14 - h, mw, h); right -= 24; }
+  const box = { x: EDGE, width: right - EDGE, room: 150 }, { lines, k } = titleLines(ctx, up(THANKS_LINE), 18, box.room, box.width);
+  const tall = lines.reduce((sum, l) => sum + l.cap * k, 18 * (lines.length - 1));
+  ctx.textAlign = 'left'; drawTitle(ctx, th, THANKS_LINE, { ...box, top: (bottom + H - tall) / 2 });
+  ctx.restore();
+}
+
+/* ---------- render scheduling ---------- */
+const mainCanvas = $('#main'), mainCtx = mainCanvas.getContext('2d');
+let raf = 0, thumbTimer = 0, saveTimer = 0;
+function scheduleRender() {
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = 0; if (announcing()) drawAnnounce(mainCtx); else if (thanking()) drawThanks(mainCtx, { hints: true }); else draw(mainCtx, cur(), { hints: true }); });
+}
+let work;
+function scheduleThumbs() {
+  clearTimeout(thumbTimer);
+  if (thanking()) return; // a single page, without thumbnails
+  thumbTimer = setTimeout(() => {
+    work ||= Object.assign(document.createElement('canvas'), { width: W, height: H });
+    const wctx = work.getContext('2d');
+    document.querySelectorAll(announcing() ? '#layouts canvas' : '#strip canvas').forEach((c, i) => {
+      if (announcing()) drawAnnounce(wctx, i);
+      else if (state.slides[i]) draw(wctx, state.slides[i], { hints: true });
+      else return;
+      c.getContext('2d').drawImage(work, 0, 0, c.width, c.height);
+    });
+  }, 250);
+}
+function changed({ tabs = false, editor = false } = {}) {
+  if (tabs) renderTabs();
+  if (editor) { renderSlideEditor(); renderPosters(); }
+  scheduleRender(); scheduleThumbs(); scheduleSave();
+}
+
+/* ---------- persistence (IndexedDB) ---------- */
+const dbp = new Promise((res, rej) => {
+  const r = indexedDB.open('gurubp-report', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('kv');
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+});
+async function idb(mode, fn) {
+  const d = await dbp;
+  return new Promise((res, rej) => {
+    const t = d.transaction('kv', mode), q = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error);
+  });
+}
+function setStatus(msg, err = false) { const el = $('#status'); el.textContent = msg; el.classList.toggle('err', err); }
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { await idb('readwrite', (s) => { s.put(state, 'state'); s.put(library, 'library'); }); setStatus('Tersimpan.'); }
+    catch (e) { setStatus('Gagal menyimpan otomatis: ' + e.message + '. Pakai "Simpan project".', true); }
+  }, 400);
+}
+
+/* ---------- sanitizing loaded data ---------- */
+const cleanImg = (v) => (typeof v === 'string' && DATA_IMG.test(v) ? v : null);
+const str = (v, d = '') => (typeof v === 'string' ? v : d);
+const num = (v, d) => (Number.isFinite(+v) ? +v : d);
+function normalize(raw) {
+  const d = defaultState();
+  if (!raw || !Array.isArray(raw.slides) || !raw.slides.length) return d;
+  const ev = raw.event || {}, st = raw.style || {};
+  const an = raw.announce || {};
+  const tk = raw.thanks || {};
+  const given = (Array.isArray(raw.sponsors) ? raw.sponsors : []).map((s) => (typeof s === 'string' ? { src: s } : s || {})); // plain strings before v10
+  const sponsor = (s) => ({ src: s.src, name: s.name === '@cxp_team' ? SPONSOR_NAMES.cxp : str(s.name, SPONSOR_NAMES[s.src] || ''), // the first default for CXP was the wrong account
+    on: s.on !== false });
+  const sponsors = [
+    ...d.sponsors.map((own) => { const s = given.find((g) => g.src === own.src); return s ? sponsor(s) : { ...own, on: !(st.v === 8 || st.v === 9) }; }), // v8 and v9 removed a logo where it is now switched off
+    ...given.filter((s) => cleanImg(s.src)).map(sponsor),
+  ];
+  const isRank = (v) => Number.isInteger(v) && v >= 0 && v < RANKS.length;
+  return {
+    mode: ['announce', 'thanks'].includes(raw.mode) ? raw.mode : 'report',
+    thanks: {
+      mascot: MASCOTS.some(([id]) => id === tk.mascot) ? tk.mascot : d.thanks.mascot,
+      color: isRank(tk.color) ? tk.color : 0,
+    },
+    announce: {
+      ...Object.fromEntries(Object.entries(d.announce).map(([k, def]) => [k, str(an[k], def)])),
+      date: an.date === '' || !Number.isNaN(Date.parse(an.date)) && /^\d{4}-\d\d-\d\d$/.test(an.date) ? an.date : d.announce.date,
+      mascot: MASCOTS.some(([id]) => id === an.mascot) ? an.mascot : d.announce.mascot,
+      color: isRank(an.color) ? an.color : 0,
+      layout: Number.isInteger(an.layout) && LAYOUTS[an.layout] ? an.layout : 0,
+    },
+    event: { name: str(ev.name, d.event.name), date: str(ev.date, d.event.date), corner: str(ev.corner, d.event.corner) },
+    style: !(st.v >= 2) ? d.style : {
+      v: 10, theme: Object.hasOwn(THEMES, st.theme) ? st.theme : d.style.theme,
+      symbol: st.symbol !== false, halftone: st.v >= 4 && st.halftone === true, showPartNames: st.v >= 3 ? st.showPartNames !== false : true,
+      sponsorAnnounce: st.sponsorAnnounce !== false, sponsorReport: !(st.v >= 9) || st.sponsorReport !== false, // off by default before v9
+    },
+    logo: raw.logo === 'default' ? 'default' : cleanImg(raw.logo),
+    sponsors,
+    slides: raw.slides.map((s, i) => ({
+      id: uid(), place: str(s.place, 'Place'), name: str(s.name), note: str(s.note),
+      photo: cleanImg(s.photo), fadeEdges: !!s.fadeEdges,
+      mascot: s.mascot === '' || MASCOTS.some(([id]) => id === s.mascot) ? s.mascot : defaultMascot(i),
+      color: st.v >= 7 && isRank(s.color) ? s.color : Math.min(i, RANKS.length - 1), // before v7 a slide's colour was not tied to its rank
+      photoX: num(s.photoX, 290), photoY: num(s.photoY, 1240), photoScale: num(s.photoScale, 1),
+      combos: (Array.isArray(s.combos) ? s.combos : []).slice(0, MAX_COMBOS)
+        .map((r) => (Array.isArray(r) ? r : []).slice(0, MAX_PARTS).map((p) => str(p))),
+    })),
+    current: 0,
+  };
+}
+function mergeLibrary(raw) {
+  if (!raw || typeof raw !== 'object') return;
+  for (const v of Object.values(raw)) {
+    const src = cleanImg(v?.src), name = str(v?.name).trim();
+    if (src && name) library[name.toLowerCase()] = { name, src };
+  }
+}
+
+/* ---------- UI rendering ---------- */
+function bindStatic() {
+  document.querySelectorAll('[data-bind]').forEach((el) => {
+    const v = el.dataset.bind.split('.').reduce((o, k) => o?.[k], state);
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+  });
+  $('#logoPrev').style.backgroundImage = state.logo ? `url("${state.logo === 'default' ? window.DEFAULT_LOGO : state.logo}")` : 'none';
+  renderSponsors(); renderThemes();
+}
+// A tiny poster: background on top, band below with the place tag on it.
+const swatchHtml = ([field, band, , tag]) => `<i style="background:linear-gradient(172deg, ${field} 60%, ${band} 61%)"><b style="background:${tag}"></b></i>`;
+function renderThemes() {
+  $('#themes').innerHTML = Object.entries(THEMES).map(([id, [name, ...sets]]) =>
+    `<button data-act="theme" data-v="${id}" aria-pressed="${id === state.style.theme}"><span class="swatch">${sets.map(swatchHtml).join('')}</span>${name}</button>`).join('');
+}
+function renderSponsors() {
+  $('#sponsors').innerHTML = state.sponsors.map((s, i) => {
+    const who = esc(s.name || `sponsor ${i + 1}`);
+    return `<div class="sponsor"><div class="imgprev" style="background-image:url('${sponsorSrc(s)}')"></div>
+      <input data-sponsor="name" data-i="${i}" value="${esc(s.name)}" placeholder="@akun_instagram" aria-label="Nama akun sponsor ${i + 1}">
+      ${Object.hasOwn(SPONSORS, s.src) ? '' : `<button class="ghost" data-act="del-sponsor" data-i="${i}" aria-label="Hapus ${who}">Hapus</button>`}
+      <input type="checkbox" class="switch" role="switch" data-sponsor="on" data-i="${i}" ${s.on ? 'checked' : ''} aria-label="Tampilkan ${who}" style="grid-column:4"></div>`;
+  }).join('');
+}
+function renderLibrary() {
+  const items = Object.entries(library).sort((a, b) => a[1].name.localeCompare(b[1].name));
+  $('#lib').innerHTML = items.length
+    ? items.map(([k, p]) => `<figure><div class="imgprev" style="background-image:url('${p.src}')"></div><figcaption>${esc(p.name)}</figcaption><button class="ghost" data-act="del-lib" data-key="${esc(k)}" aria-label="Hapus ${esc(p.name)}">✕</button></figure>`).join('')
+    : '<p class="empty">Belum ada part.</p>';
+}
+function renderTabs() {
+  $('#tabs').innerHTML = state.slides.map((s, i) =>
+    `<button data-act="select" data-i="${i}" aria-pressed="${i === state.current}">${esc(s.place || 'Slide ' + (i + 1))}</button>`).join('')
+    + '<button data-act="add-slide">+ Slide</button>';
+  $('#strip').innerHTML = state.slides.map((s, i) =>
+    `<button data-act="select" data-i="${i}" aria-current="${i === state.current}" aria-label="Slide ${i + 1}: ${esc(s.place)} ${esc(s.name)}"><canvas width="192" height="240"></canvas>${i + 1}. ${esc(s.name || s.place)}</button>`).join('');
+  scheduleThumbs();
+}
+const kindLabel = (k) => KINDS.find(([key]) => key === k)?.[1] || 'Part';
+function slotHtml(ci, j, v, row) {
+  const thumb = partThumb(v), info = partInfo(v);
+  const hint = kindLabel(info?.k || slotKind(row, j));
+  const code = info?.c && info.c !== info.n ? `<span class="muted">${esc(info.c)}</span>` : '';
+  return `<div class="slot">
+    <button class="pick" data-act="pick" data-i="${ci}" data-j="${j}" aria-haspopup="dialog" aria-label="Combo ${ci + 1}, ${esc(hint)}: ${v ? esc(partLabel(v)) : 'kosong'}">
+      <span class="thumb" ${thumb ? `style="background-image:url('${thumb}')"` : ''}></span>
+      <span class="pick-label">${v ? esc(partLabel(v)) : `<span class="muted">Pilih ${esc(hint)}</span>`}</span>${code}
+    </button>
+    <button class="ghost" data-act="del-part" data-i="${ci}" data-j="${j}" aria-label="Kosongkan slot ${esc(hint)}" ${v ? '' : 'disabled'}>✕</button>
+  </div>`;
+}
+function renderSlideEditor() {
+  const s = cur(), i = state.current, n = state.slides.length;
+  $('#slideEditor').innerHTML = `
+    <div class="grid2">
+      <label class="f"><span>Label juara</span><input data-s="place" value="${esc(s.place)}"></label>
+      <label class="f"><span>Nama blader</span><input data-s="name" value="${esc(s.name)}"></label>
+    </div>
+    <label class="f"><span>Catatan kecil di bawah nama (opsional)</span><input data-s="note" value="${esc(s.note)}" placeholder="mis. ft. Tim Ngebul"></label>
+    <div class="imgrow">
+      <div class="imgprev" ${s.photo ? `style="background-image:url('${s.photo}')"` : ''}></div>
+      <div class="row">
+        <label class="btn">${s.photo ? 'Ganti foto' : 'Upload foto'}<input type="file" accept="image/*" data-file="photo"></label>
+        ${s.photo ? '<button data-act="reset-photo">Reset posisi</button><button class="ghost" data-act="del-photo">Hapus</button>' : ''}
+      </div>
+    </div>
+    ${s.photo ? `
+    <label class="check"><input type="checkbox" data-s="fadeEdges" ${s.fadeEdges ? 'checked' : ''}> Foto bukan cutout (pudarkan pinggirnya)</label>
+    <div class="range">Zoom<input type="range" min="0.3" max="3" step="0.01" data-s="photoScale" value="${s.photoScale}"></div>
+    <div class="range">Kiri-kanan<input type="range" min="-300" max="1380" step="1" data-s="photoX" value="${s.photoX}"></div>
+    <div class="range">Atas-bawah<input type="range" min="400" max="2400" step="1" data-s="photoY" value="${s.photoY}"></div>` : ''}
+    <p class="empty">Tips: pakai foto PNG yang background-nya sudah dihapus. Kalau tanpa foto, maskotnya yang jadi besar.</p>
+    <span class="lbl" id="colorLbl">Warna slide ini</span>
+    <div class="sets" role="group" aria-labelledby="colorLbl">
+      ${colorButtons('color-set', s.color, (r) => r)}
+    </div>
+    <div class="mascot-head"><span class="lbl" id="mascotLbl">Maskot di slide ini</span>${s.mascot ? '<button class="ghost" data-act="mascot" data-v="">Hapus</button>' : ''}</div>
+    <div class="mascots" role="group" aria-labelledby="mascotLbl">
+      ${mascotButtons('mascot', s.mascot)}
+    </div>
+    ${s.combos.map((row, ci) => `
+      <div class="combo">
+        <div class="combo-head">Combo ${ci + 1}<select data-combo-type="${ci}" aria-label="Tipe combo ${ci + 1}">${Object.entries(COMBO_TYPES).map(([n, c]) => `<option value="${n}" ${+n === comboType(row) ? 'selected' : ''}>${c.label}</option>`).join('')}</select><button class="ghost" data-act="del-combo" data-i="${ci}">Hapus combo</button></div>
+        ${row.map((p, j) => slotHtml(ci, j, p, row)).join('')}
+      </div>`).join('')}
+    <div class="row">
+      ${s.combos.length < MAX_COMBOS ? '<button data-act="add-combo">+ Combo</button>' : ''}
+      <button data-act="move" data-d="-1" ${i === 0 ? 'disabled' : ''}>← Geser</button>
+      <button data-act="move" data-d="1" ${i === n - 1 ? 'disabled' : ''}>Geser →</button>
+      <button class="ghost" data-act="del-slide" ${n === 1 ? 'disabled' : ''}>Hapus slide</button>
+    </div>`;
+}
+const mascotButtons = (act, on) => MASCOTS.map(([id, l]) => `<button data-act="${act}" data-v="${id}" aria-pressed="${on === id}"><img src="${mascotSrc(id) || ''}" alt="">${l}</button>`).join('');
+const colorButtons = (act, on, name) => RANKS.map((r, k) => `<button data-act="${act}" data-i="${k}" aria-pressed="${on === k}"><span class="swatch">${swatchHtml(THEMES[state.style.theme][k + 1])}</span>${name(r, k)}</button>`).join('');
+function renderPosters() {
+  const a = state.announce;
+  $('#layouts').innerHTML = LAYOUTS.map(([name], i) => `<button data-act="layout" data-i="${i}" aria-pressed="${i === a.layout}"><canvas width="192" height="240"></canvas>${i + 1}. ${name}</button>`).join('');
+  $('#announceStyle').innerHTML = posterStyle('a', a);
+  $('#thanksStyle').innerHTML = posterStyle('t', state.thanks);
+}
+const posterStyle = (p, o) => `
+    <span class="lbl" id="${p}ColorLbl">Warna poster</span>
+    <div class="sets" role="group" aria-labelledby="${p}ColorLbl">${colorButtons(p + '-color', o.color, (r, k) => `Warna ${k + 1}`)}</div>
+    <span class="lbl" id="${p}MascotLbl">Maskot</span>
+    <div class="mascots" role="group" aria-labelledby="${p}MascotLbl" style="margin-bottom:0">${mascotButtons(p + '-mascot', o.mascot)}</div>`;
+function renderMode() {
+  document.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== state.mode; });
+  document.querySelectorAll('[data-act="mode"]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state.mode));
+  $('[data-act="dl-one"]').textContent = announcing() ? 'Download announcement' : thanking() ? 'Download halaman sponsor' : 'Download slide ini';
+}
+function renderAll() { renderMode(); renderPosters(); bindStatic(); renderLibrary(); renderTabs(); renderSlideEditor(); scheduleRender(); }
+
+/* ---------- events ---------- */
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.bind) {
+    const keys = t.dataset.bind.split('.'), last = keys.pop();
+    keys.reduce((o, k) => o[k], state)[last] = t.type === 'checkbox' ? t.checked : t.value;
+    changed();
+  } else if (t.dataset.sponsor) {
+    state.sponsors[t.dataset.i][t.dataset.sponsor] = t.type === 'checkbox' ? t.checked : t.value;
+    changed();
+  } else if (t.dataset.s) {
+    const s = cur(), k = t.dataset.s;
+    s[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value;
+    changed({ tabs: k === 'place' || k === 'name' });
+  }
+});
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const s = cur(), i = +b.dataset.i, j = +b.dataset.j;
+  switch (b.dataset.act) {
+    case 'select': state.current = i; changed({ tabs: true, editor: true }); break;
+    case 'add-slide': {
+      const n = state.slides.length + 1;
+      state.slides.push(newSlide(placeLabel(n), n - 1));
+      state.current = state.slides.length - 1; changed({ tabs: true, editor: true }); break;
+    }
+    case 'del-slide':
+      if (!confirm(`Hapus slide "${s.place} ${s.name}"?`)) return;
+      state.slides.splice(state.current, 1); state.current = Math.max(0, state.current - 1);
+      changed({ tabs: true, editor: true }); break;
+    case 'move': {
+      const to = state.current + +b.dataset.d;
+      [state.slides[state.current], state.slides[to]] = [state.slides[to], state.slides[state.current]];
+      state.current = to; changed({ tabs: true, editor: true }); break;
+    }
+    case 'add-combo': s.combos.push(['', '', '']); changed({ editor: true }); break;
+    case 'pick': if (pk && pk.ci === i && pk.j === j) closePicker(); else openPicker(i, j, b); break;
+    case 'del-combo': s.combos.splice(i, 1); changed({ editor: true }); break;
+    case 'del-part': s.combos[i][j] = ''; changed({ editor: true }); break;
+    case 'mode': state.mode = b.dataset.v; renderMode(); changed(); break; // changed() also redraws the thumbnails of the mode now showing
+    case 'layout': state.announce.layout = i; changed({ editor: true }); document.querySelector(`[data-act="layout"][data-i="${i}"]`).focus(); break;
+    case 'a-color': case 't-color':
+      (b.dataset.act === 'a-color' ? state.announce : state.thanks).color = i; changed({ editor: true });
+      document.querySelector(`[data-act="${b.dataset.act}"][data-i="${i}"]`).focus(); break;
+    case 'a-mascot': case 't-mascot':
+      (b.dataset.act === 'a-mascot' ? state.announce : state.thanks).mascot = b.dataset.v; changed({ editor: true });
+      document.querySelector(`[data-act="${b.dataset.act}"][data-v="${b.dataset.v}"]`).focus(); break;
+    case 'theme': state.style.theme = b.dataset.v; renderThemes(); changed({ editor: true }); document.querySelector(`[data-act="theme"][data-v="${b.dataset.v}"]`).focus(); break;
+    case 'color-set': s.color = i; changed({ editor: true }); document.querySelector(`[data-act="color-set"][data-i="${i}"]`).focus(); break;
+    case 'mascot': s.mascot = b.dataset.v; changed({ editor: true }); document.querySelector(`[data-act="mascot"][data-v="${s.mascot || MASCOTS[0][0]}"]`).focus(); break;
+    case 'del-photo': s.photo = null; changed({ editor: true }); break;
+    case 'reset-photo': Object.assign(s, { photoX: 290, photoY: 1240, photoScale: 1 }); changed({ editor: true }); break;
+    case 'default-logo': state.logo = 'default'; bindStatic(); changed(); break;
+    case 'del-logo': state.logo = null; bindStatic(); changed(); break;
+    case 'del-sponsor':
+      if (!confirm(`Hapus ${state.sponsors[i].name || 'sponsor ini'}?`)) return;
+      state.sponsors.splice(i, 1); renderSponsors(); changed(); break;
+    case 'del-lib': delete library[b.dataset.key]; renderLibrary(); changed({ editor: true }); break;
+    case 'new-gathering':
+      if (!confirm('Mulai gathering baru? Nama, foto, dan combo semua slide dikosongkan. Announcement, halaman sponsor, logo, sponsor, style, dan library part tetap.')) return;
+      state.slides = defaultSlides(); state.current = 0; state.event.date = today();
+      renderAll(); changed({ tabs: true }); break;
+    case 'save-json': saveJson(); break;
+    case 'dl-one': await (announcing() ? downloadAnnounce() : thanking() ? downloadThanks() : downloadSlide(state.current)); break;
+    case 'dl-all':
+      for (let k = 0; k < state.slides.length; k++) { await downloadSlide(k); await new Promise((r) => setTimeout(r, 350)); }
+      break;
+  }
+});
+
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.dataset.comboType) {
+    const ci = +t.dataset.comboType;
+    cur().combos[ci] = retype(cur().combos[ci], t.value);
+    changed({ editor: true });
+    document.querySelector(`[data-combo-type="${ci}"]`).focus();
+    return;
+  }
+  if (t.type !== 'file' || !t.files.length) return;
+  const files = [...t.files]; t.value = '';
+  try {
+    const kind = t.dataset.file;
+    if (kind === 'json') return await loadJson(files[0]);
+    if (kind === 'photo') { cur().photo = await readImage(files[0], 1600); changed({ editor: true }); }
+    if (kind === 'logo') { state.logo = await readImage(files[0], 600); bindStatic(); changed(); }
+    if (kind === 'sponsor') {
+      const first = state.sponsors.length;
+      for (const f of files) state.sponsors.push({ src: await readImage(f, 500), name: '', on: true });
+      renderSponsors(); changed(); document.querySelector(`[data-sponsor="name"][data-i="${first}"]`).focus(); // the account name is still missing
+    }
+    if (kind === 'lib') {
+      for (const f of files) { const name = f.name.replace(/\.[^.]+$/, '').trim(); library[name.toLowerCase()] = { name, src: await readImage(f, 500) }; }
+      renderLibrary(); changed({ editor: true });
+    }
+  } catch (err) { alert(err.message); }
+});
+
+/* drag + wheel on preview to place the photo */
+let drag = null;
+const toCanvas = () => W / mainCanvas.getBoundingClientRect().width;
+mainCanvas.addEventListener('pointerdown', (e) => {
+  const s = cur(); if (state.mode !== 'report' || !s.photo) return;
+  drag = { x: e.clientX, y: e.clientY, px: s.photoX, py: s.photoY, k: toCanvas() };
+  mainCanvas.setPointerCapture(e.pointerId); mainCanvas.classList.add('dragging');
+});
+mainCanvas.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const s = cur();
+  s.photoX = Math.round(drag.px + (e.clientX - drag.x) * drag.k);
+  s.photoY = Math.round(drag.py + (e.clientY - drag.y) * drag.k);
+  syncRanges(); changed();
+});
+const endDrag = () => { drag = null; mainCanvas.classList.remove('dragging'); };
+mainCanvas.addEventListener('pointerup', endDrag);
+mainCanvas.addEventListener('pointercancel', endDrag);
+mainCanvas.addEventListener('wheel', (e) => {
+  const s = cur(); if (state.mode !== 'report' || !s.photo) return;
+  e.preventDefault();
+  s.photoScale = Math.min(3, Math.max(0.3, s.photoScale * (e.deltaY < 0 ? 1.04 : 1 / 1.04)));
+  syncRanges(); changed();
+}, { passive: false });
+function syncRanges() {
+  const s = cur();
+  for (const k of ['photoX', 'photoY', 'photoScale']) { const el = document.querySelector(`[data-s="${k}"]`); if (el) el.value = s[k]; }
+}
+
+/* ---------- part picker ---------- */
+const picker = $('#picker'), pkSearch = $('#pkSearch');
+let pk = null; // { ci, j, kind, anchor }
+function openPicker(ci, j, anchor) {
+  const row = cur().combos[ci], v = row[j];
+  pk = { ci, j, anchor, kind: partInfo(v)?.k || (v && !bhId(v) ? 'custom' : slotKind(row, j) || 'all') };
+  pkSearch.value = '';
+  picker.hidden = false;
+  const r = anchor.getBoundingClientRect(), h = Math.min(480, innerHeight - 16);
+  picker.style.left = Math.max(8, Math.min(r.left, innerWidth - picker.offsetWidth - 8)) + 'px';
+  picker.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(8, r.top - 6 - h) : r.bottom + 6) + 'px';
+  renderPicker();
+  pkSearch.focus();
+}
+function closePicker(refocus = true) {
+  if (!pk) return;
+  const a = pk.anchor;
+  picker.hidden = true; pk = null;
+  if (refocus && a.isConnected) a.focus();
+}
+function renderPicker() {
+  const raw = pkSearch.value.trim(), q = raw.toLowerCase();
+  const kinds = [['all', 'Semua'], ...KINDS.filter(([k]) => BH.some((p) => p.k === k)), ['custom', 'Custom']];
+  $('#pkKinds').innerHTML = kinds.map(([k, l]) => `<button data-pk-kind="${k}" aria-pressed="${pk.kind === k}">${l}</button>`).join('');
+  $('#pkActions').innerHTML = '<button data-pk-val="">Kosongkan slot</button>'
+    + (raw ? `<button data-pk-val="${esc(raw)}">Pakai teks "${esc(raw)}" tanpa gambar</button>` : '');
+  const pool = [
+    ...BH.map((p) => ({ val: 'bh:' + p.id, k: p.k, n: p.n, sub: p.c && p.c !== p.n ? p.c : p.s || kindLabel(p.k), src: `parts/img/${p.f}`, find: [p.n, p.c, p.s] })),
+    ...Object.values(library).map((p) => ({ val: p.name, k: 'custom', n: p.name, sub: 'Custom', src: p.src, find: [p.name] })),
+  ];
+  const list = pool.filter((p) => (q
+    ? p.find.some((x) => x && x.toLowerCase().includes(q))
+    : pk.kind === 'all' || p.k === pk.kind));
+  $('#pkGrid').innerHTML = list.length
+    ? list.map((p) => `<button class="pk-item" data-pk-val="${esc(p.val)}"><img src="${esc(p.src)}" alt="" loading="lazy"><span>${esc(p.n)}</span><small>${esc(p.sub)}</small></button>`).join('')
+    : `<p class="empty">${BH.length ? 'Tidak ketemu.' : 'Database part belum ada: jalankan tools/fetch_parts.py.'}</p>`;
+}
+picker.addEventListener('click', (e) => {
+  const kb = e.target.closest('[data-pk-kind]');
+  if (kb) { pk.kind = kb.dataset.pkKind; pkSearch.value = ''; renderPicker(); return; }
+  const vb = e.target.closest('[data-pk-val]');
+  if (!vb) return;
+  const { ci, j } = pk;
+  cur().combos[ci][j] = vb.dataset.pkVal;
+  closePicker(false);
+  changed({ editor: true });
+  document.querySelector(`[data-act="pick"][data-i="${ci}"][data-j="${j}"]`)?.focus();
+});
+pkSearch.addEventListener('input', renderPicker);
+picker.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); closePicker(); }
+  if (e.key === 'Enter' && e.target === pkSearch) { e.preventDefault(); picker.querySelector('.pk-item')?.click(); }
+});
+document.addEventListener('pointerdown', (e) => {
+  if (pk && !picker.contains(e.target) && !e.target.closest('[data-act="pick"]')) closePicker(false);
+});
+$('aside').addEventListener('scroll', () => closePicker(false));
+addEventListener('resize', () => closePicker(false));
+
+/* ---------- export ---------- */
+const slug = (v) => String(v || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+async function downloadPng(render, srcs, name) {
+  await Promise.all(srcs.map((src) => imgEntry(src)?.p));
+  await loadFont();
+  const c = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  render(c.getContext('2d'));
+  const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+  if (!blob) return alert('Gagal membuat PNG.');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name.map(slug).filter(Boolean).join('_') + '.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+async function downloadSlide(i) {
+  const s = state.slides[i];
+  await Promise.all(s.combos.flat().map((v) => bhId(v) && bhLoad(bhId(v))));
+  const srcs = [s.photo, mascotSrc(s.mascot), beySrc(), state.logo, ...activeSponsors().map(sponsorSrc), ...s.combos.flat().map(partSrc)];
+  return downloadPng((ctx) => draw(ctx, s), srcs, [state.event.name, String(i + 1).padStart(2, '0'), s.place, s.name]);
+}
+function downloadAnnounce() {
+  const a = state.announce;
+  return downloadPng((ctx) => drawAnnounce(ctx), [mascotSrc(a.mascot), mascotSrc('bstn'), mascotSrc('laugh'), beySrc(), state.logo, ...activeSponsors().map(sponsorSrc)], ['announcement', a.title, a.date]);
+}
+function downloadThanks() {
+  return downloadPng((ctx) => drawThanks(ctx), [mascotSrc(state.thanks.mascot), beySrc(), ...activeSponsors().map(sponsorSrc)], ['thanks-to-sponsors', state.event.name, state.event.date]);
+}
+function saveJson() {
+  const used = new Set(state.slides.flatMap((s) => s.combos.flat()).map((p) => p.trim().toLowerCase()).filter(Boolean));
+  const lib = Object.fromEntries(Object.entries(library).filter(([k]) => used.has(k)));
+  const blob = new Blob([JSON.stringify({ app: 'gurubp-report', version: 1, state, library: lib })], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `report_${slug(state.event.name)}_${slug(state.event.date)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+async function loadJson(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch { return alert('File ini bukan JSON project yang valid.'); }
+  if (data?.app !== 'gurubp-report' || !Array.isArray(data.state?.slides)) return alert('File ini bukan project Report Turnamen.');
+  state = normalize(data.state);
+  mergeLibrary(data.library);
+  renderAll(); loadFont(); changed();
+}
+
+/* ---------- boot ---------- */
+(async () => {
+  $('#brandFace').src = mascotSrc('face') || window.DEFAULT_LOGO;
+  try {
+    const [saved, lib] = await Promise.all([idb('readonly', (s) => s.get('state')), idb('readonly', (s) => s.get('library'))]);
+    if (saved) state = normalize(saved);
+    mergeLibrary(lib);
+  } catch (e) { setStatus('Penyimpanan browser tidak tersedia: ' + e.message, true); }
+  $('#dbCount').textContent = BH.length
+    ? `${BH.length} part dari beybladehub.app sudah tersimpan lokal di folder parts/.`
+    : 'Database part belum ada: jalankan tools/fetch_parts.py.';
+  renderAll();
+  loadFont();
+})();
+</script>
+</body>
+</html>
