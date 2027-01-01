@@ -247,7 +247,7 @@
         "k": "blade",
         "n": "GoatTackle",
         "c": "",
-        "t": "Balance",
+        "t": "Defense",
         "s": "BX-46",
         "f": "blade-GtTc.webp"
     },
@@ -850,7 +850,7 @@
         "k": "assist_blade",
         "n": "Massive",
         "c": "",
-        "t": "Defense",
+        "t": "Attack",
         "s": "CX",
         "f": "blade-cx-assist-M.webp"
     },
@@ -940,7 +940,7 @@
         "k": "assist_blade",
         "n": "Heavy",
         "c": "",
-        "t": "Defense",
+        "t": "Balance",
         "s": "CX",
         "f": "blade-cx-assist-H.webp"
     },
@@ -1093,7 +1093,7 @@
         "k": "metal_blade",
         "n": "Rage",
         "c": "",
-        "t": "Attack",
+        "t": "Stamina",
         "s": "CX-15",
         "f": "blade-cx-metal-Rg.webp"
     },
@@ -1129,7 +1129,7 @@
         "k": "metal_blade",
         "n": "Delta",
         "c": "",
-        "t": "Attack",
+        "t": "Balance",
         "s": "CX-17",
         "f": "blade-cx-metal-Dl.webp"
     },
@@ -1145,7 +1145,7 @@
     {
         "id": "blade-cx-over-O",
         "k": "over_blade",
-        "n": "O",
+        "n": "Outer",
         "c": "",
         "t": "Stamina",
         "s": "CX-18",
@@ -1361,7 +1361,7 @@
     {
         "id": "blade-cx-assist-G",
         "k": "assist_blade",
-        "n": "G",
+        "n": "Gravity",
         "c": "",
         "t": "Attack",
         "s": "CX",
@@ -1831,7 +1831,7 @@
         "k": "ratchet",
         "n": "3-85",
         "c": "",
-        "t": "Attack",
+        "t": "Defense",
         "s": "",
         "f": "ratchet-3-85.webp"
     },
@@ -2162,7 +2162,7 @@
     {
         "id": "bit-GB",
         "k": "bit",
-        "n": "Glide Ball",
+        "n": "Gear Ball",
         "c": "GB",
         "t": "Stamina",
         "s": "",
@@ -2171,7 +2171,7 @@
     {
         "id": "bit-GF",
         "k": "bit",
-        "n": "Glide Flat",
+        "n": "Gear Flat",
         "c": "GF",
         "t": "Attack",
         "s": "",
@@ -2189,7 +2189,7 @@
     {
         "id": "bit-GP",
         "k": "bit",
-        "n": "Glide Point",
+        "n": "Gear Point",
         "c": "GP",
         "t": "Balance",
         "s": "",
@@ -2198,7 +2198,7 @@
     {
         "id": "bit-GR",
         "k": "bit",
-        "n": "Glide Rush",
+        "n": "Gear Rush",
         "c": "GR",
         "t": "Attack",
         "s": "",
@@ -2207,7 +2207,7 @@
     {
         "id": "bit-GU",
         "k": "bit",
-        "n": "Glide Unite",
+        "n": "Gear Unite",
         "c": "GU",
         "t": "Balance",
         "s": "",
@@ -2450,7 +2450,7 @@
     {
         "id": "bit-TK",
         "k": "bit",
-        "n": "Taper Kick",
+        "n": "Trans Kick",
         "c": "TK",
         "t": "Balance",
         "s": "",
@@ -2459,7 +2459,7 @@
     {
         "id": "bit-TP",
         "k": "bit",
-        "n": "Taper Point",
+        "n": "Trans Point",
         "c": "TP",
         "t": "Balance",
         "s": "",
